@@ -22,7 +22,13 @@ struct FlashcardView: View {
             
             CardBackView(text: card.back, example: card.example)
                 .opacity(isFlipped ? 1 : 0)
+                .rotation3DEffect(.degrees(180), axis: (x: 0, y: 1, z: 0))
         }
+        .rotation3DEffect(
+            .degrees(isFlipped ? 180 : 0),
+            axis: (x: 0, y: 1, z: 0)
+        )
+        .animation(.easeInOut(duration: 0.45), value: isFlipped)
         .onTapGesture {
             isFlipped.toggle()
         }
