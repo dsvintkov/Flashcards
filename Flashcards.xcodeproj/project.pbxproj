@@ -6,17 +6,26 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		001BD49B2FF53172000DB867 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 001BD4982FF53172000DB867 /* ContentView.swift */; };
+		001BD49C2FF53172000DB867 /* FlashcardsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 001BD4992FF53172000DB867 /* FlashcardsApp.swift */; };
+		001BD49D2FF53172000DB867 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 001BD4972FF53172000DB867 /* Assets.xcassets */; };
+		001BD4A12FF54BEA000DB867 /* CardFrontView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 001BD4A02FF54BEA000DB867 /* CardFrontView.swift */; };
+		001BD4A42FF54E1A000DB867 /* CardBackView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 001BD4A32FF54E1A000DB867 /* CardBackView.swift */; };
+		00345F1A2FF66BF0007A70D2 /* Card.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00345F192FF66BF0007A70D2 /* Card.swift */; };
+		00345F1C2FF67113007A70D2 /* FlashcardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00345F1B2FF67113007A70D2 /* FlashcardView.swift */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		001BD4892FF53152000DB867 /* Flashcards.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Flashcards.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		001BD4972FF53172000DB867 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		001BD4982FF53172000DB867 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		001BD4992FF53172000DB867 /* FlashcardsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlashcardsApp.swift; sourceTree = "<group>"; };
+		001BD4A02FF54BEA000DB867 /* CardFrontView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardFrontView.swift; sourceTree = "<group>"; };
+		001BD4A32FF54E1A000DB867 /* CardBackView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardBackView.swift; sourceTree = "<group>"; };
+		00345F192FF66BF0007A70D2 /* Card.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Card.swift; sourceTree = "<group>"; };
+		00345F1B2FF67113007A70D2 /* FlashcardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlashcardView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
-
-/* Begin PBXFileSystemSynchronizedRootGroup section */
-		001BD48B2FF53152000DB867 /* Flashcards */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = Flashcards;
-			sourceTree = "<group>";
-		};
-/* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		001BD4862FF53152000DB867 /* Frameworks */ = {
@@ -32,7 +41,7 @@
 		001BD4802FF53152000DB867 = {
 			isa = PBXGroup;
 			children = (
-				001BD48B2FF53152000DB867 /* Flashcards */,
+				001BD49A2FF53172000DB867 /* Flashcards */,
 				001BD48A2FF53152000DB867 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -43,6 +52,44 @@
 				001BD4892FF53152000DB867 /* Flashcards.app */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		001BD49A2FF53172000DB867 /* Flashcards */ = {
+			isa = PBXGroup;
+			children = (
+				001BD4992FF53172000DB867 /* FlashcardsApp.swift */,
+				001BD4A22FF54DCC000DB867 /* Models */,
+				001BD49F2FF54BC6000DB867 /* Views */,
+				001BD49E2FF54BAF000DB867 /* Resources */,
+			);
+			path = Flashcards;
+			sourceTree = "<group>";
+		};
+		001BD49E2FF54BAF000DB867 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				001BD4972FF53172000DB867 /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		001BD49F2FF54BC6000DB867 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				001BD4982FF53172000DB867 /* ContentView.swift */,
+				00345F1B2FF67113007A70D2 /* FlashcardView.swift */,
+				001BD4A02FF54BEA000DB867 /* CardFrontView.swift */,
+				001BD4A32FF54E1A000DB867 /* CardBackView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		001BD4A22FF54DCC000DB867 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				00345F192FF66BF0007A70D2 /* Card.swift */,
+			);
+			path = Models;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -59,9 +106,6 @@
 			buildRules = (
 			);
 			dependencies = (
-			);
-			fileSystemSynchronizedGroups = (
-				001BD48B2FF53152000DB867 /* Flashcards */,
 			);
 			name = Flashcards;
 			packageProductDependencies = (
@@ -109,6 +153,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				001BD49D2FF53172000DB867 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -119,6 +164,12 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				001BD49B2FF53172000DB867 /* ContentView.swift in Sources */,
+				00345F1C2FF67113007A70D2 /* FlashcardView.swift in Sources */,
+				001BD49C2FF53172000DB867 /* FlashcardsApp.swift in Sources */,
+				00345F1A2FF66BF0007A70D2 /* Card.swift in Sources */,
+				001BD4A12FF54BEA000DB867 /* CardFrontView.swift in Sources */,
+				001BD4A42FF54E1A000DB867 /* CardBackView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
