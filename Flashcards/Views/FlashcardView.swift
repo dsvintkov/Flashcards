@@ -24,6 +24,7 @@ struct FlashcardView: View {
                 .opacity(isFlipped ? 1 : 0)
                 .rotation3DEffect(.degrees(180), axis: (x: 0, y: 1, z: 0))
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .rotation3DEffect(
             .degrees(isFlipped ? 180 : 0),
             axis: (x: 0, y: 1, z: 0)

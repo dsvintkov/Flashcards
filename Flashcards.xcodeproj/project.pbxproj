@@ -14,6 +14,7 @@
 		001BD4A42FF54E1A000DB867 /* CardBackView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 001BD4A32FF54E1A000DB867 /* CardBackView.swift */; };
 		00345F1A2FF66BF0007A70D2 /* Card.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00345F192FF66BF0007A70D2 /* Card.swift */; };
 		00345F1C2FF67113007A70D2 /* FlashcardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00345F1B2FF67113007A70D2 /* FlashcardView.swift */; };
+		00345F1E2FF67C97007A70D2 /* StudySessionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00345F1D2FF67C97007A70D2 /* StudySessionView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -25,6 +26,7 @@
 		001BD4A32FF54E1A000DB867 /* CardBackView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardBackView.swift; sourceTree = "<group>"; };
 		00345F192FF66BF0007A70D2 /* Card.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Card.swift; sourceTree = "<group>"; };
 		00345F1B2FF67113007A70D2 /* FlashcardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlashcardView.swift; sourceTree = "<group>"; };
+		00345F1D2FF67C97007A70D2 /* StudySessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudySessionView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -77,6 +79,7 @@
 			isa = PBXGroup;
 			children = (
 				001BD4982FF53172000DB867 /* ContentView.swift */,
+				00345F1D2FF67C97007A70D2 /* StudySessionView.swift */,
 				00345F1B2FF67113007A70D2 /* FlashcardView.swift */,
 				001BD4A02FF54BEA000DB867 /* CardFrontView.swift */,
 				001BD4A32FF54E1A000DB867 /* CardBackView.swift */,
@@ -167,6 +170,7 @@
 				001BD49B2FF53172000DB867 /* ContentView.swift in Sources */,
 				00345F1C2FF67113007A70D2 /* FlashcardView.swift in Sources */,
 				001BD49C2FF53172000DB867 /* FlashcardsApp.swift in Sources */,
+				00345F1E2FF67C97007A70D2 /* StudySessionView.swift in Sources */,
 				00345F1A2FF66BF0007A70D2 /* Card.swift in Sources */,
 				001BD4A12FF54BEA000DB867 /* CardFrontView.swift in Sources */,
 				001BD4A42FF54E1A000DB867 /* CardBackView.swift in Sources */,
