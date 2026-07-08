@@ -73,9 +73,9 @@
 		001BD49A2FF53172000DB867 /* Flashcards */ = {
 			isa = PBXGroup;
 			children = (
-				001BD4992FF53172000DB867 /* FlashcardsApp.swift */,
-				001BD4A22FF54DCC000DB867 /* Models */,
-				001BD49F2FF54BC6000DB867 /* Views */,
+				00C14EF92FFE63E400BD71F8 /* App */,
+				001BD49F2FF54BC6000DB867 /* Features */,
+				00C14EF82FFE63CB00BD71F8 /* Core */,
 				001BD49E2FF54BAF000DB867 /* Resources */,
 			);
 			path = Flashcards;
@@ -89,21 +89,16 @@
 			path = Resources;
 			sourceTree = "<group>";
 		};
-		001BD49F2FF54BC6000DB867 /* Views */ = {
+		001BD49F2FF54BC6000DB867 /* Features */ = {
 			isa = PBXGroup;
 			children = (
 				001BD4982FF53172000DB867 /* ContentView.swift */,
-				00B7C67E2FF7DD3B00818D06 /* MainView.swift */,
-				00B7C67C2FF7CA1500818D06 /* DecksView.swift */,
-				00B7C6802FF7DD8000818D06 /* SettingsView.swift */,
-				00B7C6782FF7B9B900818D06 /* CategorySectionView.swift */,
-				00345F212FF69C0E007A70D2 /* DeckPreviewView.swift */,
-				00345F1D2FF67C97007A70D2 /* StudySessionView.swift */,
-				00345F1B2FF67113007A70D2 /* FlashcardView.swift */,
-				001BD4A02FF54BEA000DB867 /* CardFrontView.swift */,
-				001BD4A32FF54E1A000DB867 /* CardBackView.swift */,
+				00C14EFA2FFE641000BD71F8 /* Main */,
+				00C14EFB2FFE641800BD71F8 /* Decks */,
+				00C14EFC2FFE642200BD71F8 /* Settings */,
+				00C14EFD2FFE645200BD71F8 /* Study Session */,
 			);
-			path = Views;
+			path = Features;
 			sourceTree = "<group>";
 		};
 		001BD4A22FF54DCC000DB867 /* Models */ = {
@@ -114,6 +109,59 @@
 				00B7C67A2FF7BA4C00818D06 /* Category.swift */,
 			);
 			path = Models;
+			sourceTree = "<group>";
+		};
+		00C14EF82FFE63CB00BD71F8 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				001BD4A22FF54DCC000DB867 /* Models */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		00C14EF92FFE63E400BD71F8 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				001BD4992FF53172000DB867 /* FlashcardsApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		00C14EFA2FFE641000BD71F8 /* Main */ = {
+			isa = PBXGroup;
+			children = (
+				00B7C67E2FF7DD3B00818D06 /* MainView.swift */,
+			);
+			path = Main;
+			sourceTree = "<group>";
+		};
+		00C14EFB2FFE641800BD71F8 /* Decks */ = {
+			isa = PBXGroup;
+			children = (
+				00B7C67C2FF7CA1500818D06 /* DecksView.swift */,
+				00B7C6782FF7B9B900818D06 /* CategorySectionView.swift */,
+				00345F212FF69C0E007A70D2 /* DeckPreviewView.swift */,
+			);
+			path = Decks;
+			sourceTree = "<group>";
+		};
+		00C14EFC2FFE642200BD71F8 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				00B7C6802FF7DD8000818D06 /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		00C14EFD2FFE645200BD71F8 /* Study Session */ = {
+			isa = PBXGroup;
+			children = (
+				00345F1D2FF67C97007A70D2 /* StudySessionView.swift */,
+				00345F1B2FF67113007A70D2 /* FlashcardView.swift */,
+				001BD4A02FF54BEA000DB867 /* CardFrontView.swift */,
+				001BD4A32FF54E1A000DB867 /* CardBackView.swift */,
+			);
+			path = "Study Session";
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
