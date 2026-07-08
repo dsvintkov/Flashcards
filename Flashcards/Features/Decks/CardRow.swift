@@ -1,0 +1,59 @@
+//
+//  CardRow.swift
+//  Flashcards
+//
+//  Created by Denis Svintkov on 08.07.2026.
+//
+
+import SwiftUI
+import SwiftData
+
+struct CardRow: View {
+    
+    // MARK: - Private Constants
+    private enum Constants {
+        static let padding: CGFloat = 8
+        static let spacing: CGFloat = 8
+        static let cornerRadius: CGFloat = 10
+        
+        static let shadowColor: Color = .black.opacity(0.15)
+        static let shadowRadius: CGFloat = 6
+        static let shadowYOffset: CGFloat = 2
+    }
+    
+    
+    // MARK: - Properties
+    let card: Card
+    
+    
+    // MARK: - Body
+    var body: some View {
+        VStack(alignment: .leading, spacing: Constants.spacing) {
+            Text(card.front)
+                .bold()
+            
+            Text(card.back)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(Constants.padding)
+        .background {
+            RoundedRectangle(cornerRadius: Constants.cornerRadius)
+                .fill(.background)
+                .shadow(
+                    color: Constants.shadowColor,
+                    radius: Constants.shadowRadius,
+                    x: 0,
+                    y: Constants.shadowYOffset
+                )
+        }
+        .overlay {
+            RoundedRectangle(cornerRadius: Constants.cornerRadius)
+                .stroke(Color.black, lineWidth: 0.1)
+        }
+    }
+}
+
+#Preview {
+    CardRow(card: PreviewSampleData.shared.cards.first!)
+        .modelContainer(PreviewSampleData.shared.modelContainer)
+}
