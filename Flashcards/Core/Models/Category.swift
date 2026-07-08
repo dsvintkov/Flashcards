@@ -6,15 +6,32 @@
 //
 
 import Foundation
+import SwiftData
 
+@Model
 final class Category {
     var id = UUID()
     var name: String
-
-    var decks: [Deck]
-
+    
+    @Relationship(deleteRule: .cascade)
+    var decks = [Deck]()
+    
+    
+    //MARK: - Init
+    
     init(name: String, decks: [Deck] = []) {
         self.name = name
         self.decks = decks
     }
+    
+    
+    // MARK: - Sample Data
+    
+    static let sampleData: [Category] = [
+        Category(name: "English"),
+        Category(name: "Spanish"),
+        Category(name: "Literature"),
+        Category(name: "History"),
+        Category(name: "Art")
+    ]
 }

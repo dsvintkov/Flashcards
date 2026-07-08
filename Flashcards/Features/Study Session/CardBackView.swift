@@ -26,6 +26,19 @@ struct CardBackView: View {
     }
 }
 
-#Preview {
-    CardBackView(text: "Back text", example: "Loren ipsum dolor sit amet, consectetur adipiscing elit.")
+
+
+
+
+#Preview("With example") {
+    let card = Card.sampleData[0]
+    
+    CardBackView(text: card.back, example: card.example)
 }
+
+#Preview("Without example") {
+    let card = Card.sampleData[2]
+    
+    CardBackView(text: card.back)
+}
+

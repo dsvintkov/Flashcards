@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct StudySessionView: View {
     
@@ -141,13 +142,6 @@ struct StudySessionView: View {
 
 
 #Preview {
-    let cards: [Card] = [
-        Card(front: "Front #1", back: "Back #1", imagePath: "question"),
-        Card(front: "Front #2", back: "Back #2"),
-        Card(front: "Front #3", back: "Back #3"),
-        Card(front: "Front #4", back: "Back #4", imagePath: "question"),
-        Card(front: "Front #5", back: "Back #5")
-    ]
-    
-    StudySessionView(cards: cards)
+    StudySessionView(cards: PreviewSampleData.shared.cards)
+        .modelContainer(PreviewSampleData.shared.modelContainer)
 }

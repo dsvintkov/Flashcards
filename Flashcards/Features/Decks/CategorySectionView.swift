@@ -6,9 +6,13 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct CategorySectionView: View {
     var category: Category
+    
+    
+    // MARK: - Body
     
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -28,13 +32,11 @@ struct CategorySectionView: View {
     }
 }
 
+
+
+
+
 #Preview {
-    let category = Category(name: "Math", decks: [
-        Deck(title: "Algebra"),
-        Deck(title: "Geometry"),
-        Deck(title: "Statistics"),
-        Deck(title: "Probability"),
-    ])
-    
-    CategorySectionView(category: category)
+    CategorySectionView(category: PreviewSampleData.shared.categories.first!)
+        .modelContainer(PreviewSampleData.shared.modelContainer)
 }

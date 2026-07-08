@@ -27,6 +27,14 @@ struct CardFrontView: View {
     }
 }
 
-#Preview {
-    CardFrontView(image: "question", text: "Front text")
+#Preview("With image") {
+    let card = Card.sampleData[0]
+    
+    CardFrontView(image: card.imagePath, text: card.front)
+}
+
+#Preview("Without image") {
+    let card = Card.sampleData[1]
+    
+    CardFrontView(image: card.imagePath, text: card.front)
 }

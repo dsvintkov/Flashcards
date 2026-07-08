@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import SwiftData
 
 @main
 struct FlashcardsApp: App {
@@ -13,5 +14,6 @@ struct FlashcardsApp: App {
         WindowGroup {
             ContentView()
         }
+        .modelContainer(for: [Category.self, Deck.self, Card.self])
     }
 }

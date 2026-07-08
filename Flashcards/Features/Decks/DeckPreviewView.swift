@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct DeckPreviewView: View {
     let deck: Deck
@@ -52,7 +53,11 @@ struct DeckPreviewView: View {
     }
 }
 
+
+
+
+
 #Preview {
-    let deck = Deck(title: "Test Deck")
-    DeckPreviewView(deck: deck)
+    DeckPreviewView(deck: PreviewSampleData.shared.deck)
+        .modelContainer(PreviewSampleData.shared.modelContainer)
 }

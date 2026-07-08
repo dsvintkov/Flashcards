@@ -6,12 +6,14 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct FlashcardView: View {
     
     let card: Card
     
     @State private var isFlipped: Bool = false
+    
     
     // MARK: - Body
     
@@ -38,12 +40,6 @@ struct FlashcardView: View {
 }
 
 #Preview {
-    let card = Card(
-        front: "Front",
-        back: "Back",
-        imagePath: "question",
-        example: "Example"
-    )
-    
-    FlashcardView(card: card)
+    FlashcardView(card: PreviewSampleData.shared.cards.first!)
+        .modelContainer(PreviewSampleData.shared.modelContainer)
 }

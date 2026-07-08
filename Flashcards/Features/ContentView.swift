@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct ContentView: View {
     
@@ -27,19 +28,19 @@ struct ContentView: View {
     
     var body: some View {
         TabView(selection: $tab) {
-            MainView()
+            Main()
                 .tabItem {
                     Label("Main", systemImage: "house")
                 }
                 .tag(Tab.main)
             
-            DecksView(categories: [])   // TODO: Убрать узаглушку
+            Decks()   // TODO: Убрать узаглушку
                 .tabItem {
                     Label("Decks", systemImage: "books.vertical")
                 }
                 .tag(Tab.decks)
             
-            SettingsView()
+            Settings()
                 .tabItem {
                     Label("Settings", systemImage: "gear")
                 }
@@ -54,4 +55,5 @@ struct ContentView: View {
 
 #Preview {
     ContentView()
+        .modelContainer(PreviewSampleData.shared.modelContainer)
 }
