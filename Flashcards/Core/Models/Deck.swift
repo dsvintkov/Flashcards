@@ -13,6 +13,9 @@ final class Deck {
     var id = UUID()
     var title: String
     var image: String?
+    var isFavorite = false
+    var createdAt: Date
+    var updatedAt: Date
     
     var category: Category?
     
@@ -26,6 +29,8 @@ final class Deck {
         self.title = title
         self.image = image
         self.category = category
+        self.createdAt = Date()
+        self.updatedAt = Date()
     }
     
     

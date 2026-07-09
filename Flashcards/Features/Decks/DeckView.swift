@@ -18,7 +18,7 @@ struct DeckView: View {
     
     
     // MARK: - Properties
-    @Bindable var deck: Deck
+    let deck: Deck
     
     
     // MARK: - Body

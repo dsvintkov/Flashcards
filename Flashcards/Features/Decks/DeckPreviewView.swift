@@ -9,47 +9,52 @@ import SwiftUI
 import SwiftData
 
 struct DeckPreviewView: View {
-    let deck: Deck
+    
+    //MARK: - Private Constants
+    private enum Constants {
+        static let coverImageHeight: CGFloat = 180
+        
+        static let verticalSpacing: CGFloat = 8
+        static let bottomPadding: CGFloat = 8
+        static let favoriteDeckImagePadding: CGFloat = 8
+        
+        static let cornerRadius: CGFloat = 12
+        
+        static let titleLineLimit = 2
+    }
+    
+    
+    // MARK: - Properties
+    @Bindable var deck: Deck
     
     
     // MARK: - Body
     
     var body: some View {
-        VStack(spacing: 8) {
-            Image(deck.image ?? "question")
-                .resizable()
-                .scaledToFit()
-                .frame(height: 180)
-                .frame(maxWidth: .infinity)
+        VStack(spacing: Constants.verticalSpacing) {
+            ZStack(alignment: .topTrailing) {
+                Image(deck.image ?? AppAssets.Images.fallbackDeckCover)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(height: Constants.coverImageHeight)
+                    .frame(maxWidth: .infinity)
+                
+                FavoriteButton(isFavorite: $deck.isFavorite)
+                    .padding(Constants.favoriteDeckImagePadding)
+            }
             
             Text(deck.title)
                 .font(.headline)
-                .lineLimit(2)
+                .lineLimit(Constants.titleLineLimit)
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: .infinity)
             
-            HStack(spacing: 12) {
-                Spacer()
-                
-                HStack(spacing: 0) {
-                    Text("\(deck.cards.count)")
-                    Image(systemName: "rectangle.stack")
-                }
-                .foregroundStyle(.green)
-                
-                Image(systemName: "graduationcap")
-                    .foregroundStyle(.blue)
-                
-                Image(systemName: "checkmark.circle")
-                    .foregroundStyle(.orange)
-                
-                Spacer()
-            }
-            .padding(.bottom, 8)
+            DeckStatsView(cardsCount: deck.cards.count)
+                .padding(.bottom, Constants.bottomPadding)
         }
-        .clipShape(RoundedRectangle(cornerRadius: 12))
+        .clipShape(RoundedRectangle(cornerRadius: Constants.cornerRadius))
         .overlay {
-            RoundedRectangle(cornerRadius: 12)
+            RoundedRectangle(cornerRadius: Constants.cornerRadius)
                 .stroke(Color.black, lineWidth: 0.2)
         }
     }

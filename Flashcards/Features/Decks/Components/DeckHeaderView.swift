@@ -9,19 +9,24 @@ import SwiftUI
 import SwiftData
 
 struct DeckHeaderView: View {
-    let deck: Deck
+    @Bindable var deck: Deck
     
     
     // MARK: - Body
     
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Image(deck.image ?? AppAssets.Images.fallbackDeckCover)
-                .resizable()
-                .scaledToFit()
-                .frame(maxWidth: .infinity)
-                .frame(height: 300)
-                .padding(.bottom, 8)
+            ZStack (alignment: .topTrailing){
+                Image(deck.image ?? AppAssets.Images.fallbackDeckCover)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 300)
+                
+                FavoriteButton(isFavorite: $deck.isFavorite)
+                    .padding(8)
+            }
+            .padding(.bottom, 8)
             
             Group {
                 Text(deck.title)
