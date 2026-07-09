@@ -38,7 +38,8 @@ struct Decks: View {
                             title: category.name,
                             decks: category.decks.sorted {
                                 $0.updatedAt > $1.updatedAt
-                            }
+                            },
+                            category: category
                         )
                     }
                 }

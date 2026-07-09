@@ -17,8 +17,7 @@ struct DeckHeaderView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             ZStack (alignment: .topTrailing){
-                Image(deck.image ?? AppAssets.Images.fallbackDeckCover)
-                    .resizable()
+                DeckCoverImage(imageData: deck.imageData)
                     .scaledToFit()
                     .frame(maxWidth: .infinity)
                     .frame(height: 300)

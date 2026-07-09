@@ -11,7 +11,10 @@ import SwiftData
 struct CategorySectionView: View {
     let title: String
     let decks: [Deck]
+    var category: Category?
     var canAddDeck = true
+
+    @State private var isPresentingDeckEditor = false
     
     
     // MARK: - Body
@@ -24,9 +27,9 @@ struct CategorySectionView: View {
                 
                 Spacer()
                 
-                if canAddDeck {
-                    Button() {
-                        
+                if canAddDeck, category != nil {
+                    Button {
+                        isPresentingDeckEditor = true
                     } label: {
                         Label("New Deck", systemImage: "plus")
                             .font(.subheadline.weight(.semibold))
@@ -51,7 +54,14 @@ struct CategorySectionView: View {
                     }
                 }
             }
-            
+        }
+        .sheet(isPresented: $isPresentingDeckEditor) {
+            if let category {
+                NavigationStack {
+                    DeckEditor(category: category)
+                }
+                .interactiveDismissDisabled()
+            }
         }
     }
 }
@@ -64,7 +74,11 @@ struct CategorySectionView: View {
     let category = PreviewSampleData.shared.categories.first!
     
     NavigationStack {
-        CategorySectionView(title: category.name, decks: category.decks)
+        CategorySectionView(
+            title: category.name,
+            decks: category.decks,
+            category: category
+        )
             .modelContainer(PreviewSampleData.shared.modelContainer)
     }
 }

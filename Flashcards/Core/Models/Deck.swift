@@ -12,7 +12,7 @@ import SwiftData
 final class Deck {
     var id = UUID()
     var title: String
-    var image: String?
+    @Attribute(.externalStorage) var imageData: Data?
     var isFavorite = false
     var createdAt: Date
     var updatedAt: Date
@@ -25,9 +25,13 @@ final class Deck {
     
     // MARK: - Init
     
-    init(title: String, image: String? = nil, category: Category? = nil) {
+    init(
+        title: String,
+        imageData: Data? = nil,
+        category: Category? = nil
+    ) {
         self.title = title
-        self.image = image
+        self.imageData = imageData
         self.category = category
         self.createdAt = Date()
         self.updatedAt = Date()

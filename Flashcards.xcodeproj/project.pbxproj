@@ -29,6 +29,8 @@
 		00C2B40F2FFFD0A200D12813 /* DeckStatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00C2B4072FFFD0A200D12813 /* DeckStatsView.swift */; };
 		00C2B4102FFFD0A200D12813 /* DeckView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00C2B4082FFFD0A200D12813 /* DeckView.swift */; };
 		00C2B4122FFFD0BE00D12813 /* FavoriteButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00C2B4112FFFD0BE00D12813 /* FavoriteButton.swift */; };
+		00C2B4152FFFD75200D12813 /* DeckEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00C2B4142FFFD75200D12813 /* DeckEditor.swift */; };
+		00C2B4172FFFD90000D12813 /* DeckCoverImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00C2B4162FFFD90000D12813 /* DeckCoverImage.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -55,6 +57,8 @@
 		00C2B4072FFFD0A200D12813 /* DeckStatsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeckStatsView.swift; sourceTree = "<group>"; };
 		00C2B4082FFFD0A200D12813 /* DeckView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeckView.swift; sourceTree = "<group>"; };
 		00C2B4112FFFD0BE00D12813 /* FavoriteButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteButton.swift; sourceTree = "<group>"; };
+		00C2B4142FFFD75200D12813 /* DeckEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeckEditor.swift; sourceTree = "<group>"; };
+		00C2B4162FFFD90000D12813 /* DeckCoverImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeckCoverImage.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -198,8 +202,9 @@
 			isa = PBXGroup;
 			children = (
 				00C2B4062FFFD0A200D12813 /* Decks.swift */,
-				00C2B4082FFFD0A200D12813 /* DeckView.swift */,
 				00C2B4032FFFD0A200D12813 /* CategorySectionView.swift */,
+				00C2B4082FFFD0A200D12813 /* DeckView.swift */,
+				00C2B4142FFFD75200D12813 /* DeckEditor.swift */,
 				00C2B4052FFFD0A200D12813 /* DeckPreviewView.swift */,
 				00C2B4132FFFD49B00D12813 /* Components */,
 			);
@@ -213,6 +218,7 @@
 				00C2B4042FFFD0A200D12813 /* DeckHeaderView.swift */,
 				00C2B4072FFFD0A200D12813 /* DeckStatsView.swift */,
 				00C2B4112FFFD0BE00D12813 /* FavoriteButton.swift */,
+				00C2B4162FFFD90000D12813 /* DeckCoverImage.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -302,6 +308,8 @@
 				00C2B4102FFFD0A200D12813 /* DeckView.swift in Sources */,
 				001BD49C2FF53172000DB867 /* FlashcardsApp.swift in Sources */,
 				00345F1E2FF67C97007A70D2 /* StudySessionView.swift in Sources */,
+				00C2B4152FFFD75200D12813 /* DeckEditor.swift in Sources */,
+				00C2B4172FFFD90000D12813 /* DeckCoverImage.swift in Sources */,
 				00345F202FF69B44007A70D2 /* Deck.swift in Sources */,
 				00B7C6812FF7DD8000818D06 /* Settings.swift in Sources */,
 				00345F1A2FF66BF0007A70D2 /* Card.swift in Sources */,

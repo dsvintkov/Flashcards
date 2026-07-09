@@ -41,6 +41,15 @@ struct DeckView: View {
         .navigationTitle(deck.title)
         .navigationBarTitleDisplayMode(.inline)
         .scrollIndicators(.hidden)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                NavigationLink {
+                    DeckEditor(deck: deck)
+                } label: {
+                    Label("Edit", systemImage: "pencil")
+                }
+            }
+        }
     }
 }
 
