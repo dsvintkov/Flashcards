@@ -22,8 +22,13 @@ struct CategorySectionView: View {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 12) {
                     ForEach(category.decks, id: \.id) { deck in
-                        DeckPreviewView(deck: deck)
-                            .frame(width: 180)
+                        NavigationLink {
+                            DeckView(deck: deck)
+                        } label: {
+                            DeckPreviewView(deck: deck)
+                                .frame(width: 180)
+                        }
+                        .buttonStyle(.plain)
                     }
                 }
             }

@@ -25,6 +25,8 @@ struct DeckPreviewView: View {
             Text(deck.title)
                 .font(.headline)
                 .lineLimit(2)
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: .infinity)
             
             HStack(spacing: 12) {
                 Spacer()

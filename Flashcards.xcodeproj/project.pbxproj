@@ -23,6 +23,10 @@
 		00B7C67F2FF7DD3B00818D06 /* Main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00B7C67E2FF7DD3B00818D06 /* Main.swift */; };
 		00B7C6812FF7DD8000818D06 /* Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00B7C6802FF7DD8000818D06 /* Settings.swift */; };
 		00C14F002FFE6CE500BD71F8 /* PreviewSampleData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00C14EFF2FFE6CE500BD71F8 /* PreviewSampleData.swift */; };
+		00C14F032FFE837300BD71F8 /* DeckView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00C14F022FFE837300BD71F8 /* DeckView.swift */; };
+		00C14F062FFE88FD00BD71F8 /* AppAssets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00C14F052FFE88FD00BD71F8 /* AppAssets.swift */; };
+		00C14F082FFE96DB00BD71F8 /* CardRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00C14F072FFE96DB00BD71F8 /* CardRow.swift */; };
+		00C2B3E02FFFA3FF00D12813 /* DeckHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00C2B3DF2FFFA3FF00D12813 /* DeckHeaderView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -43,6 +47,10 @@
 		00B7C67E2FF7DD3B00818D06 /* Main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Main.swift; sourceTree = "<group>"; };
 		00B7C6802FF7DD8000818D06 /* Settings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Settings.swift; sourceTree = "<group>"; };
 		00C14EFF2FFE6CE500BD71F8 /* PreviewSampleData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewSampleData.swift; sourceTree = "<group>"; };
+		00C14F022FFE837300BD71F8 /* DeckView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeckView.swift; sourceTree = "<group>"; };
+		00C14F052FFE88FD00BD71F8 /* AppAssets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppAssets.swift; sourceTree = "<group>"; };
+		00C14F072FFE96DB00BD71F8 /* CardRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardRow.swift; sourceTree = "<group>"; };
+		00C2B3DF2FFFA3FF00D12813 /* DeckHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeckHeaderView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -118,6 +126,8 @@
 			isa = PBXGroup;
 			children = (
 				001BD4A22FF54DCC000DB867 /* Models */,
+				00C14F012FFE7F2F00BD71F8 /* Services */,
+				00C14F042FFE88E800BD71F8 /* Constants */,
 			);
 			path = Core;
 			sourceTree = "<group>";
@@ -143,7 +153,10 @@
 			children = (
 				00B7C67C2FF7CA1500818D06 /* Decks.swift */,
 				00B7C6782FF7B9B900818D06 /* CategorySectionView.swift */,
+				00C14F022FFE837300BD71F8 /* DeckView.swift */,
 				00345F212FF69C0E007A70D2 /* DeckPreviewView.swift */,
+				00C14F072FFE96DB00BD71F8 /* CardRow.swift */,
+				00C2B3DF2FFFA3FF00D12813 /* DeckHeaderView.swift */,
 			);
 			path = Decks;
 			sourceTree = "<group>";
@@ -173,6 +186,21 @@
 				00C14EFF2FFE6CE500BD71F8 /* PreviewSampleData.swift */,
 			);
 			path = Support;
+			sourceTree = "<group>";
+		};
+		00C14F012FFE7F2F00BD71F8 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		00C14F042FFE88E800BD71F8 /* Constants */ = {
+			isa = PBXGroup;
+			children = (
+				00C14F052FFE88FD00BD71F8 /* AppAssets.swift */,
+			);
+			path = Constants;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -250,6 +278,7 @@
 				001BD49B2FF53172000DB867 /* ContentView.swift in Sources */,
 				00B7C67F2FF7DD3B00818D06 /* Main.swift in Sources */,
 				00345F1C2FF67113007A70D2 /* FlashcardView.swift in Sources */,
+				00C14F062FFE88FD00BD71F8 /* AppAssets.swift in Sources */,
 				001BD49C2FF53172000DB867 /* FlashcardsApp.swift in Sources */,
 				00B7C6792FF7B9B900818D06 /* CategorySectionView.swift in Sources */,
 				00345F1E2FF67C97007A70D2 /* StudySessionView.swift in Sources */,
@@ -258,9 +287,12 @@
 				00345F1A2FF66BF0007A70D2 /* Card.swift in Sources */,
 				00345F222FF69C0E007A70D2 /* DeckPreviewView.swift in Sources */,
 				001BD4A12FF54BEA000DB867 /* CardFrontView.swift in Sources */,
+				00C14F032FFE837300BD71F8 /* DeckView.swift in Sources */,
 				00C14F002FFE6CE500BD71F8 /* PreviewSampleData.swift in Sources */,
 				001BD4A42FF54E1A000DB867 /* CardBackView.swift in Sources */,
+				00C2B3E02FFFA3FF00D12813 /* DeckHeaderView.swift in Sources */,
 				00B7C67B2FF7BA4C00818D06 /* Category.swift in Sources */,
+				00C14F082FFE96DB00BD71F8 /* CardRow.swift in Sources */,
 				00B7C67D2FF7CA1500818D06 /* Decks.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
