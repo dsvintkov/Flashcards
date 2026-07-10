@@ -11,7 +11,7 @@ import SwiftData
 @Model
 final class Category {
     var id = UUID()
-    var name: String
+    @Attribute(.unique) var name: String
     
     @Relationship(deleteRule: .cascade)
     var decks = [Deck]()
