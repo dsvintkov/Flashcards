@@ -11,10 +11,6 @@ import SwiftData
 struct CategorySectionView: View {
     let title: String
     let decks: [Deck]
-    var category: Category?
-    var canAddDeck = true
-
-    @State private var isPresentingDeckEditor = false
     
     
     // MARK: - Body
@@ -24,21 +20,6 @@ struct CategorySectionView: View {
             HStack {
                 Text(title)
                     .font(.title3.bold())
-                
-                Spacer()
-                
-                if canAddDeck, category != nil {
-                    Button {
-                        isPresentingDeckEditor = true
-                    } label: {
-                        Label("New Deck", systemImage: "plus")
-                            .font(.subheadline.weight(.semibold))
-                            .padding(.horizontal, 10)
-                            .padding(.vertical, 7)
-                            .foregroundStyle(.tint)
-                            .background(.tint.opacity(0.12), in: Capsule())
-                    }
-                }
             }
             
             ScrollView(.horizontal, showsIndicators: false) {
@@ -55,14 +36,6 @@ struct CategorySectionView: View {
                 }
             }
         }
-        .sheet(isPresented: $isPresentingDeckEditor) {
-            if let category {
-                NavigationStack {
-                    DeckEditor(category: category)
-                }
-                .interactiveDismissDisabled()
-            }
-        }
     }
 }
 
@@ -74,11 +47,7 @@ struct CategorySectionView: View {
     let category = PreviewSampleData.shared.categories.first!
     
     NavigationStack {
-        CategorySectionView(
-            title: category.name,
-            decks: category.decks,
-            category: category
-        )
+        CategorySectionView(title: category.name, decks: category.decks)
             .modelContainer(PreviewSampleData.shared.modelContainer)
     }
 }

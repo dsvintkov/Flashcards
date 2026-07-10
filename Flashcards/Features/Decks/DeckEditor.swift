@@ -20,6 +20,7 @@ struct DeckEditor: View {
     @Query(sort: \Category.name) private var categories: [Category]
 
     private let deck: Deck?
+    private let onDeckCreated: ((Deck) -> Void)?
 
     @State private var title: String
     @State private var imageData: Data?
@@ -35,16 +36,18 @@ struct DeckEditor: View {
 
     // MARK: - Init
 
-    init(category: Category) {
+    init(onDeckCreated: ((Deck) -> Void)? = nil) {
         self.deck = nil
+        self.onDeckCreated = onDeckCreated
         _title = State(initialValue: "")
         _imageData = State(initialValue: nil)
         _categorySelectionMode = State(initialValue: .existing)
-        _selectedCategoryID = State(initialValue: category.id)
+        _selectedCategoryID = State(initialValue: nil)
     }
 
     init(deck: Deck) {
         self.deck = deck
+        self.onDeckCreated = nil
         _title = State(initialValue: deck.title)
         _imageData = State(initialValue: deck.imageData)
         _categorySelectionMode = State(
@@ -69,6 +72,9 @@ struct DeckEditor: View {
         }
         .onChange(of: selectedPhoto) {
             loadSelectedPhoto()
+        }
+        .onAppear {
+            prepareCategorySelectionIfNeeded()
         }
         .alert(
             "Couldn’t Load Photo",
@@ -118,7 +124,7 @@ struct DeckEditor: View {
     }
 
     private var detailsSection: some View {
-        Section("Deck") {
+        Section("Details") {
             TextField("Title", text: $title)
         }
     }
@@ -207,11 +213,16 @@ struct DeckEditor: View {
         let cleanTitle = title.trimmingCharacters(in: .whitespacesAndNewlines)
         guard let selectedCategory = resolveSelectedCategory() else { return }
 
+        let savedDeck: Deck
+        let isNewDeck: Bool
+
         if let deck {
             deck.title = cleanTitle
             deck.imageData = imageData
             deck.category = selectedCategory
             deck.updatedAt = Date()
+            savedDeck = deck
+            isNewDeck = false
         } else {
             let newDeck = Deck(
                 title: cleanTitle,
@@ -219,10 +230,26 @@ struct DeckEditor: View {
                 category: selectedCategory
             )
             modelContext.insert(newDeck)
+            savedDeck = newDeck
+            isNewDeck = true
         }
 
-        try? modelContext.save()
-        dismiss()
+        do {
+            try modelContext.save()
+        } catch {
+            return
+        }
+
+        if isNewDeck, let onDeckCreated {
+            onDeckCreated(savedDeck)
+
+            Task { @MainActor in
+                await Task.yield()
+                dismiss()
+            }
+        } else {
+            dismiss()
+        }
     }
 
     private func resolveSelectedCategory() -> Category? {
@@ -243,6 +270,16 @@ struct DeckEditor: View {
             let category = Category(name: cleanName)
             modelContext.insert(category)
             return category
+        }
+    }
+
+    private func prepareCategorySelectionIfNeeded() {
+        guard deck == nil, selectedCategoryID == nil else { return }
+
+        if let firstCategory = categories.first {
+            selectedCategoryID = firstCategory.id
+        } else {
+            categorySelectionMode = .new
         }
     }
     
@@ -270,7 +307,7 @@ struct DeckEditor: View {
 
 #Preview("Create") {
     NavigationStack {
-        DeckEditor(category: PreviewSampleData.shared.categories.first!)
+        DeckEditor()
     }
     .modelContainer(PreviewSampleData.shared.modelContainer)
 }
