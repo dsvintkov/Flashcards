@@ -33,7 +33,10 @@ struct DeckPreviewView: View {
     var body: some View {
         VStack(spacing: Constants.verticalSpacing) {
             ZStack(alignment: .topTrailing) {
-                DeckCoverImage(imageData: deck.imageData)
+                StoredImage(
+                    imageData: deck.imageData,
+                    fallback: Image(AppAssets.Images.fallbackDeckCover)
+                )
                     .scaledToFit()
                     .frame(height: Constants.coverImageHeight)
                     .frame(maxWidth: .infinity)

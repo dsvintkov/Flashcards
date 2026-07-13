@@ -10,6 +10,8 @@ import SwiftData
 
 struct DeckHeaderView: View {
     @Bindable var deck: Deck
+    
+    var onAddCard: () -> Void
 
 
     // MARK: - Body
@@ -17,7 +19,10 @@ struct DeckHeaderView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             ZStack (alignment: .topTrailing){
-                DeckCoverImage(imageData: deck.imageData)
+                StoredImage(
+                    imageData: deck.imageData,
+                    fallback: Image(AppAssets.Images.fallbackDeckCover)
+                )
                     .scaledToFit()
                     .frame(maxWidth: .infinity)
                     .frame(height: 300)
@@ -40,7 +45,7 @@ struct DeckHeaderView: View {
                 Spacer()
 
                 AddCardButton {
-                    
+                    onAddCard()
                 }
             }
             .padding(.horizontal, 8)
@@ -53,6 +58,6 @@ struct DeckHeaderView: View {
 
 
 #Preview {
-    DeckHeaderView(deck: PreviewSampleData.shared.deck)
+    DeckHeaderView(deck: PreviewSampleData.shared.deck){}
         .modelContainer(PreviewSampleData.shared.modelContainer)
 }

@@ -28,10 +28,8 @@ struct DeckEditor: View {
     @State private var categorySelectionMode: CategorySelectionMode
     @State private var selectedCategoryID: UUID?
     @State private var newCategoryName = ""
-
-    @State private var selectedPhoto: PhotosPickerItem?
+    
     @State private var isLoadingPhoto = false
-    @State private var photoError: String?
 
 
     // MARK: - Init
@@ -61,7 +59,6 @@ struct DeckEditor: View {
     
     var body: some View {
         Form {
-            photoSection
             detailsSection
             categorySection
         }
@@ -70,61 +67,24 @@ struct DeckEditor: View {
         .toolbar {
             editorToolbar
         }
-        .onChange(of: selectedPhoto) {
-            loadSelectedPhoto()
-        }
         .onAppear {
             prepareCategorySelectionIfNeeded()
-        }
-        .alert(
-            "Couldn’t Load Photo",
-            isPresented: Binding(
-                get: { photoError != nil },
-                set: { isPresented in
-                    if !isPresented {
-                        photoError = nil
-                    }
-                }
-            )
-        ) {
-            Button("OK", role: .cancel) {
-                photoError = nil
-            }
-        } message: {
-            Text(photoError ?? "")
         }
     }
 
 
     // MARK: - Content
 
-    private var photoSection: some View {
-        Section {
-            DeckCoverImage(imageData: imageData)
-                .scaledToFill()
-                .frame(maxWidth: .infinity)
-                .frame(height: 220)
-                .clipShape(RoundedRectangle(cornerRadius: 16))
-
-            PhotosPicker(selection: $selectedPhoto, matching: .images) {
-                Label(
-                    imageData == nil ? "Choose Photo" : "Change Photo",
-                    systemImage: "photo.on.rectangle"
-                )
-            }
-            .disabled(isLoadingPhoto)
-
-            if imageData != nil {
-                Button("Remove Photo", role: .destructive) {
-                    imageData = nil
-                    selectedPhoto = nil
-                }
-            }
-        }
-    }
-
     private var detailsSection: some View {
-        Section("Details") {
+        Section {
+            PhotoPickerView(imageData: $imageData, isLoading: $isLoadingPhoto) { imageData in
+                StoredImage(imageData: imageData)
+                    .scaledToFill()
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 220)
+                    .clipShape(RoundedRectangle(cornerRadius: 16))
+            }
+            
             TextField("Title", text: $title)
         }
     }
@@ -180,33 +140,8 @@ struct DeckEditor: View {
                 .disabled(!canSave)
         }
     }
-
-
-    // MARK: - Photo
-
-    private func loadSelectedPhoto() {
-        guard let selectedPhoto else { return }
-
-        isLoadingPhoto = true
-        photoError = nil
-
-        Task {
-            do {
-                let data = try await selectedPhoto.loadTransferable(type: Data.self)
-                await MainActor.run {
-                    imageData = data
-                    isLoadingPhoto = false
-                }
-            } catch {
-                await MainActor.run {
-                    photoError = error.localizedDescription
-                    isLoadingPhoto = false
-                }
-            }
-        }
-    }
-
-
+    
+    
     // MARK: - Private Methods
 
     private func save() {

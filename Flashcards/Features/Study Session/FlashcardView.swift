@@ -19,7 +19,7 @@ struct FlashcardView: View {
     
     var body: some View {
         ZStack {
-            CardFrontView(image: card.imagePath, text: card.front)
+            CardFrontView(imageData: card.imageData, text: card.front)
                 .opacity(isFlipped ? 0 : 1)
             
             CardBackView(text: card.back, example: card.example)

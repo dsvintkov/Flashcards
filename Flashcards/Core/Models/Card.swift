@@ -13,7 +13,7 @@ final class Card {
     var id = UUID()
     var front: String
     var back: String
-    var imagePath: String?
+    @Attribute(.externalStorage) var imageData: Data?
     var example: String?
     
     var deck: Deck?
@@ -23,13 +23,13 @@ final class Card {
     
     init(front: String,
          back: String,
-         imagePath: String? = nil,
+         imageData: Data? = nil,
          example: String? = nil,
          deck: Deck? = nil
     ) {
         self.front = front
         self.back = back
-        self.imagePath = imagePath
+        self.imageData = imageData
         self.example = example
         self.deck = deck
     }
@@ -38,7 +38,7 @@ final class Card {
     // MARK: - Sample Data
     
     static let sampleData: [Card] = [
-        Card(front: "Surface", back: "Поверхность", imagePath: "question", example: "The surface of the lake is blue."),
+        Card(front: "Surface", back: "Поверхность", example: "The surface of the lake is blue."),
         Card(front: "To leak", back: "Течь", example: "To leak water from a tap."),
         Card(front: "Realm", back: "Сфера, цартство"),
         Card(front: "Ocean", back: "Океан", example: "The Atlantic Ocean is the largest ocean in the world."),

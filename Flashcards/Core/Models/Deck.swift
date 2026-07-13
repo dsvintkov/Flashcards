@@ -19,7 +19,7 @@ final class Deck {
     
     var category: Category?
     
-    @Relationship(deleteRule: .cascade)
+    @Relationship(deleteRule: .cascade, inverse: \Card.deck)
     var cards: [Card] = []
     
     

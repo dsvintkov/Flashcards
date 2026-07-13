@@ -14,10 +14,15 @@ struct DeckView: View {
     private enum Constants {
         static let verticalPadding: CGFloat = 6
         static let horizontalPadding: CGFloat = 8
+        static let headerBottomPadding: CGFloat = 12
     }
     
     
     // MARK: - Properties
+    @Environment(\.modelContext) private var context
+
+    @State private var isPresentingCardEditor = false
+    
     let deck: Deck
     
     
@@ -26,11 +31,20 @@ struct DeckView: View {
     var body: some View {
         List {
             Group {
-                DeckHeaderView(deck: deck)
+                DeckHeaderView(deck: deck) {
+                    isPresentingCardEditor = true
+                }
+                .padding(.bottom, Constants.headerBottomPadding)
                 
                 ForEach(deck.cards) { card in
-                    CardRow(card: card)
+                    NavigationLink {
+                        CardEditor(deck: deck, card: card)
+                    } label: {
+                        CardRow(card: card)
+                    }
+                    .buttonStyle(.plain)
                 }
+                .onDelete(perform: deleteCard(indexes:))
                 .padding(.vertical, Constants.verticalPadding)
                 .padding(.horizontal, Constants.horizontalPadding)
             }
@@ -40,6 +54,10 @@ struct DeckView: View {
         .listStyle(.plain)
         .navigationTitle(deck.title)
         .navigationBarTitleDisplayMode(.inline)
+        .navigationLinkIndicatorVisibility(.hidden)
+        .navigationDestination(isPresented: $isPresentingCardEditor) {
+            CardEditor(deck: deck)
+        }
         .scrollIndicators(.hidden)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
@@ -49,6 +67,15 @@ struct DeckView: View {
                     Label("Edit", systemImage: "pencil")
                 }
             }
+        }
+    }
+    
+    
+    // MARK:
+    
+    private func deleteCard(indexes: IndexSet) {
+        for index in indexes {
+            context.delete(deck.cards[index])
         }
     }
 }

@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct CardFrontView: View {
-    var image: String?
+    var imageData: Data?
     let text: String
     
     
@@ -16,25 +16,21 @@ struct CardFrontView: View {
     
     var body: some View {
         VStack(spacing: 16) {
-            if let image {
-                Image(image)
-                    .resizable()
-                    .aspectRatio(contentMode: .fit)
-            }
+            StoredImage(imageData: imageData)
+                .scaledToFit()
+
             Text(text)
                 .font(.title)
         }
     }
 }
 
-#Preview("With image") {
-    let card = Card.sampleData[0]
-    
-    CardFrontView(image: card.imagePath, text: card.front)
-}
+
+
+
 
 #Preview("Without image") {
     let card = Card.sampleData[1]
     
-    CardFrontView(image: card.imagePath, text: card.front)
+    CardFrontView(imageData: card.imageData, text: card.front)
 }
