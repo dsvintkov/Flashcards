@@ -12,6 +12,8 @@ struct CategorySectionView: View {
     let title: String
     let decks: [Deck]
     
+    var onRename: (() -> Void)?
+    
     
     // MARK: - Body
     
@@ -20,6 +22,20 @@ struct CategorySectionView: View {
             HStack {
                 Text(title)
                     .font(.title3.bold())
+                
+                Spacer()
+                
+                if let onRename {
+                    Menu {
+                        Button("Rename", systemImage: "pencil") {
+                            onRename()
+                        }
+                    } label: {
+                        Image(systemName: "ellipsis")
+                            .frame(width: 32, height: 32)
+                            .contentShape(Rectangle())
+                    }
+                }
             }
             
             ScrollView(.horizontal, showsIndicators: false) {
@@ -47,7 +63,7 @@ struct CategorySectionView: View {
     let category = PreviewSampleData.shared.categories.first!
     
     NavigationStack {
-        CategorySectionView(title: category.name, decks: category.decks)
+        CategorySectionView(title: category.name, decks: category.decks){}
             .modelContainer(PreviewSampleData.shared.modelContainer)
     }
 }
