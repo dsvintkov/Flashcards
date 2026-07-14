@@ -18,23 +18,11 @@ struct Decks: View {
         order: .reverse
     )
     private var favoriteDecks: [Deck]
+    
+    @State private var categoryAction: CategoryAction?
 
     @State private var isPresentingDeckEditor = false
     @State private var presentedDeck: Deck?
-    
-    @State private var categoryBeingRenamed: Category?
-    @State private var categoryName = ""
-    @State private var renameErrorMessage: String?
-    @State private var isShowingRenameAlert = false
-    
-    
-    private var canRenameCategory: Bool {
-        guard let category = categoryBeingRenamed else { return false }
-
-        let cleanName = categoryName.trimmingCharacters(in: .whitespacesAndNewlines)
-
-        return !cleanName.isEmpty && cleanName != category.name
-    }
     
     
     // MARK: - Body
@@ -49,7 +37,7 @@ struct Decks: View {
                             decks: favoriteDecks
                         )
                     }
-
+                    
                     newDeckAction
                     
                     ForEach(categories) { category in
@@ -57,10 +45,12 @@ struct Decks: View {
                             title: category.name,
                             decks: category.decks.sorted {
                                 $0.updatedAt > $1.updatedAt
-                            }, onRename: {
-                                categoryBeingRenamed = category
-                                categoryName = category.name
-                                isShowingRenameAlert = true
+                            },
+                            onRename: {
+                                categoryAction = .rename(category)
+                            },
+                            onDelete: {
+                                categoryAction = .delete(category)
                             }
                         )
                     }
@@ -78,33 +68,10 @@ struct Decks: View {
                 }
                 .interactiveDismissDisabled()
             }
-            .alert("Rename Category", isPresented: $isShowingRenameAlert) {
-                TextField("Category name", text: $categoryName)
-
-                Button("Cancel", role: .cancel) {}
-
-                Button("Save") {
-                    renameCategory()
-                }
-                .disabled(!canRenameCategory)
-            } message: {
-                Text("Enter a new category name.")
-            }
-            .alert(
-                "Couldn’t Rename Category",
-                isPresented: Binding(
-                    get: { renameErrorMessage != nil },
-                    set: {
-                        if !$0 { renameErrorMessage = nil }
-                    }
-                )
-            ) {
-                Button("OK", role: .cancel) {
-                    renameErrorMessage = nil
-                }
-            } message: {
-                Text(renameErrorMessage ?? "")
-            }
+            .categoryActions(
+                action: $categoryAction,
+                categories: categories
+            )
         }
     }
 
@@ -162,40 +129,6 @@ struct Decks: View {
         }
     }
     
-    
-    // MARK: - Private Methods
-    
-    private func renameCategory() {
-        guard let category = categoryBeingRenamed else { return }
-        
-        let cleanName = categoryName.trimmingCharacters(in: .whitespacesAndNewlines)
-        
-        let categoryWithSameNameExists = categories.contains {
-            $0.id != category.id &&
-            $0.name.localizedCaseInsensitiveCompare(cleanName) == .orderedSame
-        }
-        
-        guard !categoryWithSameNameExists else {
-            renameErrorMessage = "A category with this name already exists."
-            return
-        }
-        
-        guard category.name != cleanName else {
-            categoryBeingRenamed = nil
-            return
-        }
-        
-        let previousName = category.name
-        category.name = cleanName
-        
-        do {
-            try modelContext.save()
-            categoryBeingRenamed = nil
-        } catch {
-            category.name = previousName
-            renameErrorMessage = "Couldn’t rename the category. Please try again."
-        }
-    }
 }
 
 

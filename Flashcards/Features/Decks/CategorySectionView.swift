@@ -13,6 +13,11 @@ struct CategorySectionView: View {
     let decks: [Deck]
     
     var onRename: (() -> Void)?
+    var onDelete: (() -> Void)?
+    
+    private var hasActions: Bool {
+        onRename != nil || onDelete != nil
+    }
     
     
     // MARK: - Body
@@ -25,10 +30,22 @@ struct CategorySectionView: View {
                 
                 Spacer()
                 
-                if let onRename {
+                if hasActions {
                     Menu {
-                        Button("Rename", systemImage: "pencil") {
-                            onRename()
+                        if let onRename {
+                            Button("Rename", systemImage: "pencil") {
+                                onRename()
+                            }
+                        }
+                        
+                        if let onDelete {
+                            Divider()
+                            
+                            Button(role: .destructive) {
+                                onDelete()
+                            } label: {
+                                Label("Delete", systemImage: "trash")
+                            }
                         }
                     } label: {
                         Image(systemName: "ellipsis")
@@ -63,7 +80,12 @@ struct CategorySectionView: View {
     let category = PreviewSampleData.shared.categories.first!
     
     NavigationStack {
-        CategorySectionView(title: category.name, decks: category.decks){}
+        CategorySectionView(
+            title: category.name,
+            decks: category.decks,
+            onRename: {},
+            onDelete: {}
+        )
             .modelContainer(PreviewSampleData.shared.modelContainer)
     }
 }

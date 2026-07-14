@@ -19,6 +19,7 @@
 		003AE36C3004FBB600ADB9FB /* PhotoPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 003AE36B3004FBB600ADB9FB /* PhotoPickerView.swift */; };
 		005072FA30012EF700FE5A26 /* AddCardButtonLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 005072F930012EF700FE5A26 /* AddCardButtonLabel.swift */; };
 		005072FE3001374C00FE5A26 /* CardEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 005072FD3001374C00FE5A26 /* CardEditor.swift */; };
+		00B5AEF83006403D00AFEB5E /* CategoryActionsModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00B5AEF73006403D00AFEB5E /* CategoryActionsModifier.swift */; };
 		00B7C67B2FF7BA4C00818D06 /* Category.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00B7C67A2FF7BA4C00818D06 /* Category.swift */; };
 		00B7C67F2FF7DD3B00818D06 /* Main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00B7C67E2FF7DD3B00818D06 /* Main.swift */; };
 		00B7C6812FF7DD8000818D06 /* Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00B7C6802FF7DD8000818D06 /* Settings.swift */; };
@@ -50,6 +51,7 @@
 		003AE36B3004FBB600ADB9FB /* PhotoPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoPickerView.swift; sourceTree = "<group>"; };
 		005072F930012EF700FE5A26 /* AddCardButtonLabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddCardButtonLabel.swift; sourceTree = "<group>"; };
 		005072FD3001374C00FE5A26 /* CardEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardEditor.swift; sourceTree = "<group>"; };
+		00B5AEF73006403D00AFEB5E /* CategoryActionsModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryActionsModifier.swift; sourceTree = "<group>"; };
 		00B7C67A2FF7BA4C00818D06 /* Category.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Category.swift; sourceTree = "<group>"; };
 		00B7C67E2FF7DD3B00818D06 /* Main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Main.swift; sourceTree = "<group>"; };
 		00B7C6802FF7DD8000818D06 /* Settings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Settings.swift; sourceTree = "<group>"; };
@@ -208,6 +210,7 @@
 			isa = PBXGroup;
 			children = (
 				00C2B4062FFFD0A200D12813 /* Decks.swift */,
+				00B5AEF73006403D00AFEB5E /* CategoryActionsModifier.swift */,
 				00C2B4032FFFD0A200D12813 /* CategorySectionView.swift */,
 				00C2B4082FFFD0A200D12813 /* DeckView.swift */,
 				00C2B4142FFFD75200D12813 /* DeckEditor.swift */,
@@ -309,6 +312,7 @@
 				00345F1C2FF67113007A70D2 /* FlashcardView.swift in Sources */,
 				00C14F062FFE88FD00BD71F8 /* AppAssets.swift in Sources */,
 				00C2B40A2FFFD0A200D12813 /* CardRow.swift in Sources */,
+				00B5AEF83006403D00AFEB5E /* CategoryActionsModifier.swift in Sources */,
 				00C2B40B2FFFD0A200D12813 /* CategorySectionView.swift in Sources */,
 				00C2B40C2FFFD0A200D12813 /* DeckHeaderView.swift in Sources */,
 				00C2B40D2FFFD0A200D12813 /* DeckPreviewView.swift in Sources */,
