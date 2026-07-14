@@ -28,7 +28,7 @@ struct FavoriteButton: View {
             Image(systemName: isFavorite ? "heart.fill" : "heart")
                 .font(.system(size: Constants.imageSize))
         }
-        .foregroundStyle(isFavorite ? .red : .primary)
+        .foregroundStyle(isFavorite ? .red : .gray)
     }
 }
 

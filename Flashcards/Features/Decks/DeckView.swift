@@ -23,7 +23,7 @@ struct DeckView: View {
 
     @State private var isPresentingCardEditor = false
     
-    let deck: Deck
+    @Bindable var deck: Deck
     
     
     // MARK: - Body
@@ -52,6 +52,7 @@ struct DeckView: View {
             .listRowSeparator(.hidden)
         }
         .listStyle(.plain)
+        .ignoresSafeArea(edges: .top)
         .navigationTitle(deck.title)
         .navigationBarTitleDisplayMode(.inline)
         .navigationLinkIndicatorVisibility(.hidden)
@@ -60,7 +61,9 @@ struct DeckView: View {
         }
         .scrollIndicators(.hidden)
         .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
+            ToolbarItemGroup(placement: .topBarTrailing) {
+                FavoriteButton(isFavorite: $deck.isFavorite)
+                
                 NavigationLink {
                     DeckEditor(deck: deck)
                 } label: {
@@ -71,13 +74,14 @@ struct DeckView: View {
     }
     
     
-    // MARK:
+    // MARK: - Actions
     
     private func deleteCard(indexes: IndexSet) {
         for index in indexes {
             context.delete(deck.cards[index])
         }
     }
+    
 }
 
 
