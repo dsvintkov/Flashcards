@@ -30,7 +30,7 @@ struct StudySessionView: View {
             
             FlashcardView(card: cards[currentIndex])
                 .id(cards[currentIndex].id)
-                .background(Color.yellow.opacity(0.3))
+                .background(cards[currentIndex].color?.swiftUIColor ?? .gray.opacity(0.1))
                 .clipShape(RoundedRectangle(cornerRadius: 16))
                 .overlay {
                     RoundedRectangle(cornerRadius: 16)

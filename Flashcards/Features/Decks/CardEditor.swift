@@ -20,8 +20,9 @@ struct CardEditor: View {
     @State private var front: String
     @State private var back: String
     @State private var example: String
-    
+    @State private var selectedColor: CardColor?
     @State private var selectedDeckID: UUID
+    
     @State private var isLoadingPhoto = false
     
     private var canSave: Bool {
@@ -41,6 +42,7 @@ struct CardEditor: View {
         _back = State(initialValue: card?.back ?? "")
         _example = State(initialValue: card?.example ?? "")
         _imageData = State(initialValue: card?.imageData)
+        _selectedColor = State(initialValue: card?.color)
         
         _selectedDeckID = State(
             initialValue: card?.deck?.id ?? deck.id
@@ -66,7 +68,8 @@ struct CardEditor: View {
             
             Section("Back") {
                 TextField("Back", text: $back)
-                TextField("Example", text: $example)
+                TextField("Example", text: $example, axis: .vertical)
+                    .lineLimit(3...6)
             }
             
             Section() {
@@ -83,6 +86,14 @@ struct CardEditor: View {
                                 .tag(deck.id)
                         }
                     }
+                }
+                
+                HStack {
+                    Text("Color")
+                    
+                    Spacer()
+                    
+                    CardColorPicker(selection: $selectedColor)
                 }
             }
         }
@@ -114,6 +125,7 @@ struct CardEditor: View {
             card.back = cleanBack
             card.imageData = imageData
             card.example = example.nilIfEmpty
+            card.color = selectedColor
             card.deck = selectedDeck
         } else {
             let newCard = Card(
@@ -121,6 +133,7 @@ struct CardEditor: View {
                 back: back,
                 imageData: imageData,
                 example: example.nilIfEmpty,
+                color: selectedColor,
                 deck: selectedDeck
             )
             
@@ -156,9 +169,17 @@ private extension String {
 
 
 
-#Preview {
+#Preview("New Card") {
     NavigationStack {
         CardEditor(deck: PreviewSampleData.shared.deck)
+            .modelContainer(PreviewSampleData.shared.modelContainer)
+    }
+}
+
+#Preview("Edit Card") {
+    NavigationStack {
+        CardEditor(deck: PreviewSampleData.shared.deck,
+                   card: PreviewSampleData.shared.cards.first!)
             .modelContainer(PreviewSampleData.shared.modelContainer)
     }
 }

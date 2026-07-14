@@ -38,7 +38,7 @@ struct CardRow: View {
         .padding(Constants.padding)
         .background {
             RoundedRectangle(cornerRadius: Constants.cornerRadius)
-                .fill(.background)
+                .fill(card.color?.swiftUIColor ?? .gray.opacity(0.1))
                 .shadow(
                     color: Constants.shadowColor,
                     radius: Constants.shadowRadius,
