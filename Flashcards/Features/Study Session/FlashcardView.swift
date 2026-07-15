@@ -9,24 +9,43 @@ import SwiftUI
 import SwiftData
 
 struct FlashcardView: View {
-    
+
+    // MARK: - Private Constants
+    private enum Constants {
+        static let cornerRadius: CGFloat = 16
+        static let borderWidth: CGFloat = 0.2
+        static let defaultColor = Color.gray.opacity(0.1)
+    }
+
+
+    // MARK: - Properties
     let card: Card
-    
+
     @State private var isFlipped: Bool = false
-    
-    
+
+
     // MARK: - Body
-    
     var body: some View {
         ZStack {
-            CardFrontView(imageData: card.imageData, text: card.front)
-                .opacity(isFlipped ? 0 : 1)
-            
-            CardBackView(text: card.back, example: card.example)
-                .opacity(isFlipped ? 1 : 0)
-                .rotation3DEffect(.degrees(180), axis: (x: 0, y: 1, z: 0))
+            AnimatedCardFace(rotation: isFlipped ? 180 : 0, face: .front) {
+                CardFrontView(imageData: card.imageData, text: card.front)
+            }
+
+            AnimatedCardFace(rotation: isFlipped ? 180 : 0,face: .back) {
+                CardBackView(text: card.back, example: card.example)
+                    .rotation3DEffect(.degrees(180), axis: (x: 0, y: 1, z: 0))
+            }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background {
+            RoundedRectangle(cornerRadius: Constants.cornerRadius)
+                .fill(card.color?.swiftUIColor ?? Constants.defaultColor)
+        }
+        .clipShape(RoundedRectangle(cornerRadius: Constants.cornerRadius))
+        .overlay {
+            RoundedRectangle(cornerRadius: Constants.cornerRadius)
+                .stroke(.black, lineWidth: Constants.borderWidth)
+        }
         .rotation3DEffect(
             .degrees(isFlipped ? 180 : 0),
             axis: (x: 0, y: 1, z: 0)
@@ -36,10 +55,64 @@ struct FlashcardView: View {
             isFlipped.toggle()
         }
     }
+
+}
+
+
+
+private struct AnimatedCardFace<Content: View>: View, Animatable {
+    
+    enum Face {
+        case front
+        case back
+    }
+    
+    // MARK: - Properties
+    var rotation: Double
+    let face: Face
+    let content: Content
+    
+    var animatableData: Double {
+        get { rotation }
+        set { rotation = newValue }
+    }
+
+    private var isVisible: Bool {
+        let normalizedRotation = rotation
+            .truncatingRemainder(dividingBy: 360)
+        let isFrontFacing = normalizedRotation < 90 || normalizedRotation > 270
+
+        switch face {
+        case .front:
+            return isFrontFacing
+        case .back:
+            return !isFrontFacing
+        }
+    }
+    
+    
+    // MARK: - Init
+    init(rotation: Double, face: Face, @ViewBuilder content: () -> Content) {
+        self.rotation = rotation
+        self.face = face
+        self.content = content()
+    }
+    
+    
+    // MARK: - Body
+    var body: some View {
+        content.opacity(isVisible ? 1 : 0)
+    }
     
 }
+
+
+
+
 
 #Preview {
     FlashcardView(card: PreviewSampleData.shared.cards.first!)
         .modelContainer(PreviewSampleData.shared.modelContainer)
+        .padding(.horizontal, 24)
+        .padding(.vertical, 32)
 }

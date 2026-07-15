@@ -9,71 +9,70 @@ import SwiftUI
 import SwiftData
 
 struct StudySessionView: View {
-    
+
+    // MARK: - Private Constants
+    private enum Constants {
+        static let swipeThreshold: CGFloat = 120
+        static let cardExitOffset: CGFloat = 700
+    }
+
+
+    // MARK: - Properties
     let cards: [Card]
-    
+
     @State private var currentIndex = 0
     @State private var dragOffset: CGSize = .zero
-    
+
     var progress: Double {
         Double(currentIndex + 1) / Double(cards.count)
     }
-    
-    private let swipeThreshold: CGFloat = 120
-    private let cardExitOffset: CGFloat = 700
-    
-    
+
+
     // MARK: - Body
     var body: some View {
         VStack(spacing: 32) {
             Spacer()
-            
+
             FlashcardView(card: cards[currentIndex])
                 .id(cards[currentIndex].id)
-                .background(cards[currentIndex].color?.swiftUIColor ?? .gray.opacity(0.1))
-                .clipShape(RoundedRectangle(cornerRadius: 16))
-                .overlay {
-                    RoundedRectangle(cornerRadius: 16)
-                        .stroke(Color.black, lineWidth: 0.2)
-                }
                 .offset(dragOffset)
                 .rotationEffect(.degrees(Double(dragOffset.width / 24)))    // поворачивает карту при свайпе
                 .gesture(cardDragGesture)
                 .animation(.spring(response: 0.35, dampingFraction: 0.85), value: dragOffset)
-            
+
             HStack {
                 Button {
-                    
+
                 } label: {
                     Image(systemName: "gear")
                         .font(.title2)
                 }
-                
+
                 Spacer()
-                
+
                 Button {
-                    
+
                 } label: {
                     Image(systemName: "keyboard")
                         .font(.title)
                 }
-                
+
                 Button {
-                    
+
                 } label: {
                     Image(systemName: "microphone")
                         .font(.title)
                 }
-                
+
                 Spacer()
-                
+
                 Button {
-                    
+
                 } label: {
                     Image(systemName: "plus")
                         .font(.title2)
                 }
-                
+
             }
             .foregroundStyle(.primary)
         }
@@ -87,12 +86,12 @@ struct StudySessionView: View {
                     .frame(width: 180)
             }
         }
-        
+
     }
-    
-    
+
+
     // MARK: - Gestures
-    
+
     private var cardDragGesture: some Gesture {
         DragGesture()
             .onChanged { value in
@@ -102,34 +101,34 @@ struct StudySessionView: View {
                 handleSwipe(value)
             }
     }
-    
+
     private func handleSwipe(_ value: DragGesture.Value) {
         let horizontalDistance = value.translation.width
         let verticalDistance = value.translation.height
-        
-        if verticalDistance > swipeThreshold && abs(verticalDistance) > abs(horizontalDistance) {
+
+        if verticalDistance > Constants.swipeThreshold && abs(verticalDistance) > abs(horizontalDistance) {
             // TODO: Mark card as fully learned.
-            moveToNextCard(exitOffset: CGSize(width: 0, height: cardExitOffset))
-        } else if horizontalDistance > swipeThreshold {
+            moveToNextCard(exitOffset: CGSize(width: 0, height: Constants.cardExitOffset))
+        } else if horizontalDistance > Constants.swipeThreshold {
             // TODO: Mark card as passed.
-            moveToNextCard(exitOffset: CGSize(width: cardExitOffset, height: 0))
-        } else if horizontalDistance < -swipeThreshold {
+            moveToNextCard(exitOffset: CGSize(width: Constants.cardExitOffset, height: 0))
+        } else if horizontalDistance < -Constants.swipeThreshold {
             // TODO: Mark card as not passed.
-            moveToNextCard(exitOffset: CGSize(width: -cardExitOffset, height: 0))
+            moveToNextCard(exitOffset: CGSize(width: -Constants.cardExitOffset, height: 0))
         } else {
             dragOffset = .zero
         }
     }
-    
+
     private func moveToNextCard(exitOffset: CGSize) {
         guard currentIndex < cards.count - 1 else {
             // TODO: Продумать логику по завершению прохода по карточкам
             dragOffset = .zero
             return
         }
-        
+
         dragOffset = exitOffset
-        
+
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
             currentIndex += 1
             dragOffset = .zero
