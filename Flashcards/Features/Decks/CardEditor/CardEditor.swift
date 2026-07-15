@@ -63,7 +63,7 @@ struct CardEditor: View {
         _selectedColor = State(initialValue: card?.color)
         
         _selectedDeckID = State(
-            initialValue: card?.deck?.id ?? deck.id
+            initialValue: card?.deck.id ?? deck.id
         )
         _selectedTagIDs = State(
             initialValue: Set(card?.tags.map(\.id) ?? [])
@@ -225,7 +225,8 @@ struct CardEditor: View {
         } else {
             editedCard = Card(
                 front: cleanFront,
-                back: cleanBack
+                back: cleanBack,
+                deck: deck
             )
 
             modelContext.insert(editedCard)

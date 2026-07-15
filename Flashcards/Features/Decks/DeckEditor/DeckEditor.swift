@@ -48,10 +48,8 @@ struct DeckEditor: View {
         self.onDeckCreated = nil
         _title = State(initialValue: deck.title)
         _imageData = State(initialValue: deck.imageData)
-        _categorySelectionMode = State(
-            initialValue: deck.category == nil ? .new : .existing
-        )
-        _selectedCategoryID = State(initialValue: deck.category?.id)
+        _categorySelectionMode = State(initialValue: .existing)
+        _selectedCategoryID = State(initialValue: deck.category.id)
     }
 
 
@@ -111,7 +109,7 @@ struct DeckEditor: View {
                     Picker("Category", selection: $selectedCategoryID) {
                         ForEach(categories) { category in
                             Text(category.name)
-                                .tag(Optional(category.id))
+                                .tag(category.id)
                         }
                     }
                 }

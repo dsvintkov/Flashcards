@@ -34,7 +34,7 @@ struct TagChip: View {
 
 
 #Preview {
-    var isSelected = true
+    let isSelected = true
     
     TagChip(name: "tag", isSelected: isSelected) {}
 }

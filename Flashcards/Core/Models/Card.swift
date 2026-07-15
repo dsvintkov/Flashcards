@@ -18,7 +18,7 @@ final class Card {
     
     var colorRGB: Int?
     
-    var deck: Deck?
+    var deck: Deck
 
     @Relationship(deleteRule: .nullify, inverse: \Tag.cards)
     var tags: [Tag] = []
@@ -37,7 +37,7 @@ final class Card {
          imageData: Data? = nil,
          example: String? = nil,
          color: CardColor? = nil,
-         deck: Deck? = nil,
+         deck: Deck,
          tags: [Tag] = []
     ) {
         self.front = front
@@ -53,17 +53,17 @@ final class Card {
     // MARK: - Sample Data
     
     static let sampleData: [Card] = [
-        Card(front: "Surface", back: "Поверхность", example: "The surface of the lake is blue.", color: .blue),
-        Card(front: "To leak", back: "Течь", example: "To leak water from a tap.", color: .red),
-        Card(front: "Realm", back: "Сфера, цартство", color: .yellow),
-        Card(front: "Ocean", back: "Океан", example: "The Atlantic Ocean is the largest ocean in the world.", color: .blue),
-        Card(front: "To pour", back: "Наливать", example: "To pour a drink from a glass."),
-        Card(front: "Ridiculous", back: "Нелепый", color: .orange),
-        Card(front: "Noodle", back: "Лапша", example: "A bowl of noodle soup is a popular Chinese meal.", color: .blue),
-        Card(front: "To be", back: "Быть"),
-        Card(front: "Lever", back: "Рычаг", example: "The lever of a seesaw.", color: .green),
-        Card(front: "To leave", back: "Оставлять", example: "To leave a tip at a restaurant.", color: .red),
-        Card(front: "Shadow", back: "Тень", example: "The shadow of the building is long.", color: .yellow)
+        Card(front: "Surface", back: "Поверхность", example: "The surface of the lake is blue.", color: .blue, deck: Deck.sampleData[0]),
+        Card(front: "To leak", back: "Течь", example: "To leak water from a tap.", color: .red, deck: Deck.sampleData[0]),
+        Card(front: "Realm", back: "Сфера, цартство", color: .yellow, deck: Deck.sampleData[0]),
+        Card(front: "Ocean", back: "Океан", example: "The Atlantic Ocean is the largest ocean in the world.", color: .blue, deck: Deck.sampleData[0]),
+        Card(front: "To pour", back: "Наливать", example: "To pour a drink from a glass.", deck: Deck.sampleData[0]),
+        Card(front: "Ridiculous", back: "Нелепый", color: .orange, deck: Deck.sampleData[0]),
+        Card(front: "Noodle", back: "Лапша", example: "A bowl of noodle soup is a popular Chinese meal.", color: .blue, deck: Deck.sampleData[0]),
+        Card(front: "To be", back: "Быть", deck: Deck.sampleData[0]),
+        Card(front: "Lever", back: "Рычаг", example: "The lever of a seesaw.", color: .green, deck: Deck.sampleData[0]),
+        Card(front: "To leave", back: "Оставлять", example: "To leave a tip at a restaurant.", color: .red, deck: Deck.sampleData[0]),
+        Card(front: "Shadow", back: "Тень", example: "The shadow of the building is long.", color: .yellow, deck: Deck.sampleData[0])
     ]
     
 }

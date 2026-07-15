@@ -17,7 +17,7 @@ final class Deck {
     var createdAt: Date
     var updatedAt: Date
     
-    var category: Category?
+    var category: Category
     
     @Relationship(deleteRule: .cascade, inverse: \Card.deck)
     var cards: [Card] = []
@@ -28,7 +28,7 @@ final class Deck {
     init(
         title: String,
         imageData: Data? = nil,
-        category: Category? = nil
+        category: Category
     ) {
         self.title = title
         self.imageData = imageData
@@ -41,21 +41,21 @@ final class Deck {
     // MARK: - Sample Data
     
     static let sampleData: [Deck] = [
-        Deck(title: "Phrasal Verbs"),
-        Deck(title: "Irregular Verbs"),
-        Deck(title: "Animals"),
+        Deck(title: "Phrasal Verbs", category: Category.sampleData[0]),
+        Deck(title: "Irregular Verbs", category: Category.sampleData[0]),
+        Deck(title: "Animals", category: Category.sampleData[0]),
         
-        Deck(title: "Food"),
+        Deck(title: "Food", category: Category.sampleData[1]),
         
-        Deck(title: "Russian literature (1800-1900)"),
-        Deck(title: "Ancient Greek mythology"),
+        Deck(title: "Russian literature (1800-1900)", category: Category.sampleData[2]),
+        Deck(title: "Ancient Greek mythology", category: Category.sampleData[2]),
         
-        Deck(title: "World War II"),
-        Deck(title: "Chinese history"),
-        Deck(title: "World history (2000-2020)"),
+        Deck(title: "World War II", category: Category.sampleData[3]),
+        Deck(title: "Chinese history", category: Category.sampleData[3]),
+        Deck(title: "World history (2000-2020)", category: Category.sampleData[3]),
         
-        Deck(title: "Music"),
-        Deck(title: "Movies"),
-        Deck(title: "Video Games")
+        Deck(title: "Music", category: Category.sampleData[4]),
+        Deck(title: "Movies", category: Category.sampleData[4]),
+        Deck(title: "Video Games", category: Category.sampleData[4])
     ]
 }

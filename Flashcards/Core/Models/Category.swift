@@ -13,7 +13,7 @@ final class Category {
     var id = UUID()
     @Attribute(.unique) var name: String
     
-    @Relationship(deleteRule: .cascade)
+    @Relationship(deleteRule: .cascade, inverse: \Deck.category)
     var decks = [Deck]()
     
     
