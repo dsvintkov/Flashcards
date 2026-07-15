@@ -14,6 +14,6 @@ struct FlashcardsApp: App {
         WindowGroup {
             ContentView()
         }
-        .modelContainer(for: [Category.self, Deck.self, Card.self])
+        .modelContainer(for: [Category.self, Deck.self, Card.self, Tag.self])
     }
 }

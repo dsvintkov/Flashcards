@@ -78,8 +78,15 @@ struct DeckView: View {
     
     private func deleteCard(indexes: IndexSet) {
         for index in indexes {
-            context.delete(deck.cards[index])
+            let card = deck.cards[index]
+            let affectedTags = card.tags
+
+            card.tags.removeAll()
+            Tag.deleteOrphans(among: affectedTags, from: context)
+            context.delete(card)
         }
+
+        deck.updatedAt = Date()
     }
     
 }

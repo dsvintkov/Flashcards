@@ -220,6 +220,14 @@ private extension CategoryActionsModifier {
     }
 
     func delete(_ category: Category) {
+        let cards = category.decks.flatMap(\.cards)
+        let affectedTags = cards.flatMap(\.tags)
+
+        for card in cards {
+            card.tags.removeAll()
+        }
+
+        Tag.deleteOrphans(among: affectedTags, from: modelContext)
         modelContext.delete(category)
 
         do {
@@ -240,5 +248,4 @@ private extension CategoryActionsModifier {
         }
     }
 }
-
 

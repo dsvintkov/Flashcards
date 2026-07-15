@@ -17,6 +17,8 @@
 		00345F1E2FF67C97007A70D2 /* StudySessionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00345F1D2FF67C97007A70D2 /* StudySessionView.swift */; };
 		00345F202FF69B44007A70D2 /* Deck.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00345F1F2FF69B44007A70D2 /* Deck.swift */; };
 		003AE36C3004FBB600ADB9FB /* PhotoPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 003AE36B3004FBB600ADB9FB /* PhotoPickerView.swift */; };
+		003EDE6E3007968F004FB337 /* TagChip.swift in Sources */ = {isa = PBXBuildFile; fileRef = 003EDE6D3007968F004FB337 /* TagChip.swift */; };
+		003EDE703007A000004FB337 /* TagSelector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 003EDE6F3007A000004FB337 /* TagSelector.swift */; };
 		005072FA30012EF700FE5A26 /* AddCardButtonLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 005072F930012EF700FE5A26 /* AddCardButtonLabel.swift */; };
 		005072FE3001374C00FE5A26 /* CardEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 005072FD3001374C00FE5A26 /* CardEditor.swift */; };
 		00B5AEF83006403D00AFEB5E /* CategoryActionsModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00B5AEF73006403D00AFEB5E /* CategoryActionsModifier.swift */; };
@@ -37,6 +39,8 @@
 		00C2B4122FFFD0BE00D12813 /* FavoriteButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00C2B4112FFFD0BE00D12813 /* FavoriteButton.swift */; };
 		00C2B4152FFFD75200D12813 /* DeckEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00C2B4142FFFD75200D12813 /* DeckEditor.swift */; };
 		00C2B4172FFFD90000D12813 /* StoredImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00C2B4162FFFD90000D12813 /* StoredImage.swift */; };
+		D10000010000000000000001 /* Tag.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10000020000000000000002 /* Tag.swift */; };
+		D10000030000000000000003 /* FlowLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10000040000000000000004 /* FlowLayout.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -51,6 +55,8 @@
 		00345F1D2FF67C97007A70D2 /* StudySessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudySessionView.swift; sourceTree = "<group>"; };
 		00345F1F2FF69B44007A70D2 /* Deck.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Deck.swift; sourceTree = "<group>"; };
 		003AE36B3004FBB600ADB9FB /* PhotoPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoPickerView.swift; sourceTree = "<group>"; };
+		003EDE6D3007968F004FB337 /* TagChip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TagChip.swift; sourceTree = "<group>"; };
+		003EDE6F3007A000004FB337 /* TagSelector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TagSelector.swift; sourceTree = "<group>"; };
 		005072F930012EF700FE5A26 /* AddCardButtonLabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddCardButtonLabel.swift; sourceTree = "<group>"; };
 		005072FD3001374C00FE5A26 /* CardEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardEditor.swift; sourceTree = "<group>"; };
 		00B5AEF73006403D00AFEB5E /* CategoryActionsModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryActionsModifier.swift; sourceTree = "<group>"; };
@@ -71,6 +77,8 @@
 		00C2B4112FFFD0BE00D12813 /* FavoriteButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteButton.swift; sourceTree = "<group>"; };
 		00C2B4142FFFD75200D12813 /* DeckEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeckEditor.swift; sourceTree = "<group>"; };
 		00C2B4162FFFD90000D12813 /* StoredImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoredImage.swift; sourceTree = "<group>"; };
+		D10000020000000000000002 /* Tag.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tag.swift; sourceTree = "<group>"; };
+		D10000040000000000000004 /* FlowLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlowLayout.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -139,6 +147,7 @@
 				00B7C67A2FF7BA4C00818D06 /* Category.swift */,
 				00345F1F2FF69B44007A70D2 /* Deck.swift */,
 				00345F192FF66BF0007A70D2 /* Card.swift */,
+				D10000020000000000000002 /* Tag.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -146,6 +155,7 @@
 		00B5AEF93006639B00AFEB5E /* Shared */ = {
 			isa = PBXGroup;
 			children = (
+				D10000040000000000000004 /* FlowLayout.swift */,
 				00B5AEFA300663AC00AFEB5E /* Extensions */,
 			);
 			path = Shared;
@@ -249,9 +259,11 @@
 				00C2B4042FFFD0A200D12813 /* DeckHeaderView.swift */,
 				00C2B4072FFFD0A200D12813 /* DeckStatsView.swift */,
 				00B5AEFD3006652500AFEB5E /* CardColorPicker.swift */,
+				003AE36B3004FBB600ADB9FB /* PhotoPickerView.swift */,
 				00C2B4112FFFD0BE00D12813 /* FavoriteButton.swift */,
 				005072F930012EF700FE5A26 /* AddCardButtonLabel.swift */,
-				003AE36B3004FBB600ADB9FB /* PhotoPickerView.swift */,
+				003EDE6F3007A000004FB337 /* TagSelector.swift */,
+				003EDE6D3007968F004FB337 /* TagChip.swift */,
 				00C2B4162FFFD90000D12813 /* StoredImage.swift */,
 			);
 			path = Components;
@@ -337,6 +349,8 @@
 				00B5AEF83006403D00AFEB5E /* CategoryActionsModifier.swift in Sources */,
 				00C2B40B2FFFD0A200D12813 /* CategorySectionView.swift in Sources */,
 				00C2B40C2FFFD0A200D12813 /* DeckHeaderView.swift in Sources */,
+				003EDE6E3007968F004FB337 /* TagChip.swift in Sources */,
+				003EDE703007A000004FB337 /* TagSelector.swift in Sources */,
 				00C2B40D2FFFD0A200D12813 /* DeckPreviewView.swift in Sources */,
 				00C2B40E2FFFD0A200D12813 /* Decks.swift in Sources */,
 				00C2B40F2FFFD0A200D12813 /* DeckStatsView.swift in Sources */,
@@ -358,6 +372,8 @@
 				005072FA30012EF700FE5A26 /* AddCardButtonLabel.swift in Sources */,
 				001BD4A42FF54E1A000DB867 /* CardBackView.swift in Sources */,
 				00B7C67B2FF7BA4C00818D06 /* Category.swift in Sources */,
+				D10000010000000000000001 /* Tag.swift in Sources */,
+				D10000030000000000000003 /* FlowLayout.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

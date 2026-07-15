@@ -19,6 +19,9 @@ final class Card {
     var colorRGB: Int?
     
     var deck: Deck?
+
+    @Relationship(deleteRule: .nullify, inverse: \Tag.cards)
+    var tags: [Tag] = []
     
     
     var color: CardColor? {
@@ -34,7 +37,8 @@ final class Card {
          imageData: Data? = nil,
          example: String? = nil,
          color: CardColor? = nil,
-         deck: Deck? = nil
+         deck: Deck? = nil,
+         tags: [Tag] = []
     ) {
         self.front = front
         self.back = back
@@ -42,6 +46,7 @@ final class Card {
         self.example = example
         self.colorRGB = color?.rawValue
         self.deck = deck
+        self.tags = tags
     }
     
     

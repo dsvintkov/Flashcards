@@ -9,10 +9,13 @@ import SwiftUI
 import SwiftData
 
 struct CardEditor: View {
+
+    // MARK: - Properties
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
     
     @Query(sort: \Deck.title) private var decks: [Deck]
+    @Query(sort: \Tag.name) private var tags: [Tag]
     
     private let card: Card?
     
@@ -23,7 +26,11 @@ struct CardEditor: View {
     @State private var selectedColor: CardColor?
     @State private var selectedDeckID: UUID
     
+    @State private var selectedTagIDs: Set<UUID>
+    @State private var pendingTagNames: [String] = []
+    
     @State private var isLoadingPhoto = false
+    @State private var saveErrorMessage: String?
     
     private var canSave: Bool {
         !front.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
@@ -32,9 +39,20 @@ struct CardEditor: View {
         && !isLoadingPhoto
     }
     
+    private var selectedDeck: Deck? {
+        decks.first { $0.id == selectedDeckID }
+    }
     
+    private var cleanFront: String {
+        front.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    private var cleanBack: String {
+        back.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+    
+
     // MARK: - Init
-    
     init(deck: Deck, card: Card? = nil) {
         self.card = card
         
@@ -47,110 +65,190 @@ struct CardEditor: View {
         _selectedDeckID = State(
             initialValue: card?.deck?.id ?? deck.id
         )
+        _selectedTagIDs = State(
+            initialValue: Set(card?.tags.map(\.id) ?? [])
+        )
     }
     
     
     // MARK: - Body
-    
     var body: some View {
         Form {
-            Section("Front") {
-                PhotoPickerView(imageData: $imageData, isLoading: $isLoadingPhoto) { imageData in
-                    StoredImage(imageData: imageData)
-                        .scaledToFill()
-                        .frame(maxWidth: .infinity)
-                        .frame(maxHeight: 220)
-                        .clipShape(RoundedRectangle(cornerRadius: 16))
-                }
+            frontSection
+            backSection
+            appearanceSection
 
-                TextField("Front", text: $front)
-            }
-            
-            Section("Back") {
-                TextField("Back", text: $back)
-                TextField("Example", text: $example, axis: .vertical)
-                    .lineLimit(3...6)
-            }
-            
-            Section() {
-                if decks.isEmpty {
-                    ContentUnavailableView(
-                        "No Decks",
-                        systemImage: "books.vertical",
-                        description: Text("Create a deck before adding a card.")
-                    )
-                } else {
-                    Picker("Deck", selection: $selectedDeckID) {
-                        ForEach(decks) { deck in
-                            Text(deck.title)
-                                .tag(deck.id)
-                        }
-                    }
-                }
-                
-                HStack {
-                    Text("Color")
-                    
-                    Spacer()
-                    
-                    CardColorPicker(selection: $selectedColor)
-                }
-            }
+            TagSelector(
+                tags: tags,
+                selectedTagIDs: $selectedTagIDs,
+                pendingTagNames: $pendingTagNames
+            )
         }
         .navigationTitle(card == nil ? "New Card" : "Edit Card")
         .navigationBarTitleDisplayMode(.inline)
+        .scrollIndicators(.never)
         .toolbar {
             ToolbarItem(placement: .confirmationAction) {
                 Button("Save", action: save)
                     .disabled(!canSave)
             }
         }
+        .alert(
+            "Couldn’t Save Card",
+            isPresented: Binding(
+                get: { saveErrorMessage != nil },
+                set: { if !$0 { saveErrorMessage = nil } }
+            )
+        ) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(saveErrorMessage ?? "Please try again.")
+        }
+    }
+    
+    
+    // MARK: - UI Elements
+    private var frontSection: some View {
+        Section("Front") {
+            PhotoPickerView(imageData: $imageData, isLoading: $isLoadingPhoto) { imageData in
+                StoredImage(imageData: imageData)
+                    .scaledToFill()
+                    .frame(maxWidth: .infinity)
+                    .frame(maxHeight: 220)
+                    .clipShape(RoundedRectangle(cornerRadius: 16))
+            }
+            
+            TextField("Front", text: $front)
+        }
+    }
+    
+    private var backSection: some View {
+        Section("Back") {
+            TextField("Back", text: $back)
+            TextField("Example", text: $example, axis: .vertical)
+                .lineLimit(3...6)
+        }
+    }
+    
+    private var appearanceSection: some View {
+        Section() {
+            deckPicker
+            
+            HStack {
+                Text("Color")
+                
+                Spacer()
+                
+                CardColorPicker(selection: $selectedColor)
+            }
+        }
+    }
+    
+    @ViewBuilder
+    private var deckPicker: some View {
+        if decks.isEmpty {
+            ContentUnavailableView(
+                "No Decks",
+                systemImage: "books.vertical",
+                description: Text("Create a deck before adding a card.")
+            )
+        } else {
+            Picker("Deck", selection: $selectedDeckID) {
+                ForEach(decks) { deck in
+                    Text(deck.title)
+                        .tag(deck.id)
+                }
+            }
+        }
     }
     
     
     // MARK: - Private Methods
-    
     private func save() {
-        guard let selectedDeck = decks.first(where: {
-            $0.id == selectedDeckID
-        }) else { return }
-        
-        let cleanFront = front.trimmingCharacters(in: .whitespacesAndNewlines)
-        let cleanBack = back.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard let selectedDeck else { return }
         
         let previousDeck = card?.deck
+        let previousTags = card?.tags ?? []
+        let updatedTags = resolveTags()
         
-        if let card {
-            card.front = cleanFront
-            card.back = cleanBack
-            card.imageData = imageData
-            card.example = example.nilIfEmpty
-            card.color = selectedColor
-            card.deck = selectedDeck
-        } else {
-            let newCard = Card(
-                front: front,
-                back: back,
-                imageData: imageData,
-                example: example.nilIfEmpty,
-                color: selectedColor,
-                deck: selectedDeck
-            )
-            
-            modelContext.insert(newCard)
-        }
+        updateCard(deck: selectedDeck, tags: updatedTags)
         
-        previousDeck?.updatedAt = Date()
-        selectedDeck.updatedAt = Date()
+        updateDates(previousDeck: previousDeck, selectedDeck: selectedDeck)
+        
+        Tag.deleteOrphans(among: previousTags, from: modelContext)
         
         do {
             try modelContext.save()
             dismiss()
         } catch {
-            // Здесь желательно показать alert.
+            modelContext.rollback()
+            saveErrorMessage = error.localizedDescription
         }
     }
     
+    private func resolveTags() -> [Tag] {
+        var result = tags.filter {
+            selectedTagIDs.contains($0.id)
+        }
+
+        for name in pendingTagNames {
+            let normalizedName = Tag.normalizedName(for: name)
+
+            if let existingTag = tags.first(where: {
+                $0.normalizedName == normalizedName
+            }) {
+                appendIfNeeded(existingTag, to: &result)
+            } else {
+                let newTag = Tag(name: name)
+
+                modelContext.insert(newTag)
+                result.append(newTag)
+            }
+        }
+
+        return result
+    }
+    
+    private func appendIfNeeded(_ tag: Tag, to tags: inout [Tag]) {
+        guard
+            !tags.contains(where: { $0.id == tag.id })
+        else { return }
+
+        tags.append(tag)
+    }
+    
+    private func updateCard(deck: Deck, tags: [Tag]) {
+        let editedCard: Card
+
+        if let card {
+            editedCard = card
+        } else {
+            editedCard = Card(
+                front: cleanFront,
+                back: cleanBack
+            )
+
+            modelContext.insert(editedCard)
+        }
+
+        editedCard.front = cleanFront
+        editedCard.back = cleanBack
+        editedCard.imageData = imageData
+        editedCard.example = example.nilIfEmpty
+        editedCard.color = selectedColor
+        editedCard.deck = deck
+        editedCard.tags = tags
+    }
+    
+    private func updateDates(previousDeck: Deck?, selectedDeck: Deck) {
+        let now = Date()
+
+        selectedDeck.updatedAt = now
+
+        if previousDeck?.id != selectedDeck.id {
+            previousDeck?.updatedAt = now
+        }
+    }
     
 }
 

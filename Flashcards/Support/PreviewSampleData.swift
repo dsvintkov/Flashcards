@@ -39,6 +39,7 @@ final class PreviewSampleData {
             Category.self,
             Deck.self,
             Card.self,
+            Tag.self,
         ])
         
         let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true)
@@ -68,6 +69,10 @@ final class PreviewSampleData {
         
         for card in Card.sampleData {
             context.insert(card)
+        }
+
+        for tag in Tag.sampleData {
+            context.insert(tag)
         }
         
         Category.sampleData[0].decks = [
@@ -100,5 +105,10 @@ final class PreviewSampleData {
         for card in Card.sampleData {
             Deck.sampleData[0].cards.append(card)
         }
+
+
+        Card.sampleData[0].tags = [Tag.sampleData[0]]
+        Card.sampleData[1].tags = [Tag.sampleData[0], Tag.sampleData[1]]
+        Card.sampleData[2].tags = [Tag.sampleData[2]]
     }
 }
