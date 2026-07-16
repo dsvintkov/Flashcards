@@ -138,9 +138,10 @@
 			children = (
 				001BD4982FF53172000DB867 /* ContentView.swift */,
 				00C14EFA2FFE641000BD71F8 /* Main */,
-				00C2B4092FFFD0A200D12813 /* Decks */,
-				00C14EFC2FFE642200BD71F8 /* Settings */,
 				00C14EFD2FFE645200BD71F8 /* Study Session */,
+				00C2B4092FFFD0A200D12813 /* Decks */,
+				0065A7043008FD88003C255A /* Cards */,
+				00C14EFC2FFE642200BD71F8 /* Settings */,
 			);
 			path = Features;
 			sourceTree = "<group>";
@@ -207,6 +208,26 @@
 			path = Layouts;
 			sourceTree = "<group>";
 		};
+		0065A7043008FD88003C255A /* Cards */ = {
+			isa = PBXGroup;
+			children = (
+				003EDE743007C9BB004FB337 /* CardEditor */,
+				0065A7053008FDA5003C255A /* Flashcard */,
+			);
+			path = Cards;
+			sourceTree = "<group>";
+		};
+		0065A7053008FDA5003C255A /* Flashcard */ = {
+			isa = PBXGroup;
+			children = (
+				00345F1B2FF67113007A70D2 /* FlashcardView.swift */,
+				0065A7023008F41B003C255A /* FlashcardContent.swift */,
+				001BD4A02FF54BEA000DB867 /* CardFrontView.swift */,
+				001BD4A32FF54E1A000DB867 /* CardBackView.swift */,
+			);
+			path = Flashcard;
+			sourceTree = "<group>";
+		};
 		00B5AEF93006639B00AFEB5E /* Shared */ = {
 			isa = PBXGroup;
 			children = (
@@ -262,10 +283,6 @@
 			isa = PBXGroup;
 			children = (
 				00345F1D2FF67C97007A70D2 /* StudySessionView.swift */,
-				00345F1B2FF67113007A70D2 /* FlashcardView.swift */,
-				001BD4A02FF54BEA000DB867 /* CardFrontView.swift */,
-				001BD4A32FF54E1A000DB867 /* CardBackView.swift */,
-				0065A7023008F41B003C255A /* FlashcardContent.swift */,
 			);
 			path = "Study Session";
 			sourceTree = "<group>";
@@ -299,7 +316,6 @@
 				003EDE713007C94A004FB337 /* DeckList */,
 				003EDE723007C983004FB337 /* DeckDetails */,
 				003EDE733007C9A6004FB337 /* DeckEditor */,
-				003EDE743007C9BB004FB337 /* CardEditor */,
 				00C2B4132FFFD49B00D12813 /* Shared */,
 			);
 			path = Decks;
