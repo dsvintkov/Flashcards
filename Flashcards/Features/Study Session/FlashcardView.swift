@@ -19,27 +19,37 @@ struct FlashcardView: View {
 
 
     // MARK: - Properties
-    let card: Card
+    let content: FlashcardContent
 
     @State private var isFlipped: Bool = false
+    
+    
+    // MARK: - Init
+    init(content: FlashcardContent) {
+        self.content = content
+    }
+    
+    init(card: Card) {
+        self.content = FlashcardContent(card: card)
+    }
 
 
     // MARK: - Body
     var body: some View {
         ZStack {
             AnimatedCardFace(rotation: isFlipped ? 180 : 0, face: .front) {
-                CardFrontView(imageData: card.imageData, text: card.front)
+                CardFrontView(imageData: content.imageData, text: content.front)
             }
 
             AnimatedCardFace(rotation: isFlipped ? 180 : 0,face: .back) {
-                CardBackView(text: card.back, example: card.example)
+                CardBackView(text: content.back, example: content.example)
                     .rotation3DEffect(.degrees(180), axis: (x: 0, y: 1, z: 0))
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background {
             RoundedRectangle(cornerRadius: Constants.cornerRadius)
-                .fill(card.color?.swiftUIColor ?? Constants.defaultColor)
+                .fill(content.color?.swiftUIColor ?? Constants.defaultColor)
         }
         .clipShape(RoundedRectangle(cornerRadius: Constants.cornerRadius))
         .overlay {

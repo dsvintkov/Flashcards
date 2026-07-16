@@ -19,6 +19,8 @@ struct CardRow: View {
         static let shadowColor: Color = .black.opacity(0.15)
         static let shadowRadius: CGFloat = 6
         static let shadowYOffset: CGFloat = 2
+        
+        static let defaultColor = Color.gray.opacity(0.1)
     }
     
     
@@ -38,7 +40,7 @@ struct CardRow: View {
         .padding(Constants.padding)
         .background {
             RoundedRectangle(cornerRadius: Constants.cornerRadius)
-                .fill(card.color?.swiftUIColor ?? .gray.opacity(0.1))
+                .fill(card.color?.swiftUIColor ?? Constants.defaultColor)
                 .shadow(
                     color: Constants.shadowColor,
                     radius: Constants.shadowRadius,

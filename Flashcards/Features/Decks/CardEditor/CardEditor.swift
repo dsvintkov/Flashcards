@@ -13,36 +13,36 @@ struct CardEditor: View {
     // MARK: - Properties
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
-    
+
     @Query(sort: \Deck.title) private var decks: [Deck]
     @Query(sort: \Tag.name) private var tags: [Tag]
-    
+
     private let card: Card?
-    
+
     @State private var imageData: Data?
     @State private var front: String
     @State private var back: String
     @State private var example: String
     @State private var selectedColor: CardColor?
     @State private var selectedDeckID: UUID
-    
+
     @State private var selectedTagIDs: Set<UUID>
     @State private var pendingTagNames: [String] = []
-    
+
     @State private var isLoadingPhoto = false
     @State private var saveErrorMessage: String?
-    
+
     private var canSave: Bool {
         !front.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
         && !back.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
         && decks.contains { $0.id == selectedDeckID }
         && !isLoadingPhoto
     }
-    
+
     private var selectedDeck: Deck? {
         decks.first { $0.id == selectedDeckID }
     }
-    
+
     private var cleanFront: String {
         front.trimmingCharacters(in: .whitespacesAndNewlines)
     }
@@ -50,18 +50,28 @@ struct CardEditor: View {
     private var cleanBack: String {
         back.trimmingCharacters(in: .whitespacesAndNewlines)
     }
-    
+
+    private var previewContent: FlashcardContent {
+        FlashcardContent(
+            front: cleanFront.isEmpty ? "Front text" : cleanFront,
+            back: cleanBack.isEmpty ? "Back text" : cleanBack,
+            example: example.nilIfEmpty,
+            imageData: imageData,
+            color: selectedColor
+        )
+    }
+
 
     // MARK: - Init
     init(deck: Deck, card: Card? = nil) {
         self.card = card
-        
+
         _front = State(initialValue: card?.front ?? "")
         _back = State(initialValue: card?.back ?? "")
         _example = State(initialValue: card?.example ?? "")
         _imageData = State(initialValue: card?.imageData)
         _selectedColor = State(initialValue: card?.color)
-        
+
         _selectedDeckID = State(
             initialValue: card?.deck.id ?? deck.id
         )
@@ -69,8 +79,8 @@ struct CardEditor: View {
             initialValue: Set(card?.tags.map(\.id) ?? [])
         )
     }
-    
-    
+
+
     // MARK: - Body
     var body: some View {
         Form {
@@ -88,7 +98,16 @@ struct CardEditor: View {
         .navigationBarTitleDisplayMode(.inline)
         .scrollIndicators(.never)
         .toolbar {
-            ToolbarItem(placement: .confirmationAction) {
+            ToolbarItemGroup(placement: .confirmationAction) {
+                NavigationLink {
+                    CardPreview(content: previewContent)
+                } label: {
+                    Image(systemName: "eye")
+                        .symbolRenderingMode(.hierarchical)
+                        .foregroundStyle(.secondary)
+                }
+                .disabled(isLoadingPhoto)
+
                 Button("Save", action: save)
                     .disabled(!canSave)
             }
@@ -105,8 +124,8 @@ struct CardEditor: View {
             Text(saveErrorMessage ?? "Please try again.")
         }
     }
-    
-    
+
+
     // MARK: - UI Elements
     private var frontSection: some View {
         Section("Front") {
@@ -117,11 +136,11 @@ struct CardEditor: View {
                     .frame(maxHeight: 220)
                     .clipShape(RoundedRectangle(cornerRadius: 16))
             }
-            
+
             TextField("Front", text: $front)
         }
     }
-    
+
     private var backSection: some View {
         Section("Back") {
             TextField("Back", text: $back)
@@ -129,21 +148,21 @@ struct CardEditor: View {
                 .lineLimit(3...6)
         }
     }
-    
+
     private var appearanceSection: some View {
         Section() {
             deckPicker
-            
+
             HStack {
                 Text("Color")
-                
+
                 Spacer()
-                
+
                 CardColorPicker(selection: $selectedColor)
             }
         }
     }
-    
+
     @ViewBuilder
     private var deckPicker: some View {
         if decks.isEmpty {
@@ -161,22 +180,22 @@ struct CardEditor: View {
             }
         }
     }
-    
-    
+
+
     // MARK: - Private Methods
     private func save() {
         guard let selectedDeck else { return }
-        
+
         let previousDeck = card?.deck
         let previousTags = card?.tags ?? []
         let updatedTags = resolveTags()
-        
+
         updateCard(deck: selectedDeck, tags: updatedTags)
-        
+
         updateDates(previousDeck: previousDeck, selectedDeck: selectedDeck)
-        
+
         Tag.deleteOrphans(among: previousTags, from: modelContext)
-        
+
         do {
             try modelContext.save()
             dismiss()
@@ -185,7 +204,7 @@ struct CardEditor: View {
             saveErrorMessage = error.localizedDescription
         }
     }
-    
+
     private func resolveTags() -> [Tag] {
         var result = tags.filter {
             selectedTagIDs.contains($0.id)
@@ -208,7 +227,7 @@ struct CardEditor: View {
 
         return result
     }
-    
+
     private func appendIfNeeded(_ tag: Tag, to tags: inout [Tag]) {
         guard
             !tags.contains(where: { $0.id == tag.id })
@@ -216,7 +235,7 @@ struct CardEditor: View {
 
         tags.append(tag)
     }
-    
+
     private func updateCard(deck: Deck, tags: [Tag]) {
         let editedCard: Card
 
@@ -240,7 +259,7 @@ struct CardEditor: View {
         editedCard.deck = deck
         editedCard.tags = tags
     }
-    
+
     private func updateDates(previousDeck: Deck?, selectedDeck: Deck) {
         let now = Date()
 
@@ -250,18 +269,18 @@ struct CardEditor: View {
             previousDeck?.updatedAt = now
         }
     }
-    
+
 }
 
 
 
 private extension String {
-    
+
     var nilIfEmpty: String? {
         let value = trimmingCharacters(in: .whitespacesAndNewlines)
         return value.isEmpty ? nil : value
     }
-    
+
 }
 
 

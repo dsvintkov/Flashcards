@@ -13,14 +13,14 @@ struct CardBackView: View {
     
     
     // MARK: - Body
-    
     var body: some View {
-        VStack {
+        VStack(spacing: 16) {
             Text(text)
                 .font(.title)
             
             if let example {
                 Text(example)
+                    .font(.callout.italic())
             }
         }
     }
