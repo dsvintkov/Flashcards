@@ -11,7 +11,6 @@ import SwiftData
 struct ContentView: View {
     
     // MARK: - Private constants
-    
     private enum Tab {
         case main
         case decks
@@ -20,12 +19,10 @@ struct ContentView: View {
     
     
     // MARK: - Properties
-    
     @State private var tab: Tab = .main
     
     
     // MARK: - Body
-    
     var body: some View {
         TabView(selection: $tab) {
             Main()
@@ -55,5 +52,6 @@ struct ContentView: View {
 
 #Preview {
     ContentView()
+        .environment(AppSettingsStore())
         .modelContainer(PreviewSampleData.shared.modelContainer)
 }

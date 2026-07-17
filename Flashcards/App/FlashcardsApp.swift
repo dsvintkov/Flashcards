@@ -10,9 +10,13 @@ import SwiftData
 
 @main
 struct FlashcardsApp: App {
+    @State private var settings = AppSettingsStore()
+    
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .environment(settings)
+                .preferredColorScheme(settings.theme == .dark ? AppTheme.dark.colorScheme : AppTheme.light.colorScheme)
         }
         .modelContainer(for: [Category.self, Deck.self, Card.self, Tag.self])
     }
