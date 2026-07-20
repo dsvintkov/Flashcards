@@ -52,7 +52,7 @@ struct Settings: View {
                     }
 
                     NavigationLink {
-//                        IntervalSettingsView()
+                        IntervalSettingsView()
                     } label: {
                         Label("Repetition intervals", systemImage: "clock.arrow.circlepath")
                             .foregroundStyle(.primary)
