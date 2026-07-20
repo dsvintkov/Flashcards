@@ -45,9 +45,9 @@ struct Settings: View {
                 
                 Section("Learning") {
                     NavigationLink {
-//                        GameSettingsView()
+                        PracticeModesSettingsView()
                     } label: {
-                        Label("Game settings", systemImage: "gamecontroller")
+                        Label("Practice modes", systemImage: "graduationcap")
                             .foregroundStyle(.primary)
                     }
 

@@ -24,6 +24,7 @@ final class AppSettingsStore {
         Array(14...30).map { $0 * 1_440 }
     ]
     
+    
     // MARK: - Storage
     private enum DefaultValue {
         static let theme: AppTheme = .light
@@ -39,6 +40,7 @@ final class AppSettingsStore {
             10_080, // 7 days
             30_240  // 21 days
         ]
+        static let practiceModes = PracticeModesSettings()
     }
     
     private enum Key {
@@ -47,6 +49,7 @@ final class AppSettingsStore {
         static let allowNotifications = "allowNotifications"
         static let repetitionStageCount = "repetitionStageCount"
         static let intervalsInMinutes = "intervalsInMinutes"
+        static let practiceModes = "practiceModes"
     }
     
     
@@ -71,6 +74,10 @@ final class AppSettingsStore {
 
     var intervalsInMinutes: [Int] {
         didSet { defaults.set(intervalsInMinutes, forKey: Key.intervalsInMinutes) }
+    }
+    
+    var practiceModes: PracticeModesSettings {
+        didSet { savePracticeModesSettings() }
     }
     
     
@@ -98,6 +105,32 @@ final class AppSettingsStore {
             intervalsInMinutes = storedIntervals
         } else {
             intervalsInMinutes = DefaultValue.intervalsInMinutes
+        }
+        
+        practiceModes = Self.loadPracticeModesSettings(from: defaults)
+    }
+    
+    
+    // MARK: - Private Static Methods
+    private static func loadPracticeModesSettings(from defaults: UserDefaults) -> PracticeModesSettings {
+        guard
+            let data = defaults.data(forKey: Key.practiceModes),
+            let settings = try? JSONDecoder().decode(PracticeModesSettings.self, from: data)
+        else {
+            return DefaultValue.practiceModes
+        }
+
+        return settings
+    }
+    
+    
+    // MARK: - Private Methods
+    private func savePracticeModesSettings() {
+        do {
+            let data = try JSONEncoder().encode(practiceModes)
+            defaults.set(data, forKey: Key.practiceModes)
+        } catch {
+            assertionFailure("Failed to save game settings: \(error)")
         }
     }
     
