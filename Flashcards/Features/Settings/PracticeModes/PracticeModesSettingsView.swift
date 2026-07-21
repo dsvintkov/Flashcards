@@ -27,7 +27,7 @@ struct PracticeModesSettingsView: View {
                 }
                 
                 NavigationLink {
-                    //                    TypingSettingsView()
+                    TypingSettingsView()
                 } label: {
                     PracticeModeSettingsRow(
                         title: "Type Answer",

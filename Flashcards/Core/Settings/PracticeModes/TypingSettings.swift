@@ -9,6 +9,18 @@ import Foundation
 
 struct TypingSettings: Codable, Equatable {
     var isEnabled = true
-    var cardsPerSession = 15
+    var cardsPerSession = Rules.cardsPerSession.defaultValue
     var direction: StudyDirection = .frontToBack
+}
+
+
+
+extension TypingSettings {
+    enum Rules {
+        static let cardsPerSession = IntSettingRules(
+            range: 5...30,
+            step: 1,
+            defaultValue: 15
+        )
+    }
 }
