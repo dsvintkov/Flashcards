@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct IntervalSettingsView: View {
+    private typealias Rules = RepetitionSettings.Rules
     
     // MARK: - Private Constants
     private enum Constants {
@@ -27,21 +28,17 @@ struct IntervalSettingsView: View {
         
         Form {
             Section {
-                Stepper(
-                    value: $settings.repetitionStageCount,
-                    in: AppSettingsStore.repetitionStageCountRange
-                ) {
-                    LabeledContent(
-                        "Repetition Stages",
-                        value: settings.repetitionStageCount.formatted()
-                    )
-                }
+                IntegerSettingStepper(
+                    title: "Repetition Stages",
+                    rules: Rules.stageCount,
+                    value: $settings.repetition.stageCount
+                )
             } footer: {
                 Text("You can use between 5 and 7 stages")
             }
             
             Section {
-                ForEach(0..<settings.repetitionStageCount, id: \.self) { index in
+                ForEach(0..<settings.repetition.stageCount, id: \.self) { index in
                     Button {
                         intervalEditorRoute = IntervalEditorRoute(index: index)
                     } label: {
@@ -60,9 +57,9 @@ struct IntervalSettingsView: View {
         .sheet(item: $intervalEditorRoute) { route in
             IntervalEditorView(
                 index: route.index,
-                initialIntervalInMinutes: settings.intervalsInMinutes[route.index]
+                initialIntervalInMinutes: settings.repetition.intervalsInMinutes[route.index]
             ) { intervalInMinutes in
-                settings.intervalsInMinutes[route.index] = intervalInMinutes
+                settings.repetition.intervalsInMinutes[route.index] = intervalInMinutes
             }
             .presentationDetents([.height(Constants.modalScreenHeight)])
             .presentationDragIndicator(.visible)

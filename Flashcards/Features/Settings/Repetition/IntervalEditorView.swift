@@ -31,7 +31,7 @@ struct IntervalEditorView: View {
 
     // MARK: - Properties
     private var availableIntervalsInMinutes: [Int] {
-        AppSettingsStore.repetitionIntervalOptionsInMinutes[index]
+        RepetitionSettings.Rules.stages[index].values
     }
 
 

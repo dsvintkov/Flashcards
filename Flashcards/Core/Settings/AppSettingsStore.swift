@@ -10,36 +10,13 @@ import Observation
 
 @Observable
 final class AppSettingsStore {
-    
-    // MARK: - Constraints
-    static let repetitionStageCountRange = 5...7
 
-    static let repetitionIntervalOptionsInMinutes = [
-        Array(stride(from: 10, through: 60, by: 10)),
-        Array(1...4).map { $0 * 60 },
-        Array(5...8).map { $0 * 60 },
-        Array(16...24).map { $0 * 60 },
-        Array(2...3).map { $0 * 1_440 },
-        Array(4...7).map { $0 * 1_440 },
-        Array(14...30).map { $0 * 1_440 }
-    ]
-    
-    
     // MARK: - Storage
     private enum DefaultValue {
         static let theme: AppTheme = .light
         static let allowNotifications = true
         static let repeatLearned = true
-        static let repetitionStageCount = 7
-        static let intervalsInMinutes = [
-            20,     // 20 minutes
-            120,    // 2 hours
-            480,    // 8 hours
-            1_440,  // 1 day
-            4_320,  // 3 days
-            10_080, // 7 days
-            30_240  // 21 days
-        ]
+        static let repetition = RepetitionSettings()
         static let practiceModes = PracticeModesSettings()
     }
     
@@ -47,8 +24,7 @@ final class AppSettingsStore {
         static let theme = "theme"
         static let repeatLearned = "repeatLearned"
         static let allowNotifications = "allowNotifications"
-        static let repetitionStageCount = "repetitionStageCount"
-        static let intervalsInMinutes = "intervalsInMinutes"
+        static let repetition = "repetitionSettings"
         static let practiceModes = "practiceModes"
     }
     
@@ -68,12 +44,8 @@ final class AppSettingsStore {
         didSet { defaults.set(repeatLearned, forKey: Key.repeatLearned) }
     }
     
-    var repetitionStageCount: Int {
-        didSet { defaults.set(repetitionStageCount, forKey: Key.repetitionStageCount) }
-    }
-
-    var intervalsInMinutes: [Int] {
-        didSet { defaults.set(intervalsInMinutes, forKey: Key.intervalsInMinutes) }
+    var repetition: RepetitionSettings {
+        didSet { saveRepetitionSettings() }
     }
     
     var practiceModes: PracticeModesSettings {
@@ -92,26 +64,24 @@ final class AppSettingsStore {
         allowNotifications = defaults.object(forKey: Key.allowNotifications) as? Bool ?? DefaultValue.allowNotifications
         
         repeatLearned = defaults.object(forKey: Key.repeatLearned) as? Bool ?? DefaultValue.repeatLearned
-        
-        let storedStageCount = defaults.object(forKey: Key.repetitionStageCount) as? Int ?? DefaultValue.repetitionStageCount
-        repetitionStageCount = min(
-            max(storedStageCount, Self.repetitionStageCountRange.lowerBound),
-            Self.repetitionStageCountRange.upperBound
-        )
 
-        let storedIntervals = defaults.array(forKey: Key.intervalsInMinutes) as? [Int]
-        if let storedIntervals,
-           storedIntervals.count == DefaultValue.intervalsInMinutes.count {
-            intervalsInMinutes = storedIntervals
-        } else {
-            intervalsInMinutes = DefaultValue.intervalsInMinutes
-        }
-        
+        repetition = Self.loadRepetitionSettings(from: defaults)
         practiceModes = Self.loadPracticeModesSettings(from: defaults)
     }
     
     
     // MARK: - Private Static Methods
+    private static func loadRepetitionSettings(from defaults: UserDefaults) -> RepetitionSettings {
+        guard
+            let data = defaults.data(forKey: Key.repetition),
+            let settings = try? JSONDecoder().decode(RepetitionSettings.self, from: data)
+        else {
+            return DefaultValue.repetition
+        }
+        
+        return settings
+    }
+
     private static func loadPracticeModesSettings(from defaults: UserDefaults) -> PracticeModesSettings {
         guard
             let data = defaults.data(forKey: Key.practiceModes),
@@ -125,6 +95,15 @@ final class AppSettingsStore {
     
     
     // MARK: - Private Methods
+    private func saveRepetitionSettings() {
+        do {
+            let data = try JSONEncoder().encode(repetition)
+            defaults.set(data, forKey: Key.repetition)
+        } catch {
+            assertionFailure("Failed to save repetition settings: \(error)")
+        }
+    }
+
     private func savePracticeModesSettings() {
         do {
             let data = try JSONEncoder().encode(practiceModes)

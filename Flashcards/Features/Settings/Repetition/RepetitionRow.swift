@@ -40,7 +40,7 @@ struct RepetitionRow: View {
         formatter.unitsStyle = .abbreviated
         formatter.maximumUnitCount = 1
 
-        let minutes = settings.intervalsInMinutes[index]
+        let minutes = settings.repetition.intervalsInMinutes[index]
         return formatter.string(from: TimeInterval(minutes * 60)) ?? "\(minutes) min"
     }
 }

@@ -61,6 +61,7 @@
 		00E62535300E4F07007DD5AA /* IntervalEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00E62534300E4F07007DD5AA /* IntervalEditorView.swift */; };
 		00E62537300E652F007DD5AA /* PracticeModesSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00E62536300E652F007DD5AA /* PracticeModesSettingsView.swift */; };
 		00E6253B300E7BDD007DD5AA /* PracticeModeSettingsRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00E6253A300E7BDD007DD5AA /* PracticeModeSettingsRow.swift */; };
+		D20000010000000000000001 /* RepetitionSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = D20000020000000000000002 /* RepetitionSettings.swift */; };
 		D10000010000000000000001 /* Tag.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10000020000000000000002 /* Tag.swift */; };
 		D10000030000000000000003 /* FlowLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10000040000000000000004 /* FlowLayout.swift */; };
 /* End PBXBuildFile section */
@@ -121,6 +122,7 @@
 		00E62534300E4F07007DD5AA /* IntervalEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntervalEditorView.swift; sourceTree = "<group>"; };
 		00E62536300E652F007DD5AA /* PracticeModesSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeModesSettingsView.swift; sourceTree = "<group>"; };
 		00E6253A300E7BDD007DD5AA /* PracticeModeSettingsRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeModeSettingsRow.swift; sourceTree = "<group>"; };
+		D20000020000000000000002 /* RepetitionSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RepetitionSettings.swift; sourceTree = "<group>"; };
 		D10000020000000000000002 /* Tag.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tag.swift; sourceTree = "<group>"; };
 		D10000040000000000000004 /* FlowLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlowLayout.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -273,6 +275,7 @@
 			children = (
 				0065A70730092787003C255A /* AppSettingsStore.swift */,
 				0042EC59300A4D920024EA32 /* AppTheme.swift */,
+				D20000030000000000000003 /* Repetition */,
 				00C694ED300F972700C4C84A /* PracticeModes */,
 				00C694FA300F98A600C4C84A /* Shared */,
 			);
@@ -439,6 +442,14 @@
 			path = Components;
 			sourceTree = "<group>";
 		};
+		D20000030000000000000003 /* Repetition */ = {
+			isa = PBXGroup;
+			children = (
+				D20000020000000000000002 /* RepetitionSettings.swift */,
+			);
+			path = Repetition;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -512,6 +523,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				001BD49B2FF53172000DB867 /* ContentView.swift in Sources */,
+				D20000010000000000000001 /* RepetitionSettings.swift in Sources */,
 				00C694F1300F974700C4C84A /* MatchingSettings.swift in Sources */,
 				00B7C67F2FF7DD3B00818D06 /* Main.swift in Sources */,
 				00345F1C2FF67113007A70D2 /* FlashcardView.swift in Sources */,
