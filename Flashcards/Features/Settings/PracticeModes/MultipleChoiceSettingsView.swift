@@ -21,34 +21,19 @@ struct MultipleChoiceSettingsView: View {
             Toggle("Enabled",isOn: $settings.practiceModes.multipleChoice.isEnabled)
             
             Group {
-                Stepper(
-                    value: $settings.practiceModes.multipleChoice.cardsPerSession,
-                    in: Rules.cardsPerSession.range,
-                    step: Rules.cardsPerSession.step
-                ) {
-                    LabeledContent(
-                        "Cards",
-                        value: settings.practiceModes.multipleChoice.cardsPerSession.formatted()
-                    )
-                }
+                IntegerSettingStepper(
+                    title: "Cards",
+                    rules: Rules.cardsPerSession,
+                    value: $settings.practiceModes.multipleChoice.cardsPerSession
+                )
                 
-                Picker("Direction", selection: $settings.practiceModes.multipleChoice.direction) {
-                    ForEach(StudyDirection.allCases) { direction in
-                        Text(direction.rawValue)
-                            .tag(direction)
-                    }
-                }
+                StudyDirectionPicker(selection: $settings.practiceModes.multipleChoice.direction)
                 
-                Stepper(
-                    value: $settings.practiceModes.multipleChoice.answerOptionCount,
-                    in: Rules.answerOptionCount.range,
-                    step: Rules.answerOptionCount.step
-                ) {
-                    LabeledContent(
-                        "Answer options",
-                        value: settings.practiceModes.multipleChoice.answerOptionCount.formatted()
-                    )
-                }
+                IntegerSettingStepper(
+                    title: "Answer options",
+                    rules: Rules.answerOptionCount,
+                    value: $settings.practiceModes.multipleChoice.answerOptionCount
+                )
             }
             .disabled(!settings.practiceModes.multipleChoice.isEnabled)
             .foregroundStyle(settings.practiceModes.multipleChoice.isEnabled ? .primary : .secondary)

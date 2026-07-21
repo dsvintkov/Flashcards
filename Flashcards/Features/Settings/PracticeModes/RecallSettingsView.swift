@@ -18,23 +18,13 @@ struct RecallSettingsView: View {
         @Bindable var settings = settings
         
         Form {
-            Stepper(
-                value: $settings.practiceModes.recall.cardsPerSession,
-                in: Rules.cardsPerSession.range,
-                step: Rules.cardsPerSession.step
-            ) {
-                LabeledContent(
-                    "Cards",
-                    value: settings.practiceModes.recall.cardsPerSession.formatted()
-                )
-            }
+            IntegerSettingStepper(
+                title: "Cards",
+                rules: Rules.cardsPerSession,
+                value: $settings.practiceModes.recall.cardsPerSession
+            )
             
-            Picker("Direction", selection: $settings.practiceModes.recall.direction) {
-                ForEach(StudyDirection.allCases) { direction in
-                    Text(direction.rawValue)
-                        .tag(direction)
-                }
-            }
+            StudyDirectionPicker(selection: $settings.practiceModes.recall.direction)
         }
         .navigationTitle("Recall")
         .navigationBarTitleDisplayMode(.inline)
