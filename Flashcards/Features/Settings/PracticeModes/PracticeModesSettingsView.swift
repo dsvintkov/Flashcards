@@ -38,7 +38,7 @@ struct PracticeModesSettingsView: View {
                 }
                 
                 NavigationLink {
-                    //                    MatchingSettingsView()
+                    MatchingSettingsView()
                 } label: {
                     PracticeModeSettingsRow(
                         title: "Match",

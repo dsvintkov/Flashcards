@@ -56,6 +56,7 @@
 		00C694FE300F9FE100C4C84A /* TypingSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00C694FD300F9FE100C4C84A /* TypingSettingsView.swift */; };
 		00C69501300FA39F00C4C84A /* IntegerSettingStepper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00C69500300FA39F00C4C84A /* IntegerSettingStepper.swift */; };
 		00C69503300FA47A00C4C84A /* StudyDirectionPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00C69502300FA47A00C4C84A /* StudyDirectionPicker.swift */; };
+		00C69505300FA91D00C4C84A /* MatchingSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00C69504300FA91D00C4C84A /* MatchingSettingsView.swift */; };
 		00E62533300E4A76007DD5AA /* RepetitionRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00E62532300E4A76007DD5AA /* RepetitionRow.swift */; };
 		00E62535300E4F07007DD5AA /* IntervalEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00E62534300E4F07007DD5AA /* IntervalEditorView.swift */; };
 		00E62537300E652F007DD5AA /* PracticeModesSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00E62536300E652F007DD5AA /* PracticeModesSettingsView.swift */; };
@@ -115,6 +116,7 @@
 		00C694FD300F9FE100C4C84A /* TypingSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TypingSettingsView.swift; sourceTree = "<group>"; };
 		00C69500300FA39F00C4C84A /* IntegerSettingStepper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntegerSettingStepper.swift; sourceTree = "<group>"; };
 		00C69502300FA47A00C4C84A /* StudyDirectionPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyDirectionPicker.swift; sourceTree = "<group>"; };
+		00C69504300FA91D00C4C84A /* MatchingSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatchingSettingsView.swift; sourceTree = "<group>"; };
 		00E62532300E4A76007DD5AA /* RepetitionRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RepetitionRow.swift; sourceTree = "<group>"; };
 		00E62534300E4F07007DD5AA /* IntervalEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntervalEditorView.swift; sourceTree = "<group>"; };
 		00E62536300E652F007DD5AA /* PracticeModesSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeModesSettingsView.swift; sourceTree = "<group>"; };
@@ -399,6 +401,7 @@
 				00E62536300E652F007DD5AA /* PracticeModesSettingsView.swift */,
 				00C694FB300F9B9300C4C84A /* RecallSettingsView.swift */,
 				00C694FD300F9FE100C4C84A /* TypingSettingsView.swift */,
+				00C69504300FA91D00C4C84A /* MatchingSettingsView.swift */,
 				00C694E4300F8BA700C4C84A /* MultipleChoiceSettingsView.swift */,
 				00E6253A300E7BDD007DD5AA /* PracticeModeSettingsRow.swift */,
 				00C694FF300FA39000C4C84A /* Components */,
@@ -539,6 +542,7 @@
 				00E62537300E652F007DD5AA /* PracticeModesSettingsView.swift in Sources */,
 				003AE36C3004FBB600ADB9FB /* PhotoPickerView.swift in Sources */,
 				00345F1E2FF67C97007A70D2 /* StudySessionView.swift in Sources */,
+				00C69505300FA91D00C4C84A /* MatchingSettingsView.swift in Sources */,
 				00C2B4152FFFD75200D12813 /* DeckEditor.swift in Sources */,
 				00E62533300E4A76007DD5AA /* RepetitionRow.swift in Sources */,
 				00E6253B300E7BDD007DD5AA /* PracticeModeSettingsRow.swift in Sources */,
