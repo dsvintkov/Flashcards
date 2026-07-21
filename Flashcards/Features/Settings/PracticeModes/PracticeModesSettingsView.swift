@@ -52,7 +52,7 @@ struct PracticeModesSettingsView: View {
                 }
                 
                 NavigationLink {
-                    //                    MultipleChoiceSettingsView()
+                    MultipleChoiceSettingsView()
                 } label: {
                     PracticeModeSettingsRow(
                         title: "Multiple Choice",
@@ -80,6 +80,6 @@ struct PracticeModesSettingsView: View {
 #Preview {
     NavigationStack {
         PracticeModesSettingsView()
-            .environment(AppSettingsStore())
     }
+    .environment(AppSettingsStore())
 }
