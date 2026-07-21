@@ -16,7 +16,7 @@ struct PracticeModesSettingsView: View {
         Form {
             Section {
                 NavigationLink {
-                    //                    RecallSettingsView()
+                    RecallSettingsView()
                 } label: {
                     PracticeModeSettingsRow(
                         title: "Recall",

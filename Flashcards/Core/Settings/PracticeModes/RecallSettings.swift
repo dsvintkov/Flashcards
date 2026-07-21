@@ -8,6 +8,18 @@
 import Foundation
 
 struct RecallSettings: Codable, Equatable {
-    var cardsPerSession = 20
+    var cardsPerSession = Rules.cardsPerSession.defaultValue
     var direction: StudyDirection = .mixed
+}
+
+
+
+extension RecallSettings {
+    enum Rules {
+        static let cardsPerSession = IntSettingRules(
+            range: 5...50,
+            step: 5,
+            defaultValue: 20
+        )
+    }
 }
