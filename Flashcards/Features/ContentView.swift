@@ -31,7 +31,7 @@ struct ContentView: View {
                 }
                 .tag(Tab.main)
             
-            Decks()   // TODO: Убрать узаглушку
+            Decks()
                 .tabItem {
                     Label("Decks", systemImage: "books.vertical")
                 }

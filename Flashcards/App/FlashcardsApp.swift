@@ -18,6 +18,6 @@ struct FlashcardsApp: App {
                 .environment(settings)
                 .preferredColorScheme(settings.theme == .dark ? AppTheme.dark.colorScheme : AppTheme.light.colorScheme)
         }
-        .modelContainer(for: [Category.self, Deck.self, Card.self, Tag.self])
+        .modelContainer(for: [Category.self, Deck.self, Card.self, Tag.self, CardProgress.self])
     }
 }

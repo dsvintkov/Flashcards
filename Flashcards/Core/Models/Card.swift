@@ -23,6 +23,9 @@ final class Card {
     @Relationship(deleteRule: .nullify, inverse: \Tag.cards)
     var tags: [Tag] = []
     
+    @Relationship(deleteRule: .cascade, inverse: \CardProgress.card)
+    var progress: CardProgress
+    
     
     var color: CardColor? {
         get { colorRGB.flatMap(CardColor.init(rawValue:)) }
@@ -47,6 +50,10 @@ final class Card {
         self.colorRGB = color?.rawValue
         self.deck = deck
         self.tags = tags
+        
+        let progress = CardProgress()
+        self.progress = progress
+        progress.card = self
     }
     
     
