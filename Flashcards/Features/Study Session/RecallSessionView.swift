@@ -1,5 +1,5 @@
 //
-//  StudySessionView.swift
+//  RecallSessionView.swift
 //  Flashcards
 //
 //  Created by Denis Svintkov on 02.07.2026.
@@ -8,7 +8,7 @@
 import SwiftUI
 import SwiftData
 
-struct StudySessionView: View {
+struct RecallSessionView: View {
 
     // MARK: - Private Constants
     private enum Constants {
@@ -20,16 +20,52 @@ struct StudySessionView: View {
     // MARK: - Properties
     let cards: [Card]
 
+    @Environment(AppSettingsStore.self) private var settings
+    @Environment(\.modelContext) private var modelContext
+
     @State private var currentIndex = 0
     @State private var dragOffset: CGSize = .zero
+    @State private var isTransitioning = false
+    @State private var isSessionCompleted = false
 
     var progress: Double {
-        Double(currentIndex + 1) / Double(cards.count)
+        guard !cards.isEmpty else { return 0 }
+        guard !isSessionCompleted else { return 1 }
+
+        return Double(currentIndex + 1) / Double(cards.count)
     }
 
 
     // MARK: - Body
     var body: some View {
+        Group {
+            if cards.isEmpty {
+                ContentUnavailableView(
+                    "No cards to study",
+                    systemImage: "rectangle.stack"
+                )
+            } else if isSessionCompleted {
+                ContentUnavailableView(
+                    "Session completed",
+                    systemImage: "checkmark.circle"
+                )
+            } else {
+                studyContent
+            }
+        }
+        .navigationTitle("")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .principal) {
+                ProgressView(value: progress)
+                    .progressViewStyle(.linear)
+                    .frame(width: 180)
+            }
+        }
+    }
+
+
+    private var studyContent: some View {
         VStack(spacing: 32) {
             Spacer()
 
@@ -39,6 +75,7 @@ struct StudySessionView: View {
                 .rotationEffect(.degrees(Double(dragOffset.width / 24)))    // поворачивает карту при свайпе
                 .gesture(cardDragGesture)
                 .animation(.spring(response: 0.35, dampingFraction: 0.85), value: dragOffset)
+                .allowsHitTesting(!isTransitioning)
 
             HStack {
                 Button {
@@ -77,16 +114,6 @@ struct StudySessionView: View {
             .foregroundStyle(.primary)
         }
         .padding(.horizontal, 24)
-        .navigationTitle("")
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            ToolbarItem(placement: .principal) {
-                ProgressView(value: progress)
-                    .progressViewStyle(.linear)
-                    .frame(width: 180)
-            }
-        }
-
     }
 
 
@@ -103,35 +130,58 @@ struct StudySessionView: View {
     }
 
     private func handleSwipe(_ value: DragGesture.Value) {
+        guard !isTransitioning else { return }
+
         let horizontalDistance = value.translation.width
         let verticalDistance = value.translation.height
 
         if verticalDistance > Constants.swipeThreshold && abs(verticalDistance) > abs(horizontalDistance) {
-            // TODO: Mark card as fully learned.
+            applyReview(.retire)
             moveToNextCard(exitOffset: CGSize(width: 0, height: Constants.cardExitOffset))
         } else if horizontalDistance > Constants.swipeThreshold {
-            // TODO: Mark card as passed.
+            applyReview(.good)
             moveToNextCard(exitOffset: CGSize(width: Constants.cardExitOffset, height: 0))
         } else if horizontalDistance < -Constants.swipeThreshold {
-            // TODO: Mark card as not passed.
+            applyReview(.again)
             moveToNextCard(exitOffset: CGSize(width: -Constants.cardExitOffset, height: 0))
         } else {
             dragOffset = .zero
         }
     }
 
-    private func moveToNextCard(exitOffset: CGSize) {
-        guard currentIndex < cards.count - 1 else {
-            // TODO: Продумать логику по завершению прохода по карточкам
-            dragOffset = .zero
-            return
-        }
+    private func applyReview(_ result: ReviewResult) {
+        let scheduler = ReviewScheduler(
+            configuration: ReviewSchedulerConfiguration(
+                repeatMasteredCards: settings.repeatLearned
+            )
+        )
 
+        scheduler.apply(
+            result,
+            to: cards[currentIndex].progress,
+            settings: settings.repetition
+        )
+
+        do {
+            try modelContext.save()
+        } catch {
+            assertionFailure("Failed to save card progress: \(error)")
+        }
+    }
+
+    private func moveToNextCard(exitOffset: CGSize) {
+        isTransitioning = true
         dragOffset = exitOffset
 
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
-            currentIndex += 1
+            if currentIndex < cards.count - 1 {
+                currentIndex += 1
+            } else {
+                isSessionCompleted = true
+            }
+
             dragOffset = .zero
+            isTransitioning = false
         }
     }
 }
@@ -141,6 +191,7 @@ struct StudySessionView: View {
 
 
 #Preview {
-    StudySessionView(cards: PreviewSampleData.shared.cards)
+    RecallSessionView(cards: PreviewSampleData.shared.cards)
+        .environment(AppSettingsStore())
         .modelContainer(PreviewSampleData.shared.modelContainer)
 }

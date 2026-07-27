@@ -14,7 +14,7 @@
 		001BD4A42FF54E1A000DB867 /* CardBackView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 001BD4A32FF54E1A000DB867 /* CardBackView.swift */; };
 		00345F1A2FF66BF0007A70D2 /* Card.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00345F192FF66BF0007A70D2 /* Card.swift */; };
 		00345F1C2FF67113007A70D2 /* FlashcardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00345F1B2FF67113007A70D2 /* FlashcardView.swift */; };
-		00345F1E2FF67C97007A70D2 /* StudySessionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00345F1D2FF67C97007A70D2 /* StudySessionView.swift */; };
+		00345F1E2FF67C97007A70D2 /* RecallSessionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00345F1D2FF67C97007A70D2 /* RecallSessionView.swift */; };
 		00345F202FF69B44007A70D2 /* Deck.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00345F1F2FF69B44007A70D2 /* Deck.swift */; };
 		003AE36C3004FBB600ADB9FB /* PhotoPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 003AE36B3004FBB600ADB9FB /* PhotoPickerView.swift */; };
 		003EDE6E3007968F004FB337 /* TagChip.swift in Sources */ = {isa = PBXBuildFile; fileRef = 003EDE6D3007968F004FB337 /* TagChip.swift */; };
@@ -62,6 +62,7 @@
 		00E62535300E4F07007DD5AA /* IntervalEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00E62534300E4F07007DD5AA /* IntervalEditorView.swift */; };
 		00E62537300E652F007DD5AA /* PracticeModesSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00E62536300E652F007DD5AA /* PracticeModesSettingsView.swift */; };
 		00E6253B300E7BDD007DD5AA /* PracticeModeSettingsRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00E6253A300E7BDD007DD5AA /* PracticeModeSettingsRow.swift */; };
+		A30000010000000000000001 /* ReviewScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000020000000000000002 /* ReviewScheduler.swift */; };
 		D10000010000000000000001 /* Tag.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10000020000000000000002 /* Tag.swift */; };
 		D10000030000000000000003 /* FlowLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10000040000000000000004 /* FlowLayout.swift */; };
 		D20000010000000000000001 /* RepetitionSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = D20000020000000000000002 /* RepetitionSettings.swift */; };
@@ -76,7 +77,7 @@
 		001BD4A32FF54E1A000DB867 /* CardBackView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardBackView.swift; sourceTree = "<group>"; };
 		00345F192FF66BF0007A70D2 /* Card.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Card.swift; sourceTree = "<group>"; };
 		00345F1B2FF67113007A70D2 /* FlashcardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlashcardView.swift; sourceTree = "<group>"; };
-		00345F1D2FF67C97007A70D2 /* StudySessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudySessionView.swift; sourceTree = "<group>"; };
+		00345F1D2FF67C97007A70D2 /* RecallSessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecallSessionView.swift; sourceTree = "<group>"; };
 		00345F1F2FF69B44007A70D2 /* Deck.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Deck.swift; sourceTree = "<group>"; };
 		003AE36B3004FBB600ADB9FB /* PhotoPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoPickerView.swift; sourceTree = "<group>"; };
 		003EDE6D3007968F004FB337 /* TagChip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TagChip.swift; sourceTree = "<group>"; };
@@ -124,6 +125,7 @@
 		00E62534300E4F07007DD5AA /* IntervalEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntervalEditorView.swift; sourceTree = "<group>"; };
 		00E62536300E652F007DD5AA /* PracticeModesSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeModesSettingsView.swift; sourceTree = "<group>"; };
 		00E6253A300E7BDD007DD5AA /* PracticeModeSettingsRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeModeSettingsRow.swift; sourceTree = "<group>"; };
+		A30000020000000000000002 /* ReviewScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewScheduler.swift; sourceTree = "<group>"; };
 		D10000020000000000000002 /* Tag.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tag.swift; sourceTree = "<group>"; };
 		D10000040000000000000004 /* FlowLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlowLayout.swift; sourceTree = "<group>"; };
 		D20000020000000000000002 /* RepetitionSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RepetitionSettings.swift; sourceTree = "<group>"; };
@@ -342,7 +344,7 @@
 		00C14EFD2FFE645200BD71F8 /* Study Session */ = {
 			isa = PBXGroup;
 			children = (
-				00345F1D2FF67C97007A70D2 /* StudySessionView.swift */,
+				00345F1D2FF67C97007A70D2 /* RecallSessionView.swift */,
 			);
 			path = "Study Session";
 			sourceTree = "<group>";
@@ -358,6 +360,7 @@
 		00C14F012FFE7F2F00BD71F8 /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				A30000020000000000000002 /* ReviewScheduler.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -543,6 +546,7 @@
 				00C694F7300F979100C4C84A /* StudyDirection.swift in Sources */,
 				00C69501300FA39F00C4C84A /* IntegerSettingStepper.swift in Sources */,
 				009FBCCA301778B700A396D6 /* CardProgress.swift in Sources */,
+				A30000010000000000000001 /* ReviewScheduler.swift in Sources */,
 				003EDE6E3007968F004FB337 /* TagChip.swift in Sources */,
 				003EDE703007A000004FB337 /* TagSelector.swift in Sources */,
 				00C2B40D2FFFD0A200D12813 /* DeckPreviewView.swift in Sources */,
@@ -557,7 +561,7 @@
 				001BD49C2FF53172000DB867 /* FlashcardsApp.swift in Sources */,
 				00E62537300E652F007DD5AA /* PracticeModesSettingsView.swift in Sources */,
 				003AE36C3004FBB600ADB9FB /* PhotoPickerView.swift in Sources */,
-				00345F1E2FF67C97007A70D2 /* StudySessionView.swift in Sources */,
+				00345F1E2FF67C97007A70D2 /* RecallSessionView.swift in Sources */,
 				00C69505300FA91D00C4C84A /* MatchingSettingsView.swift in Sources */,
 				00C2B4152FFFD75200D12813 /* DeckEditor.swift in Sources */,
 				00E62533300E4A76007DD5AA /* RepetitionRow.swift in Sources */,

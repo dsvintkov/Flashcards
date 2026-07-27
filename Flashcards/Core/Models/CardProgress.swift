@@ -11,32 +11,35 @@ import SwiftData
 @Model
 final class CardProgress {
     var card: Card?
-    
+
+    /// Number of regular repetition intervals successfully completed.
     var completedIntervalCount = 0
+    /// Distinguishes a short retry from a regular repetition interval.
+    var isAwaitingRetry = false
     var totalReviews = 0
     var correctReviews = 0
     var consecutiveCorrect = 0
     var lapseCount = 0
-    
+
     var lastReviewedAt: Date?
     var nextReviewAt: Date?
     var masteredAt: Date?
     var retiredAt: Date?
-    
+
     var status: StudyStatus {
         if retiredAt != nil { return .retired }
-        
+
         if masteredAt != nil { return .mastered }
-        
+
         if totalReviews == 0 { return .new }
-        
+
         return .inProgress
     }
-    
-    
+
+
     // MARK: - Initialization
     init() {}
-    
+
 }
 
 
