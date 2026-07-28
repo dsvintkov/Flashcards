@@ -44,6 +44,27 @@ final class CardProgress {
 
 
 
+extension CardProgress {
+
+    func reset() {
+        completedIntervalCount = 0
+        isAwaitingRetry = false
+
+        totalReviews = 0
+        correctReviews = 0
+        consecutiveCorrect = 0
+        lapseCount = 0
+
+        lastReviewedAt = nil
+        nextReviewAt = nil
+        masteredAt = nil
+        retiredAt = nil
+    }
+    
+}
+
+
+
 enum StudyStatus {
     case new
     case inProgress
