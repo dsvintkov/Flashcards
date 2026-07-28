@@ -63,6 +63,7 @@
 		00E62537300E652F007DD5AA /* PracticeModesSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00E62536300E652F007DD5AA /* PracticeModesSettingsView.swift */; };
 		00E6253B300E7BDD007DD5AA /* PracticeModeSettingsRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00E6253A300E7BDD007DD5AA /* PracticeModeSettingsRow.swift */; };
 		A30000010000000000000001 /* ReviewScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000020000000000000002 /* ReviewScheduler.swift */; };
+		A30000030000000000000003 /* SessionCardSelector.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000040000000000000004 /* SessionCardSelector.swift */; };
 		D10000010000000000000001 /* Tag.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10000020000000000000002 /* Tag.swift */; };
 		D10000030000000000000003 /* FlowLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10000040000000000000004 /* FlowLayout.swift */; };
 		D20000010000000000000001 /* RepetitionSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = D20000020000000000000002 /* RepetitionSettings.swift */; };
@@ -126,6 +127,7 @@
 		00E62536300E652F007DD5AA /* PracticeModesSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeModesSettingsView.swift; sourceTree = "<group>"; };
 		00E6253A300E7BDD007DD5AA /* PracticeModeSettingsRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeModeSettingsRow.swift; sourceTree = "<group>"; };
 		A30000020000000000000002 /* ReviewScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewScheduler.swift; sourceTree = "<group>"; };
+		A30000040000000000000004 /* SessionCardSelector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionCardSelector.swift; sourceTree = "<group>"; };
 		D10000020000000000000002 /* Tag.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tag.swift; sourceTree = "<group>"; };
 		D10000040000000000000004 /* FlowLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlowLayout.swift; sourceTree = "<group>"; };
 		D20000020000000000000002 /* RepetitionSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RepetitionSettings.swift; sourceTree = "<group>"; };
@@ -361,6 +363,7 @@
 			isa = PBXGroup;
 			children = (
 				A30000020000000000000002 /* ReviewScheduler.swift */,
+				A30000040000000000000004 /* SessionCardSelector.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -547,6 +550,7 @@
 				00C69501300FA39F00C4C84A /* IntegerSettingStepper.swift in Sources */,
 				009FBCCA301778B700A396D6 /* CardProgress.swift in Sources */,
 				A30000010000000000000001 /* ReviewScheduler.swift in Sources */,
+				A30000030000000000000003 /* SessionCardSelector.swift in Sources */,
 				003EDE6E3007968F004FB337 /* TagChip.swift in Sources */,
 				003EDE703007A000004FB337 /* TagSelector.swift in Sources */,
 				00C2B40D2FFFD0A200D12813 /* DeckPreviewView.swift in Sources */,
