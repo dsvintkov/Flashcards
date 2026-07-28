@@ -151,9 +151,7 @@ struct RecallSessionView: View {
 
     private func applyReview(_ result: ReviewResult) {
         let scheduler = ReviewScheduler(
-            configuration: ReviewSchedulerConfiguration(
-                repeatMasteredCards: settings.repeatLearned
-            )
+            configuration: ReviewSchedulerConfiguration()
         )
 
         scheduler.apply(

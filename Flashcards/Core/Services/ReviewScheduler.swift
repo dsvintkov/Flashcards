@@ -21,11 +21,9 @@ enum ReviewResult {
 
 struct ReviewSchedulerConfiguration {
     let retryIntervalInMinutes: Int
-    let repeatMasteredCards: Bool
 
-    nonisolated init(retryIntervalInMinutes: Int = 10, repeatMasteredCards: Bool = true) {
+    nonisolated init(retryIntervalInMinutes: Int = 10) {
         self.retryIntervalInMinutes = max(1, retryIntervalInMinutes)
-        self.repeatMasteredCards = repeatMasteredCards
     }
 }
 
@@ -157,13 +155,11 @@ private extension ReviewScheduler {
     func master(_ progress: CardProgress, intervals: [Int], at date: Date) {
         progress.completedIntervalCount = intervals.count
         progress.masteredAt = date
-
-        if configuration.repeatMasteredCards {
-            let lastIntervalMultiplier = Int.random(in: 1...6)
-            progress.nextReviewAt = reviewDate(after: intervals[intervals.count - 1] * lastIntervalMultiplier, from: date)
-        } else {
-            progress.nextReviewAt = nil
-        }
+        
+        let multiplier = Int.random(in: 1...6)
+        let interval = intervals[intervals.count - 1] * multiplier
+        
+        progress.nextReviewAt = reviewDate(after: interval, from: date)
     }
     
     func retire(_ progress: CardProgress,at date: Date) {
@@ -187,13 +183,10 @@ private extension ReviewScheduler {
     }
     
     private func scheduleMasteredCard(_ progress: CardProgress, intervals: [Int], at date: Date) {
-        guard configuration.repeatMasteredCards else {
-            progress.nextReviewAt = nil
-            return
-        }
+        let multiplier = Int.random(in: 1...6)
+        let interval = intervals[intervals.count - 1] * multiplier
         
-        let lastIntervalMultiplier = Int.random(in: 1...6)
-        progress.nextReviewAt = reviewDate(after: intervals[intervals.count - 1] * lastIntervalMultiplier, from: date)
+        progress.nextReviewAt = reviewDate(after: interval, from: date)
     }
     
 }
