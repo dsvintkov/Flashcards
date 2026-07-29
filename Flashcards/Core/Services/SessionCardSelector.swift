@@ -7,6 +7,15 @@
 
 import Foundation
 
+struct PracticeSessionCard: Identifiable {
+    let card: Card
+    let initialSide: FlashcardSide
+
+    var id: UUID { card.id }
+}
+
+
+
 @MainActor
 struct SessionCardSelector {
 

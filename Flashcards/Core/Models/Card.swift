@@ -86,3 +86,10 @@ enum CardColor: Int, CaseIterable, Identifiable {
 
     var id: Int { rawValue }
 }
+
+
+
+enum FlashcardSide {
+    case front
+    case back
+}

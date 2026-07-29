@@ -71,5 +71,18 @@ extension PracticeModesSettings {
             multipleChoice.isEnabled
         }
     }
+
+    func direction(for mode: PracticeMode) -> StudyDirection? {
+        switch mode {
+        case .recall:
+            recall.direction
+        case .typing:
+            typing.direction
+        case .matching:
+            nil
+        case .multipleChoice:
+            multipleChoice.direction
+        }
+    }
     
 }

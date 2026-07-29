@@ -14,7 +14,7 @@ struct Main: View {
     
     @Query private var cards: [Card]
 
-    @State private var sessionCards: [Card] = []
+    @State private var sessionCards: [PracticeSessionCard] = []
     @State private var selectedPracticeMode: PracticeMode = .recall
     @State private var presentedPracticeMode: PracticeMode?
 
@@ -70,10 +70,19 @@ struct Main: View {
         do {
             let readyCards = try modelContext.fetch(descriptor)
 
-            sessionCards = SessionCardSelector().select(
+            let selectedCards = SessionCardSelector().select(
                 from: readyCards,
                 count: settings.practiceModes.cardsPerSession(for: mode)
             )
+
+            let direction = settings.practiceModes.direction(for: mode)
+
+            sessionCards = selectedCards.map { card in
+                PracticeSessionCard(
+                    card: card,
+                    initialSide: direction?.resolveInitialSide() ?? .front
+                )
+            }
 
             presentedPracticeMode = mode
         } catch {

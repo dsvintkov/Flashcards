@@ -14,3 +14,22 @@ enum StudyDirection: String, Codable, CaseIterable, Identifiable {
 
     var id: Self { self }
 }
+
+
+
+extension StudyDirection {
+
+    func resolveInitialSide() -> FlashcardSide {
+        switch self {
+        case .frontToBack:
+            .front
+
+        case .backToFront:
+            .back
+
+        case .mixed:
+            Bool.random() ? .front : .back
+        }
+    }
+    
+}

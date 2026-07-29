@@ -24,10 +24,10 @@ struct RecallSessionView: View {
 
 
     // MARK: - Properties
-    let cards: [Card]
-
     @Environment(AppSettingsStore.self) private var settings
     @Environment(\.modelContext) private var modelContext
+    
+    let cards: [PracticeSessionCard]
 
     @State private var currentIndex = 0
     @State private var dragOffset: CGSize = .zero
@@ -93,7 +93,10 @@ struct RecallSessionView: View {
         VStack(spacing: 32) {
             Spacer()
 
-            FlashcardView(card: cards[currentIndex])
+            FlashcardView(
+                card: cards[currentIndex].card,
+                initialSide: cards[currentIndex].initialSide
+            )
                 .id(cards[currentIndex].id)
                 .offset(dragOffset)
                 .rotationEffect(.degrees(Double(dragOffset.width / 24)))    // поворачивает карту при свайпе
@@ -142,7 +145,7 @@ struct RecallSessionView: View {
     }
 
     private func applyReview(_ result: ReviewResult) {
-        let card = cards[currentIndex]
+        let card = cards[currentIndex].card
         let historyEntry = ReviewHistoryEntry(
             cardIndex: currentIndex,
             progressSnapshot: card.progress.makeSnapshot()
@@ -174,7 +177,7 @@ struct RecallSessionView: View {
             cards.indices.contains(historyEntry.cardIndex)
         else { return }
 
-        let progress = cards[historyEntry.cardIndex].progress
+        let progress = cards[historyEntry.cardIndex].card.progress
         let reviewedSnapshot = progress.makeSnapshot()
 
         progress.restore(from: historyEntry.progressSnapshot)
@@ -214,7 +217,14 @@ struct RecallSessionView: View {
 
 #Preview {
     NavigationStack {
-        RecallSessionView(cards: PreviewSampleData.shared.cards)
+        RecallSessionView(
+            cards: PreviewSampleData.shared.cards.map {
+                PracticeSessionCard(
+                    card: $0,
+                    initialSide: .front
+                )
+            }
+        )
             .environment(AppSettingsStore())
             .modelContainer(PreviewSampleData.shared.modelContainer)
     }

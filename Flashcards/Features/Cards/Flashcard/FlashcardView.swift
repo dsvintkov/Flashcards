@@ -20,17 +20,23 @@ struct FlashcardView: View {
 
     // MARK: - Properties
     let content: FlashcardContent
+    let initialSide: FlashcardSide
 
-    @State private var isFlipped: Bool = false
+    @State private var isFlipped: Bool
     
     
-    // MARK: - Init
-    init(content: FlashcardContent) {
+    // MARK: - Initialization
+    init(content: FlashcardContent, initialSide: FlashcardSide = .front) {
         self.content = content
+        self.initialSide = initialSide
+        _isFlipped = State(initialValue: initialSide == .back)
     }
     
-    init(card: Card) {
-        self.content = FlashcardContent(card: card)
+    init(card: Card, initialSide: FlashcardSide = .front) {
+        self.init(
+            content: FlashcardContent(card: card),
+            initialSide: initialSide
+        )
     }
 
 
@@ -42,8 +48,12 @@ struct FlashcardView: View {
             }
 
             AnimatedCardFace(rotation: isFlipped ? 180 : 0,face: .back) {
-                CardBackView(text: content.back, example: content.example)
-                    .rotation3DEffect(.degrees(180), axis: (x: 0, y: 1, z: 0))
+                CardBackView(
+                    text: content.back,
+                    example: content.example,
+                    isInitial: initialSide == .back
+                )
+                .rotation3DEffect(.degrees(180), axis: (x: 0, y: 1, z: 0))
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
