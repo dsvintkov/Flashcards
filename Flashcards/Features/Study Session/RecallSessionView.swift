@@ -13,6 +13,7 @@ struct RecallSessionView: View {
     private struct ReviewHistoryEntry {
         let cardIndex: Int
         let progressSnapshot: CardProgressSnapshot
+        let result: ReviewResult
     }
 
 
@@ -42,6 +43,23 @@ struct RecallSessionView: View {
         return Double(currentIndex + 1) / Double(cards.count)
     }
 
+    private var answerCounts: (correct: Int, incorrect: Int) {
+        var counts = (correct: 0, incorrect: 0)
+
+        for entry in reviewHistory {
+            switch entry.result {
+            case .good:
+                counts.correct += 1
+            case .again:
+                counts.incorrect += 1
+            case .retire:
+                break
+            }
+        }
+
+        return counts
+    }
+
 
     // MARK: - Body
     var body: some View {
@@ -54,9 +72,17 @@ struct RecallSessionView: View {
             } else if isSessionCompleted {
                 sessionCompletionContent
             } else {
-                ProgressView(value: progress)
-                    .progressViewStyle(.linear)
-                studyContent
+                VStack(spacing: 12) {
+                    ProgressView(value: progress)
+                        .progressViewStyle(.linear)
+
+                    RecallSessionScoreView(
+                        incorrectCount: answerCounts.incorrect,
+                        correctCount: answerCounts.correct
+                    )
+
+                    studyContent
+                }
             }
         }
         .navigationTitle("")
@@ -91,8 +117,6 @@ struct RecallSessionView: View {
 
     private var studyContent: some View {
         VStack(spacing: 32) {
-            Spacer()
-
             FlashcardView(
                 card: cards[currentIndex].card,
                 initialSide: cards[currentIndex].initialSide
@@ -148,7 +172,8 @@ struct RecallSessionView: View {
         let card = cards[currentIndex].card
         let historyEntry = ReviewHistoryEntry(
             cardIndex: currentIndex,
-            progressSnapshot: card.progress.makeSnapshot()
+            progressSnapshot: card.progress.makeSnapshot(),
+            result: result
         )
 
         let scheduler = ReviewScheduler(
