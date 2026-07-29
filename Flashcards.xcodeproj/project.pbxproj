@@ -58,6 +58,7 @@
 		00C69501300FA39F00C4C84A /* IntegerSettingStepper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00C69500300FA39F00C4C84A /* IntegerSettingStepper.swift */; };
 		00C69503300FA47A00C4C84A /* StudyDirectionPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00C69502300FA47A00C4C84A /* StudyDirectionPicker.swift */; };
 		00C69505300FA91D00C4C84A /* MatchingSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00C69504300FA91D00C4C84A /* MatchingSettingsView.swift */; };
+		00D25020301A35CE00BEEC88 /* RecallSessionControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00D2501F301A35CE00BEEC88 /* RecallSessionControls.swift */; };
 		00E62533300E4A76007DD5AA /* RepetitionRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00E62532300E4A76007DD5AA /* RepetitionRow.swift */; };
 		00E62535300E4F07007DD5AA /* IntervalEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00E62534300E4F07007DD5AA /* IntervalEditorView.swift */; };
 		00E62537300E652F007DD5AA /* PracticeModesSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00E62536300E652F007DD5AA /* PracticeModesSettingsView.swift */; };
@@ -123,6 +124,7 @@
 		00C69500300FA39F00C4C84A /* IntegerSettingStepper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntegerSettingStepper.swift; sourceTree = "<group>"; };
 		00C69502300FA47A00C4C84A /* StudyDirectionPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyDirectionPicker.swift; sourceTree = "<group>"; };
 		00C69504300FA91D00C4C84A /* MatchingSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatchingSettingsView.swift; sourceTree = "<group>"; };
+		00D2501F301A35CE00BEEC88 /* RecallSessionControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecallSessionControls.swift; sourceTree = "<group>"; };
 		00E62532300E4A76007DD5AA /* RepetitionRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RepetitionRow.swift; sourceTree = "<group>"; };
 		00E62534300E4F07007DD5AA /* IntervalEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntervalEditorView.swift; sourceTree = "<group>"; };
 		00E62536300E652F007DD5AA /* PracticeModesSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeModesSettingsView.swift; sourceTree = "<group>"; };
@@ -349,6 +351,7 @@
 			isa = PBXGroup;
 			children = (
 				00345F1D2FF67C97007A70D2 /* RecallSessionView.swift */,
+				00D2501F301A35CE00BEEC88 /* RecallSessionControls.swift */,
 			);
 			path = "Study Session";
 			sourceTree = "<group>";
@@ -583,6 +586,7 @@
 				00B7C6812FF7DD8000818D06 /* Settings.swift in Sources */,
 				00345F1A2FF66BF0007A70D2 /* Card.swift in Sources */,
 				00B5AEFE3006652500AFEB5E /* CardColorPicker.swift in Sources */,
+				00D25020301A35CE00BEEC88 /* RecallSessionControls.swift in Sources */,
 				00C694F3300F975800C4C84A /* TypingSettings.swift in Sources */,
 				00B5AEFC300663CD00AFEB5E /* CardColor+SwiftUI.swift in Sources */,
 				001BD4A12FF54BEA000DB867 /* CardFrontView.swift in Sources */,

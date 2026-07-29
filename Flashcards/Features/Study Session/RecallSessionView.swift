@@ -10,6 +10,12 @@ import SwiftData
 
 struct RecallSessionView: View {
 
+    private struct ReviewHistoryEntry {
+        let cardIndex: Int
+        let progressSnapshot: CardProgressSnapshot
+    }
+
+
     // MARK: - Private Constants
     private enum Constants {
         static let swipeThreshold: CGFloat = 120
@@ -27,6 +33,7 @@ struct RecallSessionView: View {
     @State private var dragOffset: CGSize = .zero
     @State private var isTransitioning = false
     @State private var isSessionCompleted = false
+    @State private var reviewHistory: [ReviewHistoryEntry] = []
 
     var progress: Double {
         guard !cards.isEmpty else { return 0 }
@@ -45,11 +52,10 @@ struct RecallSessionView: View {
                     systemImage: "rectangle.stack"
                 )
             } else if isSessionCompleted {
-                ContentUnavailableView(
-                    "Session completed",
-                    systemImage: "checkmark.circle"
-                )
+                sessionCompletionContent
             } else {
+                ProgressView(value: progress)
+                    .progressViewStyle(.linear)
                 studyContent
             }
         }
@@ -57,10 +63,28 @@ struct RecallSessionView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .principal) {
-                ProgressView(value: progress)
-                    .progressViewStyle(.linear)
-                    .frame(width: 180)
+                Text("\(currentIndex + 1) / \(cards.count)")
             }
+        }
+    }
+    
+    
+    // MARK: - Content
+    private var sessionCompletionContent: some View {
+        VStack {
+            ContentUnavailableView(
+                "Session completed",
+                systemImage: "checkmark.circle"
+            )
+
+            Button(action: undoLastReview) {
+                Label(
+                    "Undo last review",
+                    systemImage: "arrowshape.turn.up.backward"
+                )
+            }
+            .buttonStyle(.bordered)
+            .disabled(reviewHistory.isEmpty || isTransitioning)
         }
     }
 
@@ -77,48 +101,16 @@ struct RecallSessionView: View {
                 .animation(.spring(response: 0.35, dampingFraction: 0.85), value: dragOffset)
                 .allowsHitTesting(!isTransitioning)
 
-            HStack {
-                Button {
-
-                } label: {
-                    Image(systemName: "gear")
-                        .font(.title2)
-                }
-
-                Spacer()
-
-                Button {
-
-                } label: {
-                    Image(systemName: "keyboard")
-                        .font(.title)
-                }
-
-                Button {
-
-                } label: {
-                    Image(systemName: "microphone")
-                        .font(.title)
-                }
-
-                Spacer()
-
-                Button {
-
-                } label: {
-                    Image(systemName: "plus")
-                        .font(.title2)
-                }
-
-            }
-            .foregroundStyle(.primary)
+            RecallSessionControls(
+                canUndo: !reviewHistory.isEmpty && !isTransitioning,
+                onUndo: undoLastReview
+            )
         }
         .padding(.horizontal, 24)
     }
 
 
     // MARK: - Gestures
-
     private var cardDragGesture: some Gesture {
         DragGesture()
             .onChanged { value in
@@ -150,20 +142,52 @@ struct RecallSessionView: View {
     }
 
     private func applyReview(_ result: ReviewResult) {
+        let card = cards[currentIndex]
+        let historyEntry = ReviewHistoryEntry(
+            cardIndex: currentIndex,
+            progressSnapshot: card.progress.makeSnapshot()
+        )
+
         let scheduler = ReviewScheduler(
             configuration: ReviewSchedulerConfiguration()
         )
 
         scheduler.apply(
             result,
-            to: cards[currentIndex].progress,
+            to: card.progress,
             settings: settings.repetition
         )
 
         do {
             try modelContext.save()
+            reviewHistory.append(historyEntry)
         } catch {
+            card.progress.restore(from: historyEntry.progressSnapshot)
             assertionFailure("Failed to save card progress: \(error)")
+        }
+    }
+
+    private func undoLastReview() {
+        guard
+            !isTransitioning,
+            let historyEntry = reviewHistory.last,
+            cards.indices.contains(historyEntry.cardIndex)
+        else { return }
+
+        let progress = cards[historyEntry.cardIndex].progress
+        let reviewedSnapshot = progress.makeSnapshot()
+
+        progress.restore(from: historyEntry.progressSnapshot)
+
+        do {
+            try modelContext.save()
+            reviewHistory.removeLast()
+            currentIndex = historyEntry.cardIndex
+            isSessionCompleted = false
+            dragOffset = .zero
+        } catch {
+            progress.restore(from: reviewedSnapshot)
+            assertionFailure("Failed to undo card review: \(error)")
         }
     }
 
@@ -189,7 +213,9 @@ struct RecallSessionView: View {
 
 
 #Preview {
-    RecallSessionView(cards: PreviewSampleData.shared.cards)
-        .environment(AppSettingsStore())
-        .modelContainer(PreviewSampleData.shared.modelContainer)
+    NavigationStack {
+        RecallSessionView(cards: PreviewSampleData.shared.cards)
+            .environment(AppSettingsStore())
+            .modelContainer(PreviewSampleData.shared.modelContainer)
+    }
 }
