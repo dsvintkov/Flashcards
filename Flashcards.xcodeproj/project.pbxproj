@@ -24,6 +24,8 @@
 		0042EC5C300A70110024EA32 /* IntervalSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0042EC5B300A70110024EA32 /* IntervalSettingsView.swift */; };
 		005072FA30012EF700FE5A26 /* AddCardButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 005072F930012EF700FE5A26 /* AddCardButton.swift */; };
 		005072FE3001374C00FE5A26 /* CardEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 005072FD3001374C00FE5A26 /* CardEditor.swift */; };
+		0058CDDD301BB2100058CE91 /* CardProgressSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0058CDDC301BB2100058CE91 /* CardProgressSnapshot.swift */; };
+		0058CDDF301BB2600058CE91 /* StudyStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0058CDDE301BB2600058CE91 /* StudyStatus.swift */; };
 		0065A7033008F41B003C255A /* FlashcardContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0065A7023008F41B003C255A /* FlashcardContent.swift */; };
 		0065A70830092787003C255A /* AppSettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0065A70730092787003C255A /* AppSettingsStore.swift */; };
 		009FBCCA301778B700A396D6 /* CardProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 009FBCC9301778B700A396D6 /* CardProgress.swift */; };
@@ -68,6 +70,8 @@
 		A40000010000000000000001 /* PracticeMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = A40000020000000000000002 /* PracticeMode.swift */; };
 		A50000010000000000000001 /* RecallSessionScoreView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A50000020000000000000002 /* RecallSessionScoreView.swift */; };
 		A60000010000000000000001 /* RecallSwipeActionOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = A60000020000000000000002 /* RecallSwipeActionOverlay.swift */; };
+		A70000010000000000000001 /* RecallSessionState.swift in Sources */ = {isa = PBXBuildFile; fileRef = A70000020000000000000002 /* RecallSessionState.swift */; };
+		A80000010000000000000001 /* SwipeableRecallCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A80000020000000000000002 /* SwipeableRecallCard.swift */; };
 		D10000010000000000000001 /* Tag.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10000020000000000000002 /* Tag.swift */; };
 		D10000030000000000000003 /* FlowLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10000040000000000000004 /* FlowLayout.swift */; };
 		D20000010000000000000001 /* RepetitionSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = D20000020000000000000002 /* RepetitionSettings.swift */; };
@@ -92,6 +96,8 @@
 		0042EC5B300A70110024EA32 /* IntervalSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntervalSettingsView.swift; sourceTree = "<group>"; };
 		005072F930012EF700FE5A26 /* AddCardButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddCardButton.swift; sourceTree = "<group>"; };
 		005072FD3001374C00FE5A26 /* CardEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardEditor.swift; sourceTree = "<group>"; };
+		0058CDDC301BB2100058CE91 /* CardProgressSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardProgressSnapshot.swift; sourceTree = "<group>"; };
+		0058CDDE301BB2600058CE91 /* StudyStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyStatus.swift; sourceTree = "<group>"; };
 		0065A7023008F41B003C255A /* FlashcardContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlashcardContent.swift; sourceTree = "<group>"; };
 		0065A70730092787003C255A /* AppSettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettingsStore.swift; sourceTree = "<group>"; };
 		009FBCC9301778B700A396D6 /* CardProgress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardProgress.swift; sourceTree = "<group>"; };
@@ -136,6 +142,8 @@
 		A40000020000000000000002 /* PracticeMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeMode.swift; sourceTree = "<group>"; };
 		A50000020000000000000002 /* RecallSessionScoreView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecallSessionScoreView.swift; sourceTree = "<group>"; };
 		A60000020000000000000002 /* RecallSwipeActionOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecallSwipeActionOverlay.swift; sourceTree = "<group>"; };
+		A70000020000000000000002 /* RecallSessionState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecallSessionState.swift; sourceTree = "<group>"; };
+		A80000020000000000000002 /* SwipeableRecallCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwipeableRecallCard.swift; sourceTree = "<group>"; };
 		D10000020000000000000002 /* Tag.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tag.swift; sourceTree = "<group>"; };
 		D10000040000000000000004 /* FlowLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlowLayout.swift; sourceTree = "<group>"; };
 		D20000020000000000000002 /* RepetitionSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RepetitionSettings.swift; sourceTree = "<group>"; };
@@ -209,7 +217,7 @@
 				00345F1F2FF69B44007A70D2 /* Deck.swift */,
 				00345F192FF66BF0007A70D2 /* Card.swift */,
 				D10000020000000000000002 /* Tag.swift */,
-				009FBCC9301778B700A396D6 /* CardProgress.swift */,
+				0058CDDB301BB1DC0058CE91 /* CardProgress */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -263,6 +271,37 @@
 				D10000040000000000000004 /* FlowLayout.swift */,
 			);
 			path = Layouts;
+			sourceTree = "<group>";
+		};
+		0058CDD9301B9F300058CE91 /* Recall */ = {
+			isa = PBXGroup;
+			children = (
+				00345F1D2FF67C97007A70D2 /* RecallSessionView.swift */,
+				A70000020000000000000002 /* RecallSessionState.swift */,
+				A80000020000000000000002 /* SwipeableRecallCard.swift */,
+				0058CDDA301BB1250058CE91 /* Components */,
+			);
+			path = Recall;
+			sourceTree = "<group>";
+		};
+		0058CDDA301BB1250058CE91 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				00D2501F301A35CE00BEEC88 /* RecallSessionControls.swift */,
+				A50000020000000000000002 /* RecallSessionScoreView.swift */,
+				A60000020000000000000002 /* RecallSwipeActionOverlay.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		0058CDDB301BB1DC0058CE91 /* CardProgress */ = {
+			isa = PBXGroup;
+			children = (
+				009FBCC9301778B700A396D6 /* CardProgress.swift */,
+				0058CDDC301BB2100058CE91 /* CardProgressSnapshot.swift */,
+				0058CDDE301BB2600058CE91 /* StudyStatus.swift */,
+			);
+			path = CardProgress;
 			sourceTree = "<group>";
 		};
 		0065A7043008FD88003C255A /* Cards */ = {
@@ -354,10 +393,7 @@
 		00C14EFD2FFE645200BD71F8 /* Study Session */ = {
 			isa = PBXGroup;
 			children = (
-				00345F1D2FF67C97007A70D2 /* RecallSessionView.swift */,
-				00D2501F301A35CE00BEEC88 /* RecallSessionControls.swift */,
-				A50000020000000000000002 /* RecallSessionScoreView.swift */,
-				A60000020000000000000002 /* RecallSwipeActionOverlay.swift */,
+				0058CDD9301B9F300058CE91 /* Recall */,
 			);
 			path = "Study Session";
 			sourceTree = "<group>";
@@ -545,6 +581,7 @@
 			files = (
 				001BD49B2FF53172000DB867 /* ContentView.swift in Sources */,
 				D20000010000000000000001 /* RepetitionSettings.swift in Sources */,
+				0058CDDF301BB2600058CE91 /* StudyStatus.swift in Sources */,
 				00C694F1300F974700C4C84A /* MatchingSettings.swift in Sources */,
 				00B7C67F2FF7DD3B00818D06 /* Main.swift in Sources */,
 				00345F1C2FF67113007A70D2 /* FlashcardView.swift in Sources */,
@@ -566,6 +603,8 @@
 				A40000010000000000000001 /* PracticeMode.swift in Sources */,
 				A50000010000000000000001 /* RecallSessionScoreView.swift in Sources */,
 				A60000010000000000000001 /* RecallSwipeActionOverlay.swift in Sources */,
+				A70000010000000000000001 /* RecallSessionState.swift in Sources */,
+				A80000010000000000000001 /* SwipeableRecallCard.swift in Sources */,
 				003EDE6E3007968F004FB337 /* TagChip.swift in Sources */,
 				003EDE703007A000004FB337 /* TagSelector.swift in Sources */,
 				00C2B40D2FFFD0A200D12813 /* DeckPreviewView.swift in Sources */,
@@ -589,6 +628,7 @@
 				00C2B4172FFFD90000D12813 /* StoredImage.swift in Sources */,
 				005072FE3001374C00FE5A26 /* CardEditor.swift in Sources */,
 				00C694FC300F9B9300C4C84A /* RecallSettingsView.swift in Sources */,
+				0058CDDD301BB2100058CE91 /* CardProgressSnapshot.swift in Sources */,
 				00E62535300E4F07007DD5AA /* IntervalEditorView.swift in Sources */,
 				00345F202FF69B44007A70D2 /* Deck.swift in Sources */,
 				00B7C6812FF7DD8000818D06 /* Settings.swift in Sources */,
