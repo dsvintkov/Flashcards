@@ -94,17 +94,21 @@ struct Main: View {
     // MARK: - Navigation
     @ViewBuilder
     private func practiceDestination(for mode: PracticeMode) -> some View {
-        switch mode {
-        case .recall:
-            RecallSessionView(cards: sessionCards)
-
-        case .typing, .matching, .multipleChoice:
-            ContentUnavailableView(
-                "\(mode.title) is not implemented yet",
-                systemImage: mode.systemImage
-            )
+        Group {
+            switch mode {
+            case .recall:
+                RecallSessionView(cards: sessionCards)
+                
+            case .typing, .matching, .multipleChoice:
+                ContentUnavailableView(
+                    "\(mode.title) is not implemented yet",
+                    systemImage: mode.systemImage
+                )
+            }
         }
+        .toolbarVisibility(.hidden, for: .tabBar)
     }
+    
 }
 
 

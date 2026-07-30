@@ -77,6 +77,21 @@ struct RecallSessionView: View {
         )
     }
 
+    private var downwardSwipeProgress: CGFloat {
+        let horizontalDistance = dragOffset.width
+        let verticalDistance = dragOffset.height
+
+        guard
+            verticalDistance > 0,
+            abs(verticalDistance) > abs(horizontalDistance)
+        else { return 0 }
+
+        return min(
+            verticalDistance / Constants.swipeThreshold,
+            1
+        )
+    }
+
 
     // MARK: - Body
     var body: some View {
@@ -139,6 +154,12 @@ struct RecallSessionView: View {
                 card: cards[currentIndex].card,
                 initialSide: cards[currentIndex].initialSide
             )
+            .overlay {
+                RecallSwipeActionOverlay(
+                    horizontalSwipeProgress: horizontalSwipeProgress,
+                    downwardSwipeProgress: downwardSwipeProgress
+                )
+            }
             .id(cards[currentIndex].id)
             .offset(dragOffset)
             .rotationEffect(.degrees(Double(dragOffset.width / 24)))    // поворачивает карту при свайпе
