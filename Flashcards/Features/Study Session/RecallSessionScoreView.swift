@@ -14,12 +14,31 @@ struct RecallSessionScoreView: View {
         static let badgeWidth: CGFloat = 90
         static let edgeOverlap: CGFloat = 28
         static let textInset: CGFloat = 12
+        static let restingBackgroundOpacity = 0.12
+        static let activeBackgroundOpacity = 0.9
+        static let restingBorderOpacity = 0.35
     }
     
     
     // MARK: - Properties
     let incorrectCount: Int
     let correctCount: Int
+    let horizontalSwipeProgress: Double
+
+
+    // MARK: - Initialization
+    init(
+        incorrectCount: Int,
+        correctCount: Int,
+        horizontalSwipeProgress: CGFloat = 0
+    ) {
+        self.incorrectCount = incorrectCount
+        self.correctCount = correctCount
+        self.horizontalSwipeProgress = min(
+            max(Double(horizontalSwipeProgress), -1),
+            1
+        )
+    }
 
 
     // MARK: - Body
@@ -28,16 +47,18 @@ struct RecallSessionScoreView: View {
             scoreBadge(
                 count: incorrectCount,
                 color: .orange,
-                textOffset: Constants.textInset
+                textOffset: Constants.textInset,
+                activationProgress: max(0, -horizontalSwipeProgress)
             )
             .offset(x: -Constants.edgeOverlap)
             
-            Spacer(minLength: 0)
+            Spacer()
             
             scoreBadge(
                 count: correctCount,
                 color: .green,
-                textOffset: -Constants.textInset
+                textOffset: -Constants.textInset,
+                activationProgress: max(0, horizontalSwipeProgress)
             )
             .offset(x: Constants.edgeOverlap)
         }
@@ -46,28 +67,49 @@ struct RecallSessionScoreView: View {
     }
 
 
-    // MARK: - Components
+    // MARK: - UI Components
     private func scoreBadge(
         count: Int,
         color: Color,
-        textOffset: CGFloat
+        textOffset: CGFloat,
+        activationProgress: Double
     ) -> some View {
-        Text(count, format: .number)
+        let backgroundOpacity =
+            Constants.restingBackgroundOpacity +
+            (
+                Constants.activeBackgroundOpacity -
+                Constants.restingBackgroundOpacity
+            ) * activationProgress
+
+        let borderOpacity =
+            Constants.restingBorderOpacity +
+            (1 - Constants.restingBorderOpacity) * activationProgress
+
+        return ZStack {
+            Text(count, format: .number)
+                .foregroundStyle(color)
+                .opacity(1 - activationProgress)
+                .contentTransition(.numericText())
+                .animation(.snappy, value: count)
+
+            Text("+1")
+                .foregroundStyle(.white)
+                .opacity(activationProgress)
+        }
             .font(.headline.monospacedDigit())
-            .foregroundStyle(color)
             .offset(x: textOffset)
             .frame(width: Constants.badgeWidth)
             .padding(.vertical, 9)
-            .background(color.opacity(0.12), in: Capsule())
+            .background(color.opacity(backgroundOpacity), in: Capsule())
             .overlay {
                 Capsule()
-                    .strokeBorder(color.opacity(0.35), lineWidth: 1)
+                    .strokeBorder(color.opacity(borderOpacity), lineWidth: 1)
             }
-            .contentTransition(.numericText())
-            .animation(.snappy, value: count)
     }
     
 }
+
+
 
 
 

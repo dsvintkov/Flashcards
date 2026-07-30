@@ -60,6 +60,23 @@ struct RecallSessionView: View {
         return counts
     }
 
+    private var horizontalSwipeProgress: CGFloat {
+        let horizontalDistance = dragOffset.width
+        let verticalDistance = dragOffset.height
+
+        guard abs(horizontalDistance) > abs(verticalDistance) else {
+            return 0
+        }
+
+        return min(
+            max(
+                horizontalDistance / Constants.swipeThreshold,
+                -1
+            ),
+            1
+        )
+    }
+
 
     // MARK: - Body
     var body: some View {
@@ -78,7 +95,8 @@ struct RecallSessionView: View {
 
                     RecallSessionScoreView(
                         incorrectCount: answerCounts.incorrect,
-                        correctCount: answerCounts.correct
+                        correctCount: answerCounts.correct,
+                        horizontalSwipeProgress: horizontalSwipeProgress
                     )
 
                     studyContent
@@ -121,13 +139,13 @@ struct RecallSessionView: View {
                 card: cards[currentIndex].card,
                 initialSide: cards[currentIndex].initialSide
             )
-                .id(cards[currentIndex].id)
-                .offset(dragOffset)
-                .rotationEffect(.degrees(Double(dragOffset.width / 24)))    // поворачивает карту при свайпе
-                .gesture(cardDragGesture)
-                .animation(.spring(response: 0.35, dampingFraction: 0.85), value: dragOffset)
-                .allowsHitTesting(!isTransitioning)
-
+            .id(cards[currentIndex].id)
+            .offset(dragOffset)
+            .rotationEffect(.degrees(Double(dragOffset.width / 24)))    // поворачивает карту при свайпе
+            .gesture(cardDragGesture)
+            .animation(.spring(response: 0.35, dampingFraction: 0.85), value: dragOffset)
+            .allowsHitTesting(!isTransitioning)
+            
             RecallSessionControls(
                 canUndo: !reviewHistory.isEmpty && !isTransitioning,
                 onUndo: undoLastReview
