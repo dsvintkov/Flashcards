@@ -44,7 +44,7 @@ struct RecallSwipeActionOverlay: View {
     var body: some View {
         ZStack {
             actionLabel(
-                "GOT IT",
+                RecallSwipeAction.gotIt.title,
                 color: .green
             )
             .rotationEffect(.degrees(-Constants.labelAngle))
@@ -58,7 +58,7 @@ struct RecallSwipeActionOverlay: View {
             .opacity(max(0, horizontalSwipeProgress))
 
             actionLabel(
-                "REVIEW AGAIN",
+                RecallSwipeAction.reviewAgain.title,
                 color: .orange
             )
             .rotationEffect(.degrees(Constants.labelAngle))
@@ -72,7 +72,7 @@ struct RecallSwipeActionOverlay: View {
             .opacity(max(0, -horizontalSwipeProgress))
 
             actionLabel(
-                "STOP REVIEWING",
+                RecallSwipeAction.stopReviewing.title,
                 color: .secondary
             )
             .frame(

@@ -41,7 +41,6 @@ struct RecallSessionView: View {
                 studyContent(for: currentCard)
             }
         }
-        .navigationTitle("")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .principal) {

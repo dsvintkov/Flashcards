@@ -13,6 +13,7 @@ struct CardBackView: View {
     private enum Constants {
         static let spacing: CGFloat = 16
         static let dividerWidth: CGFloat = 150
+        static let exampleHorizontalPadding: CGFloat = 20
     }
     
     
@@ -42,6 +43,7 @@ struct CardBackView: View {
                 
                 Text(example)
                     .font(.callout.italic())
+                    .padding(.horizontal, Constants.exampleHorizontalPadding)
             }
         }
     }

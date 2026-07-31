@@ -63,6 +63,31 @@ struct SwipeableRecallCard: View {
             1
         )
     }
+    
+    private var activeSwipeAction: RecallSwipeAction? {
+        if downwardSwipeProgress > 0 {
+            return .stopReviewing
+        }
+
+        if currentHorizontalSwipeProgress > 0 {
+            return .gotIt
+        }
+
+        if currentHorizontalSwipeProgress < 0 {
+            return .reviewAgain
+        }
+
+        return nil
+    }
+    
+    private var swipeBorderOpacity: Double {
+        let progress = max(
+            abs(currentHorizontalSwipeProgress),
+            downwardSwipeProgress
+        )
+
+        return Double(progress)
+    }
 
 
     // MARK: - Body
@@ -72,6 +97,13 @@ struct SwipeableRecallCard: View {
             initialSide: sessionCard.initialSide,
             revealsAnswer: answerFeedback != nil
         )
+        .overlay {
+            RoundedRectangle(cornerRadius: 16)
+                .stroke(
+                    activeSwipeAction?.color.opacity(swipeBorderOpacity) ?? .clear,
+                    lineWidth: 3
+                )
+        }
         .overlay {
             RecallSwipeActionOverlay(
                 horizontalSwipeProgress: currentHorizontalSwipeProgress,

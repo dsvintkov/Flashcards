@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		000F69F0301CB4D80063709B /* RecallAnswerInputView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000F69EF301CB4D80063709B /* RecallAnswerInputView.swift */; };
 		000F69F2301CCD350063709B /* RecallAnswerFeedbackView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000F69F1301CCD350063709B /* RecallAnswerFeedbackView.swift */; };
+		000F69F4301CD96D0063709B /* RecallSwipeAction.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000F69F3301CD96D0063709B /* RecallSwipeAction.swift */; };
 		001BD49B2FF53172000DB867 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 001BD4982FF53172000DB867 /* ContentView.swift */; };
 		001BD49C2FF53172000DB867 /* FlashcardsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 001BD4992FF53172000DB867 /* FlashcardsApp.swift */; };
 		001BD49D2FF53172000DB867 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 001BD4972FF53172000DB867 /* Assets.xcassets */; };
@@ -82,6 +83,7 @@
 /* Begin PBXFileReference section */
 		000F69EF301CB4D80063709B /* RecallAnswerInputView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecallAnswerInputView.swift; sourceTree = "<group>"; };
 		000F69F1301CCD350063709B /* RecallAnswerFeedbackView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecallAnswerFeedbackView.swift; sourceTree = "<group>"; };
+		000F69F3301CD96D0063709B /* RecallSwipeAction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecallSwipeAction.swift; sourceTree = "<group>"; };
 		001BD4892FF53152000DB867 /* Flashcards.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Flashcards.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		001BD4972FF53172000DB867 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		001BD4982FF53172000DB867 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -296,6 +298,7 @@
 				000F69F1301CCD350063709B /* RecallAnswerFeedbackView.swift */,
 				A50000020000000000000002 /* RecallSessionScoreView.swift */,
 				A60000020000000000000002 /* RecallSwipeActionOverlay.swift */,
+				000F69F3301CD96D0063709B /* RecallSwipeAction.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -614,6 +617,7 @@
 				003EDE6E3007968F004FB337 /* TagChip.swift in Sources */,
 				003EDE703007A000004FB337 /* TagSelector.swift in Sources */,
 				00C2B40D2FFFD0A200D12813 /* DeckPreviewView.swift in Sources */,
+				000F69F4301CD96D0063709B /* RecallSwipeAction.swift in Sources */,
 				0065A70830092787003C255A /* AppSettingsStore.swift in Sources */,
 				00C2B40E2FFFD0A200D12813 /* Decks.swift in Sources */,
 				00C694EE300F972700C4C84A /* MultipleChoiceSettings.swift in Sources */,
