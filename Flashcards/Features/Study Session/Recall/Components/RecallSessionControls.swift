@@ -9,7 +9,9 @@ import SwiftUI
 
 struct RecallSessionControls: View {
     let canUndo: Bool
+    let canEnterAnswer: Bool
     let onUndo: () -> Void
+    let onKeyboard: () -> Void
     
     
     // MARK: - Body
@@ -24,12 +26,14 @@ struct RecallSessionControls: View {
 
             Spacer()
 
-            Button {
-
-            } label: {
+            Button(action: onKeyboard) {
                 Image(systemName: "keyboard")
                     .font(.title)
             }
+            .disabled(!canEnterAnswer)
+            .foregroundStyle(canEnterAnswer ? .primary : .secondary)
+
+            Spacer()
 
             Button {
 
@@ -37,16 +41,6 @@ struct RecallSessionControls: View {
                 Image(systemName: "microphone")
                     .font(.title)
             }
-
-            Spacer()
-
-            Button {
-
-            } label: {
-                Image(systemName: "plus")
-                    .font(.title2)
-            }
-
         }
         .foregroundStyle(.primary)
     }
@@ -59,6 +53,8 @@ struct RecallSessionControls: View {
 #Preview {
     RecallSessionControls(
         canUndo: true,
-        onUndo: {}
+        canEnterAnswer: true,
+        onUndo: {},
+        onKeyboard: {}
     )
 }

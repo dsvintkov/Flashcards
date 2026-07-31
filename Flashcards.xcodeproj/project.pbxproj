@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		000F69F0301CB4D80063709B /* RecallAnswerInputView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000F69EF301CB4D80063709B /* RecallAnswerInputView.swift */; };
+		000F69F2301CCD350063709B /* RecallAnswerFeedbackView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000F69F1301CCD350063709B /* RecallAnswerFeedbackView.swift */; };
 		001BD49B2FF53172000DB867 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 001BD4982FF53172000DB867 /* ContentView.swift */; };
 		001BD49C2FF53172000DB867 /* FlashcardsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 001BD4992FF53172000DB867 /* FlashcardsApp.swift */; };
 		001BD49D2FF53172000DB867 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 001BD4972FF53172000DB867 /* Assets.xcassets */; };
@@ -78,6 +80,8 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		000F69EF301CB4D80063709B /* RecallAnswerInputView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecallAnswerInputView.swift; sourceTree = "<group>"; };
+		000F69F1301CCD350063709B /* RecallAnswerFeedbackView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecallAnswerFeedbackView.swift; sourceTree = "<group>"; };
 		001BD4892FF53152000DB867 /* Flashcards.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Flashcards.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		001BD4972FF53172000DB867 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		001BD4982FF53172000DB867 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -288,6 +292,8 @@
 			isa = PBXGroup;
 			children = (
 				00D2501F301A35CE00BEEC88 /* RecallSessionControls.swift */,
+				000F69EF301CB4D80063709B /* RecallAnswerInputView.swift */,
+				000F69F1301CCD350063709B /* RecallAnswerFeedbackView.swift */,
 				A50000020000000000000002 /* RecallSessionScoreView.swift */,
 				A60000020000000000000002 /* RecallSwipeActionOverlay.swift */,
 			);
@@ -634,6 +640,7 @@
 				00B7C6812FF7DD8000818D06 /* Settings.swift in Sources */,
 				00345F1A2FF66BF0007A70D2 /* Card.swift in Sources */,
 				00B5AEFE3006652500AFEB5E /* CardColorPicker.swift in Sources */,
+				000F69F2301CCD350063709B /* RecallAnswerFeedbackView.swift in Sources */,
 				00D25020301A35CE00BEEC88 /* RecallSessionControls.swift in Sources */,
 				00C694F3300F975800C4C84A /* TypingSettings.swift in Sources */,
 				00B5AEFC300663CD00AFEB5E /* CardColor+SwiftUI.swift in Sources */,
@@ -644,6 +651,7 @@
 				001BD4A42FF54E1A000DB867 /* CardBackView.swift in Sources */,
 				00B7C67B2FF7BA4C00818D06 /* Category.swift in Sources */,
 				D10000010000000000000001 /* Tag.swift in Sources */,
+				000F69F0301CB4D80063709B /* RecallAnswerInputView.swift in Sources */,
 				00C694FE300F9FE100C4C84A /* TypingSettingsView.swift in Sources */,
 				D10000030000000000000003 /* FlowLayout.swift in Sources */,
 			);

@@ -17,6 +17,9 @@ struct RecallSessionView: View {
     @State private var session: RecallSessionState
     @State private var horizontalSwipeProgress: CGFloat = 0
     @State private var isCardTransitioning = false
+    @State private var isAnswerInputPresented = false
+    @State private var pendingTypedAnswer: String?
+    @State private var answerFeedback: RecallAnswerFeedback?
 
 
     // MARK: - Initialization
@@ -45,6 +48,19 @@ struct RecallSessionView: View {
                 Text(
                     "\(session.displayedCardNumber) / \(session.cards.count)"
                 )
+            }
+        }
+        .sheet(
+            isPresented: $isAnswerInputPresented,
+            onDismiss: handlePendingTypedAnswer
+        ) {
+            if let sessionCard = session.currentCard {
+                RecallAnswerInputView(
+                    sessionCard: sessionCard,
+                    onSubmit: { pendingTypedAnswer = $0 }
+                )
+                .presentationDetents([.height(260)])
+                .presentationDragIndicator(.visible)
             }
         }
     }
@@ -76,9 +92,7 @@ struct RecallSessionView: View {
         }
     }
 
-    private func studyContent(
-        for currentCard: PracticeSessionCard
-    ) -> some View {
+    private func studyContent(for currentCard: PracticeSessionCard) -> some View {
         VStack(spacing: 12) {
             ProgressView(value: session.progress)
                 .progressViewStyle(.linear)
@@ -92,7 +106,8 @@ struct RecallSessionView: View {
             VStack(spacing: 32) {
                 SwipeableRecallCard(
                     sessionCard: currentCard,
-                    onReview: applyReview,
+                    answerFeedback: answerFeedback,
+                    onReview: applyReviewAndClearFeedback,
                     horizontalSwipeProgress: $horizontalSwipeProgress,
                     isTransitioning: $isCardTransitioning
                 )
@@ -100,7 +115,11 @@ struct RecallSessionView: View {
 
                 RecallSessionControls(
                     canUndo: session.canUndo && !isCardTransitioning,
-                    onUndo: undoLastReview
+                    canEnterAnswer: answerFeedback == nil && !isCardTransitioning,
+                    onUndo: undoLastReview,
+                    onKeyboard: {
+                        isAnswerInputPresented = true
+                    }
                 )
             }
             .padding(.horizontal, 24)
@@ -124,14 +143,57 @@ struct RecallSessionView: View {
         }
     }
 
+    private func applyReviewAndClearFeedback(_ result: ReviewResult) -> Bool {
+        guard applyReview(result) else { return false }
+
+        answerFeedback = nil
+        pendingTypedAnswer = nil
+        return true
+    }
+
     private func undoLastReview() {
         do {
             try session.undo(modelContext: modelContext)
             horizontalSwipeProgress = 0
+            answerFeedback = nil
+            pendingTypedAnswer = nil
         } catch {
             assertionFailure("Failed to undo card review: \(error)")
         }
     }
+
+    private func handlePendingTypedAnswer() {
+        guard let answer = pendingTypedAnswer else { return }
+        pendingTypedAnswer = nil
+
+        guard let sessionCard = session.currentCard else { return }
+
+        let expectedAnswer: String
+
+        switch sessionCard.initialSide {
+        case .front:
+            expectedAnswer = sessionCard.card.back
+        case .back:
+            expectedAnswer = sessionCard.card.front
+        }
+
+        answerFeedback = RecallAnswerFeedback(
+            enteredAnswer: answer,
+            isCorrect: normalized(answer) == normalized(expectedAnswer)
+        )
+    }
+
+
+    // MARK: - Helpers
+    private func normalized(_ text: String) -> String {
+        text
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+            .folding(
+                options: [.caseInsensitive, .diacriticInsensitive],
+                locale: .current
+            )
+    }
+
 }
 
 

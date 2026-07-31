@@ -21,21 +21,36 @@ struct FlashcardView: View {
     // MARK: - Properties
     let content: FlashcardContent
     let initialSide: FlashcardSide
+    let revealsAnswer: Bool
 
     @State private var isFlipped: Bool
     
     
     // MARK: - Initialization
-    init(content: FlashcardContent, initialSide: FlashcardSide = .front) {
+    init(
+        content: FlashcardContent,
+        initialSide: FlashcardSide = .front,
+        revealsAnswer: Bool = false
+    ) {
         self.content = content
         self.initialSide = initialSide
-        _isFlipped = State(initialValue: initialSide == .back)
+        self.revealsAnswer = revealsAnswer
+        _isFlipped = State(
+            initialValue: revealsAnswer
+                ? initialSide == .front
+                : initialSide == .back
+        )
     }
     
-    init(card: Card, initialSide: FlashcardSide = .front) {
+    init(
+        card: Card,
+        initialSide: FlashcardSide = .front,
+        revealsAnswer: Bool = false
+    ) {
         self.init(
             content: FlashcardContent(card: card),
-            initialSide: initialSide
+            initialSide: initialSide,
+            revealsAnswer: revealsAnswer
         )
     }
 
@@ -72,7 +87,13 @@ struct FlashcardView: View {
         )
         .animation(.easeInOut(duration: 0.45), value: isFlipped)
         .onTapGesture {
+            guard !revealsAnswer else { return }
             isFlipped.toggle()
+        }
+        .onChange(of: revealsAnswer) {
+            guard revealsAnswer else { return }
+
+            isFlipped = initialSide == .front
         }
     }
 

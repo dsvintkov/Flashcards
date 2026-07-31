@@ -22,6 +22,7 @@ struct SwipeableRecallCard: View {
 
     // MARK: - Properties
     let sessionCard: PracticeSessionCard
+    let answerFeedback: RecallAnswerFeedback?
     let onReview: (ReviewResult) -> Bool
 
     @Binding var horizontalSwipeProgress: CGFloat
@@ -68,7 +69,8 @@ struct SwipeableRecallCard: View {
     var body: some View {
         FlashcardView(
             card: sessionCard.card,
-            initialSide: sessionCard.initialSide
+            initialSide: sessionCard.initialSide,
+            revealsAnswer: answerFeedback != nil
         )
         .overlay {
             RecallSwipeActionOverlay(
@@ -76,6 +78,19 @@ struct SwipeableRecallCard: View {
                 downwardSwipeProgress: downwardSwipeProgress
             )
         }
+        .overlay(alignment: .bottom) {
+            if let answerFeedback {
+                RecallAnswerFeedbackView(feedback: answerFeedback)
+                    .padding(.horizontal, 16)
+                    .padding(.bottom, 16)
+                    .transition(
+                        .move(edge: .bottom)
+                            .combined(with: .opacity)
+                    )
+                    .allowsHitTesting(false)
+            }
+        }
+        .animation(.easeInOut(duration: 0.25), value: answerFeedback)
         .offset(dragOffset)
         .rotationEffect(
             .degrees(
@@ -141,10 +156,7 @@ struct SwipeableRecallCard: View {
         }
     }
 
-    private func completeSwipe(
-        with result: ReviewResult,
-        exitOffset: CGSize
-    ) {
+    private func completeSwipe(with result: ReviewResult, exitOffset: CGSize) {
         isTransitioning = true
         dragOffset = exitOffset
         horizontalSwipeProgress = currentHorizontalSwipeProgress
@@ -174,6 +186,8 @@ struct SwipeableRecallCard: View {
 
 
 
+// MARK: - Preview
+
 private struct SwipeableRecallCardPreview: View {
     @State private var horizontalSwipeProgress: CGFloat = 0
     @State private var isTransitioning = false
@@ -184,6 +198,7 @@ private struct SwipeableRecallCardPreview: View {
                 card: PreviewSampleData.shared.cards.first!,
                 initialSide: .front
             ),
+            answerFeedback: nil,
             onReview: { _ in true },
             horizontalSwipeProgress: $horizontalSwipeProgress,
             isTransitioning: $isTransitioning
