@@ -68,6 +68,10 @@
 		00E62535300E4F07007DD5AA /* IntervalEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00E62534300E4F07007DD5AA /* IntervalEditorView.swift */; };
 		00E62537300E652F007DD5AA /* PracticeModesSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00E62536300E652F007DD5AA /* PracticeModesSettingsView.swift */; };
 		00E6253B300E7BDD007DD5AA /* PracticeModeSettingsRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00E6253A300E7BDD007DD5AA /* PracticeModeSettingsRow.swift */; };
+		00E72CA33020B71800441234 /* SessionResultView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00E72CA23020B71800441234 /* SessionResultView.swift */; };
+		00E72CA63020C41300441234 /* SessionSummary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00E72CA53020C41300441234 /* SessionSummary.swift */; };
+		00E72CA83020C87200441234 /* SessionResultMetricRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00E72CA73020C87200441234 /* SessionResultMetricRow.swift */; };
+		B30000010000000000000001 /* SessionResultPresentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = B30000020000000000000002 /* SessionResultPresentation.swift */; };
 		A30000010000000000000001 /* ReviewScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000020000000000000002 /* ReviewScheduler.swift */; };
 		A30000030000000000000003 /* SessionCardSelector.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30000040000000000000004 /* SessionCardSelector.swift */; };
 		A40000010000000000000001 /* PracticeMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = A40000020000000000000002 /* PracticeMode.swift */; };
@@ -143,6 +147,10 @@
 		00E62534300E4F07007DD5AA /* IntervalEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntervalEditorView.swift; sourceTree = "<group>"; };
 		00E62536300E652F007DD5AA /* PracticeModesSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeModesSettingsView.swift; sourceTree = "<group>"; };
 		00E6253A300E7BDD007DD5AA /* PracticeModeSettingsRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeModeSettingsRow.swift; sourceTree = "<group>"; };
+		00E72CA23020B71800441234 /* SessionResultView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionResultView.swift; sourceTree = "<group>"; };
+		00E72CA53020C41300441234 /* SessionSummary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionSummary.swift; sourceTree = "<group>"; };
+		00E72CA73020C87200441234 /* SessionResultMetricRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionResultMetricRow.swift; sourceTree = "<group>"; };
+		B30000020000000000000002 /* SessionResultPresentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionResultPresentation.swift; sourceTree = "<group>"; };
 		A30000020000000000000002 /* ReviewScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewScheduler.swift; sourceTree = "<group>"; };
 		A30000040000000000000004 /* SessionCardSelector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionCardSelector.swift; sourceTree = "<group>"; };
 		A40000020000000000000002 /* PracticeMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeMode.swift; sourceTree = "<group>"; };
@@ -403,6 +411,10 @@
 			isa = PBXGroup;
 			children = (
 				0058CDD9301B9F300058CE91 /* Recall */,
+				00E72CA23020B71800441234 /* SessionResultView.swift */,
+				00E72CA43020C3C200441234 /* Shared */,
+				00E72CA73020C87200441234 /* SessionResultMetricRow.swift */,
+				B30000020000000000000002 /* SessionResultPresentation.swift */,
 			);
 			path = "Study Session";
 			sourceTree = "<group>";
@@ -508,6 +520,14 @@
 			path = Components;
 			sourceTree = "<group>";
 		};
+		00E72CA43020C3C200441234 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				00E72CA53020C41300441234 /* SessionSummary.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
 		D20000030000000000000003 /* Repetition */ = {
 			isa = PBXGroup;
 			children = (
@@ -610,6 +630,8 @@
 				A30000010000000000000001 /* ReviewScheduler.swift in Sources */,
 				A30000030000000000000003 /* SessionCardSelector.swift in Sources */,
 				A40000010000000000000001 /* PracticeMode.swift in Sources */,
+				00E72CA83020C87200441234 /* SessionResultMetricRow.swift in Sources */,
+				B30000010000000000000001 /* SessionResultPresentation.swift in Sources */,
 				A50000010000000000000001 /* RecallSessionScoreView.swift in Sources */,
 				A60000010000000000000001 /* RecallSwipeActionOverlay.swift in Sources */,
 				A70000010000000000000001 /* RecallSessionState.swift in Sources */,
@@ -621,8 +643,10 @@
 				0065A70830092787003C255A /* AppSettingsStore.swift in Sources */,
 				00C2B40E2FFFD0A200D12813 /* Decks.swift in Sources */,
 				00C694EE300F972700C4C84A /* MultipleChoiceSettings.swift in Sources */,
+				00E72CA63020C41300441234 /* SessionSummary.swift in Sources */,
 				00C694F5300F976800C4C84A /* RecallSettings.swift in Sources */,
 				00C69503300FA47A00C4C84A /* StudyDirectionPicker.swift in Sources */,
+				00E72CA33020B71800441234 /* SessionResultView.swift in Sources */,
 				00C694EF300F972700C4C84A /* PracticeModesSettings.swift in Sources */,
 				00C2B40F2FFFD0A200D12813 /* DeckStatsView.swift in Sources */,
 				00C2B4102FFFD0A200D12813 /* DeckView.swift in Sources */,

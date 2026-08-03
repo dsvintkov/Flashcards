@@ -74,21 +74,10 @@ struct RecallSessionView: View {
     }
 
     private var completionContent: some View {
-        VStack {
-            ContentUnavailableView(
-                "Session completed",
-                systemImage: "checkmark.circle"
-            )
-
-            Button(action: undoLastReview) {
-                Label(
-                    "Undo last review",
-                    systemImage: "arrowshape.turn.up.backward"
-                )
-            }
-            .buttonStyle(.bordered)
-            .disabled(!session.canUndo || isCardTransitioning)
-        }
+        SessionResultView(
+            summary: session.summary,
+            onUndo: undoLastReview
+        )
     }
 
     private func studyContent(for currentCard: PracticeSessionCard) -> some View {

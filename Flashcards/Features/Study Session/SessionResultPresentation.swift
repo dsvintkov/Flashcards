@@ -1,0 +1,98 @@
+//
+//  SessionResultPresentation.swift
+//  Flashcards
+//
+//  Created by Denis Svintkov on 03.08.2026.
+//
+
+import SwiftUI
+
+struct SessionResultMetric: Identifiable {
+
+    enum Kind: Hashable {
+        case successful
+        case unsuccessful
+        case ungraded
+    }
+
+    let kind: Kind
+    let title: LocalizedStringKey
+    let count: Int
+    let tone: SessionResultMetricTone
+
+    var id: Kind { kind }
+}
+
+
+
+private struct SessionResultMetricConfiguration {
+    let successfulTitle: LocalizedStringKey
+    let unsuccessfulTitle: LocalizedStringKey
+    let ungradedTitle: LocalizedStringKey
+    let unsuccessfulTone: SessionResultMetricTone
+}
+
+
+
+private extension PracticeMode {
+
+    var resultMetricConfiguration: SessionResultMetricConfiguration {
+        switch self {
+        case .recall:
+            SessionResultMetricConfiguration(
+                successfulTitle: "Got It",
+                unsuccessfulTitle: "Review Again",
+                ungradedTitle: "Stopped Reviewing",
+                unsuccessfulTone: .warning
+            )
+
+        case .typing, .multipleChoice:
+            SessionResultMetricConfiguration(
+                successfulTitle: "Correct",
+                unsuccessfulTitle: "Incorrect",
+                ungradedTitle: "Skipped",
+                unsuccessfulTone: .negative
+            )
+
+        case .matching:
+            SessionResultMetricConfiguration(
+                successfulTitle: "Matches",
+                unsuccessfulTitle: "Mistakes",
+                ungradedTitle: "Skipped",
+                unsuccessfulTone: .negative
+            )
+        }
+    }
+    
+}
+
+
+
+extension SessionSummary {
+
+    var resultMetrics: [SessionResultMetric] {
+        let configuration = mode.resultMetricConfiguration
+
+        return [
+            SessionResultMetric(
+                kind: .successful,
+                title: configuration.successfulTitle,
+                count: successfulItemCount,
+                tone: .positive
+            ),
+            SessionResultMetric(
+                kind: .unsuccessful,
+                title: configuration.unsuccessfulTitle,
+                count: unsuccessfulItemCount,
+                tone: configuration.unsuccessfulTone
+            ),
+            SessionResultMetric(
+                kind: .ungraded,
+                title: configuration.ungradedTitle,
+                count: ungradedItemCount,
+                tone: .neutral
+            )
+        ]
+    }
+    
+}

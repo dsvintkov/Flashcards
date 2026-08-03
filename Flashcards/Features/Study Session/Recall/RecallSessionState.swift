@@ -32,6 +32,7 @@ final class RecallSessionState {
     private(set) var isCompleted = false
 
     private var reviewHistory: [ReviewHistoryEntry] = []
+    
 
     var currentCard: PracticeSessionCard? {
         guard cards.indices.contains(currentIndex) else { return nil }
@@ -67,6 +68,31 @@ final class RecallSessionState {
                 break
             }
         }
+    }
+    
+    var summary: SessionSummary {
+        let counts = reviewHistory.reduce(
+            into: (successful: 0, unsuccessful: 0, ungraded: 0)
+        ) { counts, entry in
+            switch entry.result {
+            case .good:
+                counts.successful += 1
+
+            case .again:
+                counts.unsuccessful += 1
+
+            case .retire:
+                counts.ungraded += 1
+            }
+        }
+
+        return SessionSummary(
+            mode: .recall,
+            totalItemCount: reviewHistory.count,
+            successfulItemCount: counts.successful,
+            unsuccessfulItemCount: counts.unsuccessful,
+            ungradedItemCount: counts.ungraded
+        )
     }
 
 
