@@ -12,14 +12,16 @@ struct SessionResultView: View {
     // MARK: - Private Constants
     private enum Constants {
         static let imageSize: CGFloat = 150
+        static let chartSize: CGFloat = 110
+        static let contentSpacing: CGFloat = 24
         static let metricRowSpacing: CGFloat = 12
     }
     
     
     // MARK: - Properties
     let summary: SessionSummary
-    
-    var onUndo: (() -> Void)?
+
+    let onUndo: (() -> Void)?
     
     
     // MARK: - Initialization
@@ -31,7 +33,7 @@ struct SessionResultView: View {
     
     // MARK: - Body
     var body: some View {
-        VStack {
+        VStack(spacing: Constants.contentSpacing) {
             Image(systemName: "checkmark.seal.fill")
                 .resizable()
                 .foregroundStyle(.green)
@@ -40,11 +42,21 @@ struct SessionResultView: View {
             Text("Session completed!")
                 .font(.title.bold())
             
-            VStack(spacing: Constants.metricRowSpacing) {
-                ForEach(summary.resultMetrics) { metric in
-                    SessionResultMetricRow(metric: metric)
+            HStack(spacing: Constants.contentSpacing) {
+                SessionAccuracyChart(summary: summary)
+                    .frame(
+                        width: Constants.chartSize,
+                        height: Constants.chartSize
+                    )
+
+                VStack(spacing: Constants.metricRowSpacing) {
+                    ForEach(summary.resultMetrics) { metric in
+                        SessionResultMetricRow(metric: metric)
+                    }
                 }
+                .frame(maxWidth: .infinity)
             }
+            .padding(.horizontal, Constants.contentSpacing)
             
             if let onUndo {
                 Button(action: onUndo) {
@@ -65,7 +77,7 @@ struct SessionResultView: View {
 
 #Preview {
     let summary = SessionSummary(
-        mode: .matching,
+        mode: .recall,
         totalItemCount: 23,
         successfulItemCount: 17,
         unsuccessfulItemCount: 4,
