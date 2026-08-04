@@ -20,6 +20,23 @@ struct RecallSessionView: View {
     @State private var isAnswerInputPresented = false
     @State private var pendingTypedAnswer: String?
     @State private var answerFeedback: RecallAnswerFeedback?
+    @State private var nextSessionCards: [PracticeSessionCard] = []
+
+    private var startNewSessionAction: (() -> Void)? {
+        guard !nextSessionCards.isEmpty else { return nil }
+
+        return { startNewSession() }
+    }
+
+    private var repeatSessionAction: (() -> Void)? {
+        let hasRepeatableCards = session.cards.contains { sessionCard in
+            sessionCard.card.progress.retiredAt == nil
+        }
+
+        guard hasRepeatableCards else { return nil }
+
+        return { repeatSession() }
+    }
 
 
     // MARK: - Initialization
@@ -76,8 +93,13 @@ struct RecallSessionView: View {
     private var completionContent: some View {
         SessionResultView(
             summary: session.summary,
-            onUndo: undoLastReview
+            onUndo: undoLastReview,
+            onStartNewSession: startNewSessionAction,
+            onRepeatSession: repeatSessionAction
         )
+        .task {
+            prepareNextSession()
+        }
     }
 
     private func studyContent(for currentCard: PracticeSessionCard) -> some View {
@@ -145,9 +167,64 @@ struct RecallSessionView: View {
             horizontalSwipeProgress = 0
             answerFeedback = nil
             pendingTypedAnswer = nil
+            nextSessionCards = []
         } catch {
             assertionFailure("Failed to undo card review: \(error)")
         }
+    }
+
+    private func startNewSession() {
+        beginSession(with: nextSessionCards)
+    }
+
+    private func repeatSession() {
+        let cards = session.cards
+            .map(\.card)
+            .filter { $0.progress.retiredAt == nil }
+            .shuffled()
+
+        let repeatedSessionCards = PracticeSessionProvider().sessionCards(
+            from: cards,
+            for: .recall,
+            settings: settings.practiceModes
+        )
+
+        beginSession(
+            with: repeatedSessionCards,
+            progressPolicy: .practiceOnly
+        )
+    }
+
+    private func prepareNextSession() {
+        do {
+            nextSessionCards = try PracticeSessionProvider().readySessionCards(
+                for: .recall,
+                settings: settings.practiceModes,
+                repeatMastered: settings.repeatLearned,
+                modelContext: modelContext
+            )
+        } catch {
+            nextSessionCards = []
+            assertionFailure("Failed to fetch cards for the next session: \(error)")
+        }
+    }
+
+    private func beginSession(
+        with cards: [PracticeSessionCard],
+        progressPolicy: SessionProgressPolicy = .scheduledReview
+    ) {
+        guard !cards.isEmpty else { return }
+
+        session = RecallSessionState(
+            cards: cards,
+            progressPolicy: progressPolicy
+        )
+        horizontalSwipeProgress = 0
+        isCardTransitioning = false
+        isAnswerInputPresented = false
+        pendingTypedAnswer = nil
+        answerFeedback = nil
+        nextSessionCards = []
     }
 
     private func handlePendingTypedAnswer() {

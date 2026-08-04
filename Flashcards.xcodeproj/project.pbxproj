@@ -80,6 +80,8 @@
 		A80000010000000000000001 /* SwipeableRecallCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A80000020000000000000002 /* SwipeableRecallCard.swift */; };
 		B30000010000000000000001 /* SessionResultPresentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = B30000020000000000000002 /* SessionResultPresentation.swift */; };
 		B40000010000000000000001 /* SessionAccuracyChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = B40000020000000000000002 /* SessionAccuracyChart.swift */; };
+		B50000010000000000000001 /* PracticeSessionProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = B50000020000000000000002 /* PracticeSessionProvider.swift */; };
+		B60000010000000000000001 /* SessionProgressPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = B60000020000000000000002 /* SessionProgressPolicy.swift */; };
 		D10000010000000000000001 /* Tag.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10000020000000000000002 /* Tag.swift */; };
 		D10000030000000000000003 /* FlowLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10000040000000000000004 /* FlowLayout.swift */; };
 		D20000010000000000000001 /* RepetitionSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = D20000020000000000000002 /* RepetitionSettings.swift */; };
@@ -160,6 +162,8 @@
 		A80000020000000000000002 /* SwipeableRecallCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwipeableRecallCard.swift; sourceTree = "<group>"; };
 		B30000020000000000000002 /* SessionResultPresentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionResultPresentation.swift; sourceTree = "<group>"; };
 		B40000020000000000000002 /* SessionAccuracyChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionAccuracyChart.swift; sourceTree = "<group>"; };
+		B50000020000000000000002 /* PracticeSessionProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeSessionProvider.swift; sourceTree = "<group>"; };
+		B60000020000000000000002 /* SessionProgressPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionProgressPolicy.swift; sourceTree = "<group>"; };
 		D10000020000000000000002 /* Tag.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tag.swift; sourceTree = "<group>"; };
 		D10000040000000000000004 /* FlowLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlowLayout.swift; sourceTree = "<group>"; };
 		D20000020000000000000002 /* RepetitionSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RepetitionSettings.swift; sourceTree = "<group>"; };
@@ -435,6 +439,7 @@
 			children = (
 				A30000020000000000000002 /* ReviewScheduler.swift */,
 				A30000040000000000000004 /* SessionCardSelector.swift */,
+				B50000020000000000000002 /* PracticeSessionProvider.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -527,6 +532,7 @@
 			isa = PBXGroup;
 			children = (
 				00E72CA53020C41300441234 /* SessionSummary.swift */,
+				B60000020000000000000002 /* SessionProgressPolicy.swift */,
 			);
 			path = Shared;
 			sourceTree = "<group>";
@@ -636,6 +642,8 @@
 				00E72CA83020C87200441234 /* SessionResultMetricRow.swift in Sources */,
 				B30000010000000000000001 /* SessionResultPresentation.swift in Sources */,
 				B40000010000000000000001 /* SessionAccuracyChart.swift in Sources */,
+				B50000010000000000000001 /* PracticeSessionProvider.swift in Sources */,
+				B60000010000000000000001 /* SessionProgressPolicy.swift in Sources */,
 				A50000010000000000000001 /* RecallSessionScoreView.swift in Sources */,
 				A60000010000000000000001 /* RecallSwipeActionOverlay.swift in Sources */,
 				A70000010000000000000001 /* RecallSessionState.swift in Sources */,

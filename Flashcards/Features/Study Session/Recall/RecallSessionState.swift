@@ -20,13 +20,14 @@ final class RecallSessionState {
 
     private struct ReviewHistoryEntry {
         let cardIndex: Int
-        let progressSnapshot: CardProgressSnapshot
+        let progressSnapshot: CardProgressSnapshot?
         let result: ReviewResult
     }
 
 
     // MARK: - Properties
     let cards: [PracticeSessionCard]
+    let progressPolicy: SessionProgressPolicy
 
     private(set) var currentIndex = 0
     private(set) var isCompleted = false
@@ -97,8 +98,12 @@ final class RecallSessionState {
 
 
     // MARK: - Initialization
-    init(cards: [PracticeSessionCard]) {
+    init(
+        cards: [PracticeSessionCard],
+        progressPolicy: SessionProgressPolicy = .scheduledReview
+    ) {
         self.cards = cards
+        self.progressPolicy = progressPolicy
     }
 
 
@@ -111,26 +116,30 @@ final class RecallSessionState {
         guard let currentCard else { return }
 
         let progress = currentCard.card.progress
+        let updatesProgress = shouldUpdateProgress(for: result)
         let historyEntry = ReviewHistoryEntry(
             cardIndex: currentIndex,
-            progressSnapshot: progress.makeSnapshot(),
+            progressSnapshot: updatesProgress ? progress.makeSnapshot() : nil,
             result: result
         )
 
-        ReviewScheduler().apply(
-            result,
-            to: progress,
-            settings: settings
-        )
+        if let progressSnapshot = historyEntry.progressSnapshot {
+            ReviewScheduler().apply(
+                result,
+                to: progress,
+                settings: settings
+            )
 
-        do {
-            try modelContext.save()
-            reviewHistory.append(historyEntry)
-            advance()
-        } catch {
-            progress.restore(from: historyEntry.progressSnapshot)
-            throw error
+            do {
+                try modelContext.save()
+            } catch {
+                progress.restore(from: progressSnapshot)
+                throw error
+            }
         }
+
+        reviewHistory.append(historyEntry)
+        advance()
     }
 
     func undo(modelContext: ModelContext) throws {
@@ -141,24 +150,37 @@ final class RecallSessionState {
             return
         }
 
-        let progress = cards[historyEntry.cardIndex].card.progress
-        let reviewedSnapshot = progress.makeSnapshot()
+        if let progressSnapshot = historyEntry.progressSnapshot {
+            let progress = cards[historyEntry.cardIndex].card.progress
+            let reviewedSnapshot = progress.makeSnapshot()
 
-        progress.restore(from: historyEntry.progressSnapshot)
+            progress.restore(from: progressSnapshot)
 
-        do {
-            try modelContext.save()
-            reviewHistory.removeLast()
-            currentIndex = historyEntry.cardIndex
-            isCompleted = false
-        } catch {
-            progress.restore(from: reviewedSnapshot)
-            throw error
+            do {
+                try modelContext.save()
+            } catch {
+                progress.restore(from: reviewedSnapshot)
+                throw error
+            }
         }
+
+        reviewHistory.removeLast()
+        currentIndex = historyEntry.cardIndex
+        isCompleted = false
     }
 
 
     // MARK: - Private Methods
+    private func shouldUpdateProgress(for result: ReviewResult) -> Bool {
+        switch (progressPolicy, result) {
+        case (.scheduledReview, _), (.practiceOnly, .retire):
+            true
+
+        case (.practiceOnly, .good), (.practiceOnly, .again):
+            false
+        }
+    }
+
     private func advance() {
         if currentIndex < cards.count - 1 {
             currentIndex += 1

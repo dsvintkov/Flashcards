@@ -13,6 +13,9 @@ struct SessionResultView: View {
     private enum Constants {
         static let imageSize: CGFloat = 150
         static let chartSize: CGFloat = 110
+        static let buttonHeight: CGFloat = 35
+
+        static let titleVerticalPadding: CGFloat = 52
         static let contentSpacing: CGFloat = 24
         static let metricRowSpacing: CGFloat = 12
     }
@@ -22,25 +25,37 @@ struct SessionResultView: View {
     let summary: SessionSummary
 
     let onUndo: (() -> Void)?
+    let onStartNewSession: (() -> Void)?
+    let onRepeatSession: (() -> Void)?
     
     
     // MARK: - Initialization
-    init(summary: SessionSummary, onUndo: (() -> Void)? = nil) {
+    init(
+        summary: SessionSummary,
+        onUndo: (() -> Void)? = nil,
+        onStartNewSession: (() -> Void)? = nil,
+        onRepeatSession: (() -> Void)? = nil
+    ) {
         self.summary = summary
         self.onUndo = onUndo
+        self.onStartNewSession = onStartNewSession
+        self.onRepeatSession = onRepeatSession
     }
     
     
     // MARK: - Body
     var body: some View {
         VStack(spacing: Constants.contentSpacing) {
-            Image(systemName: "checkmark.seal.fill")
-                .resizable()
-                .foregroundStyle(.green)
-                .frame(width: Constants.imageSize, height: Constants.imageSize)
-            
-            Text("Session completed!")
-                .font(.title.bold())
+            VStack {
+                Image(systemName: "checkmark.seal.fill")
+                    .resizable()
+                    .foregroundStyle(.green)
+                    .frame(width: Constants.imageSize, height: Constants.imageSize)
+
+                Text("Session completed!")
+                    .font(.title.bold())
+            }
+            .padding(.vertical, Constants.titleVerticalPadding)
             
             HStack(spacing: Constants.contentSpacing) {
                 SessionAccuracyChart(summary: summary)
@@ -66,6 +81,38 @@ struct SessionResultView: View {
                     )
                 }
             }
+
+            Spacer()
+
+            VStack(spacing: Constants.metricRowSpacing) {
+                Group {
+                    if let onStartNewSession {
+                        Button(action: onStartNewSession) {
+                            Label(
+                                "Start New Session",
+                                systemImage: "play.fill"
+                            )
+                            .frame(maxWidth: .infinity)
+                        }
+                        .buttonStyle(.borderedProminent)
+                    }
+
+                    if let onRepeatSession {
+                        Button(action: onRepeatSession) {
+                            Label(
+                                "Repeat This Session",
+                                systemImage: "arrow.clockwise"
+                            )
+                            .frame(maxWidth: .infinity)
+                        }
+                        .buttonStyle(.bordered)
+                        .foregroundStyle(.primary)
+                    }
+                }
+                .font(.title3.bold())
+                .frame(height: Constants.buttonHeight)
+            }
+            .padding(.horizontal, Constants.contentSpacing)
         }
     }
     
@@ -84,5 +131,10 @@ struct SessionResultView: View {
         ungradedItemCount: 2
     )
     
-    SessionResultView(summary: summary) {}
+    SessionResultView(
+        summary: summary,
+        onUndo: {},
+        onStartNewSession: {},
+        onRepeatSession: {}
+    )
 }

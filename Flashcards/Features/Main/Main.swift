@@ -50,39 +50,13 @@ struct Main: View {
     private func startSession(for mode: PracticeMode) {
         guard settings.practiceModes.isEnabled(mode) else { return }
 
-        let now = Date.now
-        let distantPast = Date.distantPast
-        let repeatMastered = settings.repeatLearned
-
-        let predicate = #Predicate<Card> { card in
-            card.progress.retiredAt == nil &&
-            (
-                card.progress.totalReviews == 0 ||
-                (
-                    (card.progress.masteredAt == nil || repeatMastered) &&
-                    (card.progress.nextReviewAt ?? distantPast) <= now
-                )
-            )
-        }
-
-        let descriptor = FetchDescriptor<Card>(predicate: predicate)
-
         do {
-            let readyCards = try modelContext.fetch(descriptor)
-
-            let selectedCards = SessionCardSelector().select(
-                from: readyCards,
-                count: settings.practiceModes.cardsPerSession(for: mode)
+            sessionCards = try PracticeSessionProvider().readySessionCards(
+                for: mode,
+                settings: settings.practiceModes,
+                repeatMastered: settings.repeatLearned,
+                modelContext: modelContext
             )
-
-            let direction = settings.practiceModes.direction(for: mode)
-
-            sessionCards = selectedCards.map { card in
-                PracticeSessionCard(
-                    card: card,
-                    initialSide: direction?.resolveInitialSide() ?? .front
-                )
-            }
 
             presentedPracticeMode = mode
         } catch {
