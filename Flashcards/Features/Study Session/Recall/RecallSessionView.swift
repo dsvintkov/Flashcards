@@ -19,7 +19,7 @@ struct RecallSessionView: View {
     @State private var isCardTransitioning = false
     @State private var isAnswerInputPresented = false
     @State private var pendingTypedAnswer: String?
-    @State private var answerFeedback: RecallAnswerFeedback?
+    @State private var answerFeedback: TextAnswerEvaluation?
     @State private var nextSessionCards: [PracticeSessionCard] = []
 
     private var startNewSessionAction: (() -> Void)? {
@@ -61,9 +61,11 @@ struct RecallSessionView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .principal) {
-                Text(
-                    "\(session.displayedCardNumber) / \(session.cards.count)"
-                )
+                if !session.isCompleted {
+                    Text(
+                        "\(session.displayedCardNumber) / \(session.cards.count)"
+                    )
+                }
             }
         }
         .sheet(
@@ -232,35 +234,15 @@ struct RecallSessionView: View {
     
     // MARK: - Answer Input
     private func handlePendingTypedAnswer() {
-        guard let answer = pendingTypedAnswer else { return }
+        guard let enteredAnswer = pendingTypedAnswer else { return }
         pendingTypedAnswer = nil
 
         guard let sessionCard = session.currentCard else { return }
 
-        let expectedAnswer: String
-
-        switch sessionCard.initialSide {
-        case .front:
-            expectedAnswer = sessionCard.card.back
-        case .back:
-            expectedAnswer = sessionCard.card.front
-        }
-
-        answerFeedback = RecallAnswerFeedback(
-            enteredAnswer: answer,
-            isCorrect: normalized(answer) == normalized(expectedAnswer)
+        answerFeedback = TextAnswerEvaluator.evaluate(
+            enteredAnswer: enteredAnswer,
+            expectedAnswer: sessionCard.expectedTextAnswer
         )
-    }
-
-
-    // MARK: - Helpers
-    private func normalized(_ text: String) -> String {
-        text
-            .trimmingCharacters(in: .whitespacesAndNewlines)
-            .folding(
-                options: [.caseInsensitive, .diacriticInsensitive],
-                locale: .current
-            )
     }
 
 }

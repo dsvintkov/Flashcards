@@ -85,6 +85,8 @@
 		D10000010000000000000001 /* Tag.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10000020000000000000002 /* Tag.swift */; };
 		D10000030000000000000003 /* FlowLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10000040000000000000004 /* FlowLayout.swift */; };
 		D20000010000000000000001 /* RepetitionSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = D20000020000000000000002 /* RepetitionSettings.swift */; };
+		E10000010000000000000001 /* TextAnswerEvaluation.swift in Sources */ = {isa = PBXBuildFile; fileRef = E10000030000000000000003 /* TextAnswerEvaluation.swift */; };
+		E10000020000000000000002 /* TextAnswerEvaluator.swift in Sources */ = {isa = PBXBuildFile; fileRef = E10000040000000000000004 /* TextAnswerEvaluator.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -167,6 +169,8 @@
 		D10000020000000000000002 /* Tag.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tag.swift; sourceTree = "<group>"; };
 		D10000040000000000000004 /* FlowLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlowLayout.swift; sourceTree = "<group>"; };
 		D20000020000000000000002 /* RepetitionSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RepetitionSettings.swift; sourceTree = "<group>"; };
+		E10000030000000000000003 /* TextAnswerEvaluation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextAnswerEvaluation.swift; sourceTree = "<group>"; };
+		E10000040000000000000004 /* TextAnswerEvaluator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextAnswerEvaluator.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -436,8 +440,8 @@
 			isa = PBXGroup;
 			children = (
 				0058CDD9301B9F300058CE91 /* Recall */,
-				00E72CA43020C3C200441234 /* Shared */,
 				00C0D0DE30222EB5001C4574 /* Results */,
+				00E72CA43020C3C200441234 /* Shared */,
 			);
 			path = "Study Session";
 			sourceTree = "<group>";
@@ -547,10 +551,20 @@
 		00E72CA43020C3C200441234 /* Shared */ = {
 			isa = PBXGroup;
 			children = (
+				E10000050000000000000005 /* Answer Evaluation */,
 				00E72CA53020C41300441234 /* SessionSummary.swift */,
 				B60000020000000000000002 /* SessionProgressPolicy.swift */,
 			);
 			path = Shared;
+			sourceTree = "<group>";
+		};
+		E10000050000000000000005 /* Answer Evaluation */ = {
+			isa = PBXGroup;
+			children = (
+				E10000030000000000000003 /* TextAnswerEvaluation.swift */,
+				E10000040000000000000004 /* TextAnswerEvaluator.swift */,
+			);
+			path = "Answer Evaluation";
 			sourceTree = "<group>";
 		};
 		D20000030000000000000003 /* Repetition */ = {
@@ -708,6 +722,8 @@
 				00B7C67B2FF7BA4C00818D06 /* Category.swift in Sources */,
 				D10000010000000000000001 /* Tag.swift in Sources */,
 				000F69F0301CB4D80063709B /* RecallAnswerInputView.swift in Sources */,
+				E10000010000000000000001 /* TextAnswerEvaluation.swift in Sources */,
+				E10000020000000000000002 /* TextAnswerEvaluator.swift in Sources */,
 				00C694FE300F9FE100C4C84A /* TypingSettingsView.swift in Sources */,
 				D10000030000000000000003 /* FlowLayout.swift in Sources */,
 			);

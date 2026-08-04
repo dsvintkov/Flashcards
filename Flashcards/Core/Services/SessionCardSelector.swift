@@ -12,6 +12,15 @@ struct PracticeSessionCard: Identifiable {
     let initialSide: FlashcardSide
 
     var id: UUID { card.id }
+
+    var expectedTextAnswer: String {
+        switch initialSide {
+        case .front:
+            card.back
+        case .back:
+            card.front
+        }
+    }
 }
 
 

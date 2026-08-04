@@ -22,7 +22,7 @@ struct SwipeableRecallCard: View {
 
     // MARK: - Properties
     let sessionCard: PracticeSessionCard
-    let answerFeedback: RecallAnswerFeedback?
+    let answerFeedback: TextAnswerEvaluation?
     let onReview: (ReviewResult) -> Bool
 
     @Binding var horizontalSwipeProgress: CGFloat

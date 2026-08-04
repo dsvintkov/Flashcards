@@ -7,15 +7,8 @@
 
 import SwiftUI
 
-struct RecallAnswerFeedback: Equatable {
-    let enteredAnswer: String
-    let isCorrect: Bool
-}
-
-
-
 struct RecallAnswerFeedbackView: View {
-    let feedback: RecallAnswerFeedback
+    let feedback: TextAnswerEvaluation
 
     private var color: Color {
         feedback.isCorrect ? .green : .red
@@ -58,13 +51,21 @@ struct RecallAnswerFeedbackView: View {
 
 
 #Preview("Correct") {
-    let card = RecallAnswerFeedback(enteredAnswer: "Beaver", isCorrect: true)
+    let evaluation = TextAnswerEvaluation(
+        enteredAnswer: "Beaver",
+        expectedAnswer: "Beaver",
+        isCorrect: true
+    )
     
-    RecallAnswerFeedbackView(feedback: card)
+    RecallAnswerFeedbackView(feedback: evaluation)
 }
 
 #Preview("Incorrect") {
-    let card = RecallAnswerFeedback(enteredAnswer: "Mouse", isCorrect: false)
+    let evaluation = TextAnswerEvaluation(
+        enteredAnswer: "Mouse",
+        expectedAnswer: "Beaver",
+        isCorrect: false
+    )
     
-    RecallAnswerFeedbackView(feedback: card)
+    RecallAnswerFeedbackView(feedback: evaluation)
 }
