@@ -46,44 +46,67 @@ struct SessionResultView: View {
     // MARK: - Body
     var body: some View {
         VStack(spacing: Constants.contentSpacing) {
-            VStack {
-                Image(systemName: "checkmark.seal.fill")
-                    .resizable()
-                    .foregroundStyle(.green)
-                    .frame(width: Constants.imageSize, height: Constants.imageSize)
-
-                Text("Session completed!")
-                    .font(.title.bold())
-            }
-            .padding(.vertical, Constants.titleVerticalPadding)
-            
-            HStack(spacing: Constants.contentSpacing) {
-                SessionAccuracyChart(summary: summary)
-                    .frame(
-                        width: Constants.chartSize,
-                        height: Constants.chartSize
-                    )
-
-                VStack(spacing: Constants.metricRowSpacing) {
-                    ForEach(summary.resultMetrics) { metric in
-                        SessionResultMetricRow(metric: metric)
-                    }
-                }
-                .frame(maxWidth: .infinity)
-            }
-            .padding(.horizontal, Constants.contentSpacing)
-            
-            if let onUndo {
-                Button(action: onUndo) {
-                    Label(
-                        "Undo last review",
-                        systemImage: "arrowshape.turn.up.backward"
-                    )
-                }
-            }
+            completionHeader
+            resultsOverview
+            undoAction
 
             Spacer()
 
+            sessionActions
+        }
+    }
+
+
+    // MARK: - UI Components
+    private var completionHeader: some View {
+        VStack {
+            Image(systemName: "checkmark.seal.fill")
+                .resizable()
+                .foregroundStyle(.green)
+                .frame(
+                    width: Constants.imageSize,
+                    height: Constants.imageSize
+                )
+
+            Text("Session completed!")
+                .font(.title.bold())
+        }
+        .padding(.vertical, Constants.titleVerticalPadding)
+    }
+
+    private var resultsOverview: some View {
+        HStack(spacing: Constants.contentSpacing) {
+            SessionAccuracyChart(summary: summary)
+                .frame(
+                    width: Constants.chartSize,
+                    height: Constants.chartSize
+                )
+
+            VStack(spacing: Constants.metricRowSpacing) {
+                ForEach(summary.resultMetrics) { metric in
+                    SessionResultMetricRow(metric: metric)
+                }
+            }
+            .frame(maxWidth: .infinity)
+        }
+        .padding(.horizontal, Constants.contentSpacing)
+    }
+
+    @ViewBuilder
+    private var undoAction: some View {
+        if let onUndo {
+            Button(action: onUndo) {
+                Label(
+                    "Undo last review",
+                    systemImage: "arrowshape.turn.up.backward"
+                )
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var sessionActions: some View {
+        if onStartNewSession != nil || onRepeatSession != nil {
             VStack(spacing: Constants.metricRowSpacing) {
                 Group {
                     if let onStartNewSession {
@@ -115,7 +138,7 @@ struct SessionResultView: View {
             .padding(.horizontal, Constants.contentSpacing)
         }
     }
-    
+
 }
 
 

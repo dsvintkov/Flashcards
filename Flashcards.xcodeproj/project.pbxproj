@@ -376,6 +376,25 @@
 			path = Extensions;
 			sourceTree = "<group>";
 		};
+		00C0D0DE30222EB5001C4574 /* Results */ = {
+			isa = PBXGroup;
+			children = (
+				00E72CA23020B71800441234 /* SessionResultView.swift */,
+				B30000020000000000000002 /* SessionResultPresentation.swift */,
+				00C0D0DF30222ECF001C4574 /* Components */,
+			);
+			path = Results;
+			sourceTree = "<group>";
+		};
+		00C0D0DF30222ECF001C4574 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				B40000020000000000000002 /* SessionAccuracyChart.swift */,
+				00E72CA73020C87200441234 /* SessionResultMetricRow.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
 		00C14EF82FFE63CB00BD71F8 /* Core */ = {
 			isa = PBXGroup;
 			children = (
@@ -418,10 +437,7 @@
 			children = (
 				0058CDD9301B9F300058CE91 /* Recall */,
 				00E72CA43020C3C200441234 /* Shared */,
-				00E72CA23020B71800441234 /* SessionResultView.swift */,
-				00E72CA73020C87200441234 /* SessionResultMetricRow.swift */,
-				B30000020000000000000002 /* SessionResultPresentation.swift */,
-				B40000020000000000000002 /* SessionAccuracyChart.swift */,
+				00C0D0DE30222EB5001C4574 /* Results */,
 			);
 			path = "Study Session";
 			sourceTree = "<group>";

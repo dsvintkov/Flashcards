@@ -137,7 +137,7 @@ struct RecallSessionView: View {
     }
 
 
-    // MARK: - Actions
+    // MARK: - Review Actions
     private func applyReview(_ result: ReviewResult) -> Bool {
         do {
             try session.applyReview(
@@ -172,7 +172,9 @@ struct RecallSessionView: View {
             assertionFailure("Failed to undo card review: \(error)")
         }
     }
-
+    
+    
+    // MARK: - Session Actions
     private func startNewSession() {
         beginSession(with: nextSessionCards)
     }
@@ -226,7 +228,9 @@ struct RecallSessionView: View {
         answerFeedback = nil
         nextSessionCards = []
     }
-
+    
+    
+    // MARK: - Answer Input
     private func handlePendingTypedAnswer() {
         guard let answer = pendingTypedAnswer else { return }
         pendingTypedAnswer = nil
