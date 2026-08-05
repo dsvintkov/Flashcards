@@ -31,6 +31,8 @@
 		0058CDDF301BB2600058CE91 /* StudyStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0058CDDE301BB2600058CE91 /* StudyStatus.swift */; };
 		0065A7033008F41B003C255A /* FlashcardContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0065A7023008F41B003C255A /* FlashcardContent.swift */; };
 		0065A70830092787003C255A /* AppSettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0065A70730092787003C255A /* AppSettingsStore.swift */; };
+		007E386D3023603D0081AB0A /* TypingSessionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 007E386C3023603D0081AB0A /* TypingSessionView.swift */; };
+		007E386F302372D80081AB0A /* TypingSessionState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 007E386E302372D80081AB0A /* TypingSessionState.swift */; };
 		009FBCCA301778B700A396D6 /* CardProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 009FBCC9301778B700A396D6 /* CardProgress.swift */; };
 		00B5AEF83006403D00AFEB5E /* CategoryActionsModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00B5AEF73006403D00AFEB5E /* CategoryActionsModifier.swift */; };
 		00B5AEFC300663CD00AFEB5E /* CardColor+SwiftUI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00B5AEFB300663CD00AFEB5E /* CardColor+SwiftUI.swift */; };
@@ -87,6 +89,9 @@
 		D20000010000000000000001 /* RepetitionSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = D20000020000000000000002 /* RepetitionSettings.swift */; };
 		E10000010000000000000001 /* TextAnswerEvaluation.swift in Sources */ = {isa = PBXBuildFile; fileRef = E10000030000000000000003 /* TextAnswerEvaluation.swift */; };
 		E10000020000000000000002 /* TextAnswerEvaluator.swift in Sources */ = {isa = PBXBuildFile; fileRef = E10000040000000000000004 /* TextAnswerEvaluator.swift */; };
+		F10000010000000000000001 /* TypingPromptCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000020000000000000002 /* TypingPromptCard.swift */; };
+		F10000030000000000000003 /* TypingSupportControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000040000000000000004 /* TypingSupportControls.swift */; };
+		F10000050000000000000005 /* TypingAnswerComposer.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000060000000000000006 /* TypingAnswerComposer.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -115,6 +120,8 @@
 		0058CDDE301BB2600058CE91 /* StudyStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyStatus.swift; sourceTree = "<group>"; };
 		0065A7023008F41B003C255A /* FlashcardContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlashcardContent.swift; sourceTree = "<group>"; };
 		0065A70730092787003C255A /* AppSettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettingsStore.swift; sourceTree = "<group>"; };
+		007E386C3023603D0081AB0A /* TypingSessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TypingSessionView.swift; sourceTree = "<group>"; };
+		007E386E302372D80081AB0A /* TypingSessionState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TypingSessionState.swift; sourceTree = "<group>"; };
 		009FBCC9301778B700A396D6 /* CardProgress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardProgress.swift; sourceTree = "<group>"; };
 		00B5AEF73006403D00AFEB5E /* CategoryActionsModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryActionsModifier.swift; sourceTree = "<group>"; };
 		00B5AEFB300663CD00AFEB5E /* CardColor+SwiftUI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CardColor+SwiftUI.swift"; sourceTree = "<group>"; };
@@ -171,6 +178,9 @@
 		D20000020000000000000002 /* RepetitionSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RepetitionSettings.swift; sourceTree = "<group>"; };
 		E10000030000000000000003 /* TextAnswerEvaluation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextAnswerEvaluation.swift; sourceTree = "<group>"; };
 		E10000040000000000000004 /* TextAnswerEvaluator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextAnswerEvaluator.swift; sourceTree = "<group>"; };
+		F10000020000000000000002 /* TypingPromptCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TypingPromptCard.swift; sourceTree = "<group>"; };
+		F10000040000000000000004 /* TypingSupportControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TypingSupportControls.swift; sourceTree = "<group>"; };
+		F10000060000000000000006 /* TypingAnswerComposer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TypingAnswerComposer.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -363,6 +373,26 @@
 			path = Settings;
 			sourceTree = "<group>";
 		};
+		007E386B30235FF90081AB0A /* Typing */ = {
+			isa = PBXGroup;
+			children = (
+				007E386C3023603D0081AB0A /* TypingSessionView.swift */,
+				007E386E302372D80081AB0A /* TypingSessionState.swift */,
+				F10000070000000000000007 /* Components */,
+			);
+			path = Typing;
+			sourceTree = "<group>";
+		};
+		F10000070000000000000007 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				F10000020000000000000002 /* TypingPromptCard.swift */,
+				F10000040000000000000004 /* TypingSupportControls.swift */,
+				F10000060000000000000006 /* TypingAnswerComposer.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
 		00B5AEF93006639B00AFEB5E /* Shared */ = {
 			isa = PBXGroup;
 			children = (
@@ -440,6 +470,7 @@
 			isa = PBXGroup;
 			children = (
 				0058CDD9301B9F300058CE91 /* Recall */,
+				007E386B30235FF90081AB0A /* Typing */,
 				00C0D0DE30222EB5001C4574 /* Results */,
 				00E72CA43020C3C200441234 /* Shared */,
 			);
@@ -558,6 +589,14 @@
 			path = Shared;
 			sourceTree = "<group>";
 		};
+		D20000030000000000000003 /* Repetition */ = {
+			isa = PBXGroup;
+			children = (
+				D20000020000000000000002 /* RepetitionSettings.swift */,
+			);
+			path = Repetition;
+			sourceTree = "<group>";
+		};
 		E10000050000000000000005 /* Answer Evaluation */ = {
 			isa = PBXGroup;
 			children = (
@@ -565,14 +604,6 @@
 				E10000040000000000000004 /* TextAnswerEvaluator.swift */,
 			);
 			path = "Answer Evaluation";
-			sourceTree = "<group>";
-		};
-		D20000030000000000000003 /* Repetition */ = {
-			isa = PBXGroup;
-			children = (
-				D20000020000000000000002 /* RepetitionSettings.swift */,
-			);
-			path = Repetition;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -707,6 +738,10 @@
 				0058CDDD301BB2100058CE91 /* CardProgressSnapshot.swift in Sources */,
 				00E62535300E4F07007DD5AA /* IntervalEditorView.swift in Sources */,
 				00345F202FF69B44007A70D2 /* Deck.swift in Sources */,
+				007E386D3023603D0081AB0A /* TypingSessionView.swift in Sources */,
+				F10000010000000000000001 /* TypingPromptCard.swift in Sources */,
+				F10000030000000000000003 /* TypingSupportControls.swift in Sources */,
+				F10000050000000000000005 /* TypingAnswerComposer.swift in Sources */,
 				00B7C6812FF7DD8000818D06 /* Settings.swift in Sources */,
 				00345F1A2FF66BF0007A70D2 /* Card.swift in Sources */,
 				00B5AEFE3006652500AFEB5E /* CardColorPicker.swift in Sources */,
@@ -725,6 +760,7 @@
 				E10000010000000000000001 /* TextAnswerEvaluation.swift in Sources */,
 				E10000020000000000000002 /* TextAnswerEvaluator.swift in Sources */,
 				00C694FE300F9FE100C4C84A /* TypingSettingsView.swift in Sources */,
+				007E386F302372D80081AB0A /* TypingSessionState.swift in Sources */,
 				D10000030000000000000003 /* FlowLayout.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

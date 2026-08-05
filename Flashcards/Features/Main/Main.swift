@@ -15,7 +15,7 @@ struct Main: View {
     @Query private var cards: [Card]
 
     @State private var sessionCards: [PracticeSessionCard] = []
-    @State private var selectedPracticeMode: PracticeMode = .recall
+    @State private var selectedPracticeMode: PracticeMode = .typing
     @State private var presentedPracticeMode: PracticeMode?
 
 
@@ -73,7 +73,10 @@ struct Main: View {
             case .recall:
                 RecallSessionView(cards: sessionCards)
                 
-            case .typing, .matching, .multipleChoice:
+            case .typing:
+                TypingSessionView(cards: sessionCards)
+                
+            case .matching, .multipleChoice:
                 ContentUnavailableView(
                     "\(mode.title) is not implemented yet",
                     systemImage: mode.systemImage
