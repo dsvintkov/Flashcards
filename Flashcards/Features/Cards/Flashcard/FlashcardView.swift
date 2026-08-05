@@ -66,6 +66,7 @@ struct FlashcardView: View {
                 CardBackView(
                     text: content.back,
                     example: content.example,
+                    highlightedText: content.front,
                     isInitial: initialSide == .back
                 )
                 .rotation3DEffect(.degrees(180), axis: (x: 0, y: 1, z: 0))

@@ -15,7 +15,7 @@ struct Main: View {
     @Query private var cards: [Card]
 
     @State private var sessionCards: [PracticeSessionCard] = []
-    @State private var selectedPracticeMode: PracticeMode = .typing
+    @State private var selectedPracticeMode: PracticeMode = .recall
     @State private var presentedPracticeMode: PracticeMode?
 
 

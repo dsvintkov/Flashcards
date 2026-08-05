@@ -64,10 +64,13 @@ struct TypingPromptCard: View {
                 Divider()
                     .frame(width: Constants.dividerWidth)
                 
-                Text(displayedExample)
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
-                    .multilineTextAlignment(.center)
+                HighlightedText(
+                    text: displayedExample,
+                    highlightedText: sessionCard.card.front
+                )
+                .font(.callout.italic())
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
             }
         }
         .frame(maxWidth: .infinity, minHeight: Constants.minimumHeight)

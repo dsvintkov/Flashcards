@@ -20,13 +20,20 @@ struct CardBackView: View {
     // MARK: - Properties
     let text: String
     let example: String?
+    let highlightedText: String?
     let isInitial: Bool
     
     
     //MARK: - Initialization
-    init(text: String, example: String? = nil, isInitial: Bool = false) {
+    init(
+        text: String,
+        example: String? = nil,
+        highlightedText: String? = nil,
+        isInitial: Bool = false
+    ) {
         self.text = text
         self.example = example
+        self.highlightedText = highlightedText
         self.isInitial = isInitial
     }
     
@@ -41,9 +48,18 @@ struct CardBackView: View {
                 Divider()
                     .frame(width: Constants.dividerWidth)
                 
-                Text(example)
+                if let highlightedText {
+                    HighlightedText(
+                        text: example,
+                        highlightedText: highlightedText
+                    )
                     .font(.callout.italic())
                     .padding(.horizontal, Constants.exampleHorizontalPadding)
+                } else {
+                    Text(example)
+                        .font(.callout.italic())
+                        .padding(.horizontal, Constants.exampleHorizontalPadding)
+                }
             }
         }
     }
@@ -57,7 +73,7 @@ struct CardBackView: View {
 #Preview("With example") {
     let card = Card.sampleData[0]
     
-    CardBackView(text: card.back, example: card.example)
+    CardBackView(text: card.back, example: card.example, highlightedText: card.front)
 }
 
 #Preview("Without example") {
