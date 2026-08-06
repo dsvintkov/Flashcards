@@ -10,6 +10,7 @@ import SwiftUI
 struct TypingSupportControls: View {
 
     // MARK: - Properties
+    let canRevealFirstLetter: Bool
     let onListen: () -> Void
     let onRevealFirstLetter: () -> Void
 
@@ -28,6 +29,7 @@ struct TypingSupportControls: View {
                 systemImage: "lightbulb",
                 action: onRevealFirstLetter
             )
+            .disabled(!canRevealFirstLetter)
         }
     }
 
@@ -53,6 +55,7 @@ struct TypingSupportControls: View {
 
 #Preview {
     TypingSupportControls(
+        canRevealFirstLetter: true,
         onListen: {},
         onRevealFirstLetter: {}
     )

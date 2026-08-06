@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct TypingSessionView: View {
 
@@ -18,25 +19,44 @@ struct TypingSessionView: View {
     }
 
     // MARK: - Properties
+    @Environment(AppSettingsStore.self) private var settings
+    @Environment(\.modelContext) private var modelContext
+
     @State private var session: TypingSessionState
     @State private var enteredAnswer = ""
+
+    @FocusState private var isAnswerFocused: Bool
+
+    private var undoAction: (() -> Void)? {
+        guard session.canUndo else { return nil }
+
+        return undoLastReview
+    }
     
     
     // MARK: - Initialization
     init(
         cards: [PracticeSessionCard],
+        progressPolicy: SessionProgressPolicy = .scheduledReview
     ) {
-        _session = State(initialValue: TypingSessionState(cards: cards))
+        _session = State(
+            initialValue: TypingSessionState(
+                cards: cards,
+                progressPolicy: progressPolicy
+            )
+        )
     }
     
     
     // MARK: - Body
     var body: some View {
         Group {
-            if let currentCard = session.currentCard {
-                sessionContent(for: currentCard)
-            } else {
+            if session.cards.isEmpty {
                 emptyContent
+            } else if session.isCompleted {
+                completionContent
+            } else if let currentCard = session.currentCard {
+                sessionContent(for: currentCard)
             }
         }
         .navigationBarTitleDisplayMode(.inline)
@@ -59,6 +79,13 @@ struct TypingSessionView: View {
         )
     }
 
+    private var completionContent: some View {
+        SessionResultView(
+            summary: session.summary,
+            onUndo: undoAction
+        )
+    }
+
     private func sessionContent(
         for currentCard: PracticeSessionCard
     ) -> some View {
@@ -78,6 +105,8 @@ struct TypingSessionView: View {
                         TypingPromptCard(sessionCard: currentCard)
 
                         TypingSupportControls(
+                            canRevealFirstLetter:
+                                session.canSubmitAnswer && enteredAnswer.isEmpty,
                             onListen: {},
                             onRevealFirstLetter: revealFirstLetter
                         )
@@ -91,11 +120,20 @@ struct TypingSessionView: View {
 
                 TypingAnswerComposer(
                     answer: $enteredAnswer,
-                    onSubmit: submitAnswer
+                    evaluation: session.evaluation,
+                    isFocused: $isAnswerFocused,
+                    onSubmit: submitAnswer,
+                    onAdvance: advance
                 )
             }
             .padding(.horizontal, Constants.horizontalPadding)
             .padding(.bottom, Constants.sectionSpacing)
+        }
+        .animation(.easeInOut(duration: 0.2), value: session.evaluation)
+        .task(id: currentCard.id) {
+            guard session.evaluation == nil else { return }
+
+            isAnswerFocused = true
         }
     }
 
@@ -115,11 +153,48 @@ struct TypingSessionView: View {
 
     // MARK: - Actions
     private func revealFirstLetter() {
-        
+        guard
+            session.canSubmitAnswer,
+            enteredAnswer.isEmpty,
+            let firstLetter = session.currentCard?.expectedTextAnswer.first
+        else {
+            return
+        }
+
+        enteredAnswer = String(firstLetter)
+        isAnswerFocused = true
     }
-    
+
     private func submitAnswer() {
-        
+        do {
+            try session.submitAnswer(
+                enteredAnswer,
+                settings: settings.repetition,
+                modelContext: modelContext
+            )
+            isAnswerFocused = false
+        } catch {
+            assertionFailure("Failed to submit answer: \(error)")
+        }
+    }
+
+    private func advance() {
+        session.advance()
+        enteredAnswer = ""
+
+        guard !session.isCompleted else { return }
+
+        isAnswerFocused = true
+    }
+
+    private func undoLastReview() {
+        do {
+            try session.undo(modelContext: modelContext)
+            enteredAnswer = ""
+            isAnswerFocused = true
+        } catch {
+            assertionFailure("Failed to undo typed answer: \(error)")
+        }
     }
     
 }
@@ -139,4 +214,6 @@ struct TypingSessionView: View {
             }
         )
     }
+    .environment(AppSettingsStore())
+    .modelContainer(PreviewSampleData.shared.modelContainer)
 }

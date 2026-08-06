@@ -21,10 +21,28 @@ struct TypingAnswerComposer: View {
     // MARK: - Properties
     @Binding var answer: String
 
+    let evaluation: TextAnswerEvaluation?
+    let isFocused: FocusState<Bool>.Binding
     let onSubmit: () -> Void
+    let onAdvance: () -> Void
 
     private var canSubmit: Bool {
+        evaluation == nil &&
         !answer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
+    private var canPerformPrimaryAction: Bool {
+        evaluation != nil || canSubmit
+    }
+
+    private var borderColor: Color {
+        guard let evaluation else { return .accentColor }
+
+        return evaluation.isCorrect ? .green : .red
+    }
+
+    private var actionSystemImage: String {
+        evaluation == nil ? "arrow.up" : "arrow.right"
     }
 
 
@@ -39,13 +57,15 @@ struct TypingAnswerComposer: View {
                 TextField("Type the answer…", text: $answer)
                     .font(.body)
                     .textFieldStyle(.plain)
+                    .focused(isFocused)
+                    .disabled(evaluation != nil)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
                     .submitLabel(.done)
                     .onSubmit(submitIfPossible)
 
-                Button(action: submitIfPossible) {
-                    Image(systemName: "arrow.up")
+                Button(action: performPrimaryAction) {
+                    Image(systemName: actionSystemImage)
                         .font(.headline.bold())
                         .foregroundStyle(.white)
                         .frame(
@@ -53,11 +73,13 @@ struct TypingAnswerComposer: View {
                             height: Constants.buttonSize
                         )
                         .background(
-                            canSubmit ? Color.accentColor : Color.secondary,
+                            canPerformPrimaryAction
+                                ? Color.accentColor
+                                : Color.secondary,
                             in: RoundedRectangle(cornerRadius: Constants.buttonCornerRadius)
                         )
                 }
-                .disabled(!canSubmit)
+                .disabled(!canPerformPrimaryAction)
             }
             .padding(.leading, 16)
             .padding(.trailing, 7)
@@ -68,7 +90,7 @@ struct TypingAnswerComposer: View {
             )
             .overlay {
                 RoundedRectangle(cornerRadius: Constants.cornerRadius)
-                    .strokeBorder(.tint, lineWidth: 2)
+                    .strokeBorder(borderColor, lineWidth: 2)
             }
         }
     }
@@ -80,15 +102,40 @@ struct TypingAnswerComposer: View {
 
         onSubmit()
     }
+
+    private func performPrimaryAction() {
+        if evaluation == nil {
+            submitIfPossible()
+        } else {
+            onAdvance()
+        }
+    }
 }
 
 
 
 
 
-#Preview {
-    @Previewable @State var answer = ""
+// MARK: - Preview
 
-    TypingAnswerComposer(answer: $answer, onSubmit: {})
+private struct TypingAnswerComposerPreview: View {
+    @State private var answer = ""
+    @FocusState private var isFocused: Bool
+
+    var body: some View {
+        TypingAnswerComposer(
+            answer: $answer,
+            evaluation: nil,
+            isFocused: $isFocused,
+            onSubmit: {},
+            onAdvance: {}
+        )
         .padding()
+    }
+}
+
+
+
+#Preview {
+    TypingAnswerComposerPreview()
 }
