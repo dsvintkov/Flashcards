@@ -11,13 +11,15 @@ struct TypingSupportControls: View {
 
     // MARK: - Properties
     let canRevealFirstLetter: Bool
+    let canRevealAnswer: Bool
     let onListen: () -> Void
     let onRevealFirstLetter: () -> Void
+    let onRevealAnswer: () -> Void
 
 
     // MARK: - Body
     var body: some View {
-        HStack(spacing: 28) {
+        HStack(spacing: 16) {
             supportButton(
                 title: "Listen",
                 systemImage: "speaker.wave.2",
@@ -30,6 +32,13 @@ struct TypingSupportControls: View {
                 action: onRevealFirstLetter
             )
             .disabled(!canRevealFirstLetter)
+
+            supportButton(
+                title: "Show answer",
+                systemImage: "eye",
+                action: onRevealAnswer
+            )
+            .disabled(!canRevealAnswer)
         }
     }
 
@@ -56,8 +65,10 @@ struct TypingSupportControls: View {
 #Preview {
     TypingSupportControls(
         canRevealFirstLetter: true,
+        canRevealAnswer: true,
         onListen: {},
-        onRevealFirstLetter: {}
+        onRevealFirstLetter: {},
+        onRevealAnswer: {}
     )
     .padding()
 }

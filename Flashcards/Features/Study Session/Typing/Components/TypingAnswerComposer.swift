@@ -21,35 +21,65 @@ struct TypingAnswerComposer: View {
     // MARK: - Properties
     @Binding var answer: String
 
-    let evaluation: TextAnswerEvaluation?
+    let outcome: TypingAttemptOutcome?
     let isFocused: FocusState<Bool>.Binding
     let onSubmit: () -> Void
     let onAdvance: () -> Void
 
     private var canSubmit: Bool {
-        evaluation == nil &&
+        outcome == nil &&
         !answer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
 
     private var canPerformPrimaryAction: Bool {
-        evaluation != nil || canSubmit
+        outcome != nil || canSubmit
     }
 
     private var borderColor: Color {
-        guard let evaluation else { return .accentColor }
+        switch outcome {
+        case .correct(_):
+            .green
 
-        return evaluation.isCorrect ? .green : .red
+        case .incorrect(_):
+            .red
+
+        case .revealed(_):
+            .orange
+
+        case nil:
+            .accentColor
+        }
+    }
+
+    private var fieldBackgroundColor: Color {
+        switch outcome {
+        case .revealed(_):
+            .orange.opacity(0.12)
+
+        default:
+            Color(.systemBackground)
+        }
+    }
+
+    private var fieldTitle: LocalizedStringKey {
+        switch outcome {
+        case .revealed(_):
+            "Correct answer"
+
+        default:
+            "Your answer"
+        }
     }
 
     private var actionSystemImage: String {
-        evaluation == nil ? "arrow.up" : "arrow.right"
+        outcome == nil ? "arrow.up" : "arrow.right"
     }
 
 
     // MARK: - Body
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Your answer")
+            Text(fieldTitle)
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(.secondary)
 
@@ -58,7 +88,7 @@ struct TypingAnswerComposer: View {
                     .font(.body)
                     .textFieldStyle(.plain)
                     .focused(isFocused)
-                    .disabled(evaluation != nil)
+                    .disabled(outcome != nil)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
                     .submitLabel(.done)
@@ -85,7 +115,7 @@ struct TypingAnswerComposer: View {
             .padding(.trailing, 7)
             .frame(height: Constants.fieldHeight)
             .background(
-                .background,
+                fieldBackgroundColor,
                 in: RoundedRectangle(cornerRadius: Constants.cornerRadius)
             )
             .overlay {
@@ -104,7 +134,7 @@ struct TypingAnswerComposer: View {
     }
 
     private func performPrimaryAction() {
-        if evaluation == nil {
+        if outcome == nil {
             submitIfPossible()
         } else {
             onAdvance()
@@ -125,7 +155,7 @@ private struct TypingAnswerComposerPreview: View {
     var body: some View {
         TypingAnswerComposer(
             answer: $answer,
-            evaluation: nil,
+            outcome: nil,
             isFocused: $isFocused,
             onSubmit: {},
             onAdvance: {}

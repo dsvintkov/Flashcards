@@ -10,40 +10,70 @@ import SwiftUI
 struct TypingAnswerFeedbackView: View {
 
     // MARK: - Properties
-    let evaluation: TextAnswerEvaluation
+    let outcome: TypingAttemptOutcome
 
     private var color: Color {
-        evaluation.isCorrect ? .green : .red
+        switch outcome {
+        case .correct(_):
+            .green
+        case .incorrect(_):
+            .red
+        case .revealed(_):
+            .orange
+        }
+    }
+
+    private var systemImage: String {
+        switch outcome {
+        case .correct(_):
+            "checkmark.circle.fill"
+        case .incorrect(_):
+            "xmark.circle.fill"
+        case .revealed(_):
+            "eye.circle.fill"
+        }
+    }
+
+    private var title: LocalizedStringKey {
+        switch outcome {
+        case .correct(_):
+            "Correct"
+        case .incorrect(_):
+            "Not quite"
+        case .revealed(_):
+            "Answer revealed"
+        }
     }
 
 
     // MARK: - Body
     var body: some View {
         HStack(spacing: 12) {
-            Image(
-                systemName: evaluation.isCorrect
-                    ? "checkmark.circle.fill"
-                    : "xmark.circle.fill"
-            )
+            Image(systemName: systemImage)
             .font(.title2)
             .foregroundStyle(color)
 
             VStack(alignment: .leading, spacing: 3) {
-                Text(evaluation.isCorrect ? "Correct" : "Not quite")
+                Text(title)
                     .font(.headline)
 
-                if evaluation.isCorrect {
-                    Text("Your answer matches the expected answer.")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                } else {
-                    (
-                        Text("Expected answer: ") +
-                        Text(evaluation.expectedAnswer).bold()
-                    )
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                Group {
+                    switch outcome {
+                    case .correct(_):
+                        Text("Your answer matches the expected answer.")
+
+                    case let .incorrect(evaluation):
+                        (
+                            Text("Expected answer: ") +
+                            Text(evaluation.expectedAnswer).bold()
+                        )
+
+                    case .revealed(_):
+                        Text("Review it before continuing.")
+                    }
                 }
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
             }
 
             Spacer(minLength: 0)
@@ -67,10 +97,12 @@ struct TypingAnswerFeedbackView: View {
 
 #Preview("Correct") {
     TypingAnswerFeedbackView(
-        evaluation: TextAnswerEvaluation(
-            enteredAnswer: "Resilient",
-            expectedAnswer: "Resilient",
-            isCorrect: true
+        outcome: .correct(
+            TextAnswerEvaluation(
+                enteredAnswer: "Resilient",
+                expectedAnswer: "Resilient",
+                isCorrect: true
+            )
         )
     )
     .padding()
@@ -78,11 +110,20 @@ struct TypingAnswerFeedbackView: View {
 
 #Preview("Incorrect") {
     TypingAnswerFeedbackView(
-        evaluation: TextAnswerEvaluation(
-            enteredAnswer: "Strong",
-            expectedAnswer: "Resilient",
-            isCorrect: false
+        outcome: .incorrect(
+            TextAnswerEvaluation(
+                enteredAnswer: "Strong",
+                expectedAnswer: "Resilient",
+                isCorrect: false
+            )
         )
+    )
+    .padding()
+}
+
+#Preview("Revealed") {
+    TypingAnswerFeedbackView(
+        outcome: .revealed(expectedAnswer: "Resilient")
     )
     .padding()
 }

@@ -107,8 +107,10 @@ struct TypingSessionView: View {
                         TypingSupportControls(
                             canRevealFirstLetter:
                                 session.canSubmitAnswer && enteredAnswer.isEmpty,
+                            canRevealAnswer: session.canRevealAnswer,
                             onListen: {},
-                            onRevealFirstLetter: revealFirstLetter
+                            onRevealFirstLetter: revealFirstLetter,
+                            onRevealAnswer: revealAnswer
                         )
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 4)
@@ -118,14 +120,14 @@ struct TypingSessionView: View {
                 .scrollBounceBehavior(.basedOnSize)
                 .scrollDismissesKeyboard(.interactively)
 
-                if let evaluation = session.evaluation {
-                    TypingAnswerFeedbackView(evaluation: evaluation)
+                if let outcome = session.outcome {
+                    TypingAnswerFeedbackView(outcome: outcome)
                         .transition(.move(edge: .bottom).combined(with: .opacity))
                 }
 
                 TypingAnswerComposer(
                     answer: $enteredAnswer,
-                    evaluation: session.evaluation,
+                    outcome: session.outcome,
                     isFocused: $isAnswerFocused,
                     onSubmit: submitAnswer,
                     onAdvance: advance
@@ -134,9 +136,9 @@ struct TypingSessionView: View {
             .padding(.horizontal, Constants.horizontalPadding)
             .padding(.bottom, Constants.sectionSpacing)
         }
-        .animation(.easeInOut(duration: 0.2), value: session.evaluation)
+        .animation(.easeInOut(duration: 0.2), value: session.outcome)
         .task(id: currentCard.id) {
-            guard session.evaluation == nil else { return }
+            guard session.outcome == nil else { return }
 
             isAnswerFocused = true
         }
@@ -168,6 +170,23 @@ struct TypingSessionView: View {
 
         enteredAnswer = String(firstLetter)
         isAnswerFocused = true
+    }
+
+    private func revealAnswer() {
+        guard let expectedAnswer = session.currentCard?.expectedTextAnswer else {
+            return
+        }
+
+        do {
+            try session.revealAnswer(
+                settings: settings.repetition,
+                modelContext: modelContext
+            )
+            enteredAnswer = expectedAnswer
+            isAnswerFocused = false
+        } catch {
+            assertionFailure("Failed to reveal answer: \(error)")
+        }
     }
 
     private func submitAnswer() {

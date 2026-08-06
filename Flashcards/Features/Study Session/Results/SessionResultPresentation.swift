@@ -30,6 +30,7 @@ private struct SessionResultMetricConfiguration {
     let unsuccessfulTitle: LocalizedStringKey
     let ungradedTitle: LocalizedStringKey
     let unsuccessfulTone: SessionResultMetricTone
+    let ungradedTone: SessionResultMetricTone
 }
 
 
@@ -43,15 +44,26 @@ private extension PracticeMode {
                 successfulTitle: "Got It",
                 unsuccessfulTitle: "Review Again",
                 ungradedTitle: "Stopped Reviewing",
-                unsuccessfulTone: .warning
+                unsuccessfulTone: .warning,
+                ungradedTone: .neutral
             )
 
-        case .typing, .multipleChoice:
+        case .typing:
+            SessionResultMetricConfiguration(
+                successfulTitle: "Correct",
+                unsuccessfulTitle: "Incorrect",
+                ungradedTitle: "Revealed",
+                unsuccessfulTone: .negative,
+                ungradedTone: .warning
+            )
+
+        case .multipleChoice:
             SessionResultMetricConfiguration(
                 successfulTitle: "Correct",
                 unsuccessfulTitle: "Incorrect",
                 ungradedTitle: "Skipped",
-                unsuccessfulTone: .negative
+                unsuccessfulTone: .negative,
+                ungradedTone: .neutral
             )
 
         case .matching:
@@ -59,7 +71,8 @@ private extension PracticeMode {
                 successfulTitle: "Matches",
                 unsuccessfulTitle: "Mistakes",
                 ungradedTitle: "Skipped",
-                unsuccessfulTone: .negative
+                unsuccessfulTone: .negative,
+                ungradedTone: .neutral
             )
         }
     }
@@ -90,7 +103,7 @@ extension SessionSummary {
                 kind: .ungraded,
                 title: configuration.ungradedTitle,
                 count: ungradedItemCount,
-                tone: .neutral
+                tone: configuration.ungradedTone
             )
         ]
     }

@@ -94,6 +94,7 @@
 		F10000030000000000000003 /* TypingSupportControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000040000000000000004 /* TypingSupportControls.swift */; };
 		F10000050000000000000005 /* TypingAnswerComposer.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000060000000000000006 /* TypingAnswerComposer.swift */; };
 		G10000010000000000000001 /* TypingAnswerFeedbackView.swift in Sources */ = {isa = PBXBuildFile; fileRef = G10000020000000000000002 /* TypingAnswerFeedbackView.swift */; };
+		H10000010000000000000001 /* TypingAttemptOutcome.swift in Sources */ = {isa = PBXBuildFile; fileRef = H10000020000000000000002 /* TypingAttemptOutcome.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -185,6 +186,7 @@
 		F10000040000000000000004 /* TypingSupportControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TypingSupportControls.swift; sourceTree = "<group>"; };
 		F10000060000000000000006 /* TypingAnswerComposer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TypingAnswerComposer.swift; sourceTree = "<group>"; };
 		G10000020000000000000002 /* TypingAnswerFeedbackView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TypingAnswerFeedbackView.swift; sourceTree = "<group>"; };
+		H10000020000000000000002 /* TypingAttemptOutcome.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TypingAttemptOutcome.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -382,6 +384,7 @@
 			children = (
 				007E386C3023603D0081AB0A /* TypingSessionView.swift */,
 				007E386E302372D80081AB0A /* TypingSessionState.swift */,
+				H10000020000000000000002 /* TypingAttemptOutcome.swift */,
 				F10000070000000000000007 /* Components */,
 			);
 			path = Typing;
@@ -777,6 +780,7 @@
 				E10000020000000000000002 /* TextAnswerEvaluator.swift in Sources */,
 				00C694FE300F9FE100C4C84A /* TypingSettingsView.swift in Sources */,
 				007E386F302372D80081AB0A /* TypingSessionState.swift in Sources */,
+				H10000010000000000000001 /* TypingAttemptOutcome.swift in Sources */,
 				D10000030000000000000003 /* FlowLayout.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
