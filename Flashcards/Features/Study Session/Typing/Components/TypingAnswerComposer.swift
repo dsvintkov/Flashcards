@@ -9,17 +9,26 @@ import SwiftUI
 
 struct TypingAnswerComposer: View {
 
+    private struct AttentionAnimationValues {
+        var horizontalOffset: CGFloat = 0
+    }
+
     // MARK: - Private Constants
     private enum Constants {
         static let cornerRadius: CGFloat = 18
         static let buttonCornerRadius: CGFloat = 13
         static let buttonSize: CGFloat = 48
         static let fieldHeight: CGFloat = 62
+        static let attentionIntervalNanoseconds: UInt64 = 4_000_000_000
     }
 
 
     // MARK: - Properties
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
     @Binding var answer: String
+
+    @State private var shakeTrigger = 0
 
     let outcome: TypingAttemptOutcome?
     let isFocused: FocusState<Bool>.Binding
@@ -110,6 +119,23 @@ struct TypingAnswerComposer: View {
                         )
                 }
                 .disabled(!canPerformPrimaryAction)
+                .keyframeAnimator(
+                    initialValue: AttentionAnimationValues(),
+                    trigger: shakeTrigger
+                ) { content, values in
+                    content.offset(x: values.horizontalOffset)
+                } keyframes: { _ in
+                    KeyframeTrack(\.horizontalOffset) {
+                        LinearKeyframe(-5, duration: 0.06)
+                        LinearKeyframe(5, duration: 0.08)
+                        LinearKeyframe(-3, duration: 0.07)
+                        LinearKeyframe(3, duration: 0.07)
+                        LinearKeyframe(0, duration: 0.06)
+                    }
+                }
+                .task(id: outcome) {
+                    await runAttentionAnimation()
+                }
             }
             .padding(.leading, 16)
             .padding(.trailing, 7)
@@ -138,6 +164,25 @@ struct TypingAnswerComposer: View {
             submitIfPossible()
         } else {
             onAdvance()
+        }
+    }
+
+    @MainActor
+    private func runAttentionAnimation() async {
+        guard outcome != nil, !reduceMotion else { return }
+
+        while !Task.isCancelled {
+            do {
+                try await Task.sleep(
+                    nanoseconds: Constants.attentionIntervalNanoseconds
+                )
+            } catch {
+                return
+            }
+
+            guard outcome != nil, !reduceMotion else { return }
+
+            shakeTrigger += 1
         }
     }
 }
