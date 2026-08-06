@@ -118,6 +118,11 @@ struct TypingSessionView: View {
                 .scrollBounceBehavior(.basedOnSize)
                 .scrollDismissesKeyboard(.interactively)
 
+                if let evaluation = session.evaluation {
+                    TypingAnswerFeedbackView(evaluation: evaluation)
+                        .transition(.move(edge: .bottom).combined(with: .opacity))
+                }
+
                 TypingAnswerComposer(
                     answer: $enteredAnswer,
                     evaluation: session.evaluation,

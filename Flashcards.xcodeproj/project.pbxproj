@@ -93,6 +93,7 @@
 		F10000010000000000000001 /* TypingPromptCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000020000000000000002 /* TypingPromptCard.swift */; };
 		F10000030000000000000003 /* TypingSupportControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000040000000000000004 /* TypingSupportControls.swift */; };
 		F10000050000000000000005 /* TypingAnswerComposer.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000060000000000000006 /* TypingAnswerComposer.swift */; };
+		G10000010000000000000001 /* TypingAnswerFeedbackView.swift in Sources */ = {isa = PBXBuildFile; fileRef = G10000020000000000000002 /* TypingAnswerFeedbackView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -183,6 +184,7 @@
 		F10000020000000000000002 /* TypingPromptCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TypingPromptCard.swift; sourceTree = "<group>"; };
 		F10000040000000000000004 /* TypingSupportControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TypingSupportControls.swift; sourceTree = "<group>"; };
 		F10000060000000000000006 /* TypingAnswerComposer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TypingAnswerComposer.swift; sourceTree = "<group>"; };
+		G10000020000000000000002 /* TypingAnswerFeedbackView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TypingAnswerFeedbackView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -613,6 +615,7 @@
 				F10000020000000000000002 /* TypingPromptCard.swift */,
 				F10000040000000000000004 /* TypingSupportControls.swift */,
 				F10000060000000000000006 /* TypingAnswerComposer.swift */,
+				G10000020000000000000002 /* TypingAnswerFeedbackView.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -754,6 +757,7 @@
 				F10000030000000000000003 /* TypingSupportControls.swift in Sources */,
 				007E387230239FD90081AB0A /* HighlightedText.swift in Sources */,
 				F10000050000000000000005 /* TypingAnswerComposer.swift in Sources */,
+				G10000010000000000000001 /* TypingAnswerFeedbackView.swift in Sources */,
 				00B7C6812FF7DD8000818D06 /* Settings.swift in Sources */,
 				00345F1A2FF66BF0007A70D2 /* Card.swift in Sources */,
 				00B5AEFE3006652500AFEB5E /* CardColorPicker.swift in Sources */,
