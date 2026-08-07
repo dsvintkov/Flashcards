@@ -44,6 +44,14 @@ final class TypingSessionState {
         return cards[currentIndex]
     }
 
+    var nextCard: PracticeSessionCard? {
+        let nextIndex = currentIndex + 1
+
+        guard cards.indices.contains(nextIndex) else { return nil }
+
+        return cards[nextIndex]
+    }
+
     var displayedCardNumber: Int {
         guard !cards.isEmpty else { return 0 }
 

@@ -17,7 +17,7 @@ struct TypingPromptCard: View {
         static let horizontalPadding: CGFloat = 28
         static let imageHeight: CGFloat = 110
         static let dividerWidth: CGFloat = 180
-        static let cardColorOpacity: Double = 0.2
+        static let cardColorOpacity: Double = 0.5
     }
 
 
@@ -42,7 +42,7 @@ struct TypingPromptCard: View {
         }
     }
 
-    private var backgroundColor: Color {
+    private var backgroundTintColor: Color {
         sessionCard.card.color?.swiftUIColor.opacity(Constants.cardColorOpacity) ?? Color(.secondarySystemBackground)
     }
 
@@ -75,10 +75,15 @@ struct TypingPromptCard: View {
         }
         .frame(maxWidth: .infinity, minHeight: Constants.minimumHeight)
         .padding(.horizontal, Constants.horizontalPadding)
-        .background(
-            backgroundColor,
-            in: RoundedRectangle(cornerRadius: Constants.cornerRadius)
-        )
+        .background {
+            ZStack {
+                RoundedRectangle(cornerRadius: Constants.cornerRadius)
+                    .fill(Color(.systemBackground))
+
+                RoundedRectangle(cornerRadius: Constants.cornerRadius)
+                    .fill(backgroundTintColor)
+            }
+        }
         .overlay {
             RoundedRectangle(cornerRadius: Constants.cornerRadius)
                 .strokeBorder(.primary.opacity(0.08), lineWidth: 1)

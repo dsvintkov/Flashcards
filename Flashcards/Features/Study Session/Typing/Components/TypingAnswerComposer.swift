@@ -31,6 +31,7 @@ struct TypingAnswerComposer: View {
     @State private var shakeTrigger = 0
 
     let outcome: TypingAttemptOutcome?
+    let canAdvance: Bool
     let isFocused: FocusState<Bool>.Binding
     let onSubmit: () -> Void
     let onAdvance: () -> Void
@@ -41,7 +42,7 @@ struct TypingAnswerComposer: View {
     }
 
     private var canPerformPrimaryAction: Bool {
-        outcome != nil || canSubmit
+        outcome == nil ? canSubmit : canAdvance
     }
 
     private var borderColor: Color {
@@ -162,14 +163,14 @@ struct TypingAnswerComposer: View {
     private func performPrimaryAction() {
         if outcome == nil {
             submitIfPossible()
-        } else {
+        } else if canAdvance {
             onAdvance()
         }
     }
 
     @MainActor
     private func runAttentionAnimation() async {
-        guard outcome != nil, !reduceMotion else { return }
+        guard outcome != nil, canAdvance, !reduceMotion else { return }
 
         while !Task.isCancelled {
             do {
@@ -180,7 +181,7 @@ struct TypingAnswerComposer: View {
                 return
             }
 
-            guard outcome != nil, !reduceMotion else { return }
+            guard outcome != nil, canAdvance, !reduceMotion else { return }
 
             shakeTrigger += 1
         }
@@ -201,6 +202,7 @@ private struct TypingAnswerComposerPreview: View {
         TypingAnswerComposer(
             answer: $answer,
             outcome: nil,
+            canAdvance: true,
             isFocused: $isFocused,
             onSubmit: {},
             onAdvance: {}

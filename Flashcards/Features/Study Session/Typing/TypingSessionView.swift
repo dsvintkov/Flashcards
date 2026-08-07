@@ -16,14 +16,22 @@ struct TypingSessionView: View {
         static let progressViewBottomPadding: CGFloat = 28
         static let contentSpacing: CGFloat = 16
         static let sectionSpacing: CGFloat = 12
+        
+        static let cardExitOffset: CGFloat = 700
+        static let cardExitRotation = 8.0
+        static let cardTransitionDuration = 0.32
     }
 
     // MARK: - Properties
     @Environment(AppSettingsStore.self) private var settings
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     @State private var session: TypingSessionState
     @State private var enteredAnswer = ""
+    @State private var cardOffset: CGFloat = 0
+    @State private var cardRotation = 0.0
+    @State private var isCardTransitioning = false
 
     @FocusState private var isAnswerFocused: Bool
 
@@ -102,7 +110,13 @@ struct TypingSessionView: View {
                             .tracking(1.2)
                             .foregroundStyle(.secondary)
 
-                        TypingPromptCard(sessionCard: currentCard)
+                        TypingCardStack(
+                            currentCard: currentCard,
+                            nextCard: session.nextCard,
+                            horizontalOffset: cardOffset,
+                            rotation: cardRotation,
+                            isTransitioning: isCardTransitioning
+                        )
 
                         TypingSupportControls(
                             canRevealFirstLetter:
@@ -114,11 +128,13 @@ struct TypingSessionView: View {
                         )
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 4)
+                        .allowsHitTesting(!isCardTransitioning)
                     }
                 }
                 .scrollIndicators(.hidden)
                 .scrollBounceBehavior(.basedOnSize)
                 .scrollDismissesKeyboard(.interactively)
+                .scrollClipDisabled()
 
                 if let outcome = session.outcome {
                     TypingAnswerFeedbackView(outcome: outcome)
@@ -128,6 +144,7 @@ struct TypingSessionView: View {
                 TypingAnswerComposer(
                     answer: $enteredAnswer,
                     outcome: session.outcome,
+                    canAdvance: session.canAdvance && !isCardTransitioning,
                     isFocused: $isAnswerFocused,
                     onSubmit: submitAnswer,
                     onAdvance: advance
@@ -203,22 +220,72 @@ struct TypingSessionView: View {
     }
 
     private func advance() {
-        session.advance()
-        enteredAnswer = ""
+        guard
+            !isCardTransitioning,
+            session.canAdvance,
+            let outcome = session.outcome
+        else {
+            return
+        }
 
-        guard !session.isCompleted else { return }
+        guard !reduceMotion else {
+            completeCardTransition()
+            return
+        }
 
-        isAnswerFocused = true
+        let direction = exitDirection(for: outcome)
+
+        withAnimation(.easeIn(duration: Constants.cardTransitionDuration)) {
+            isCardTransitioning = true
+            cardOffset = direction * Constants.cardExitOffset
+            cardRotation = direction * Constants.cardExitRotation
+        } completion: {
+            completeCardTransition()
+        }
     }
 
     private func undoLastReview() {
         do {
             try session.undo(modelContext: modelContext)
             enteredAnswer = ""
+            cardOffset = 0
+            cardRotation = 0
+            isCardTransitioning = false
             isAnswerFocused = true
         } catch {
             assertionFailure("Failed to undo typed answer: \(error)")
         }
+    }
+
+
+    // MARK: - Transition
+    private func exitDirection(
+        for outcome: TypingAttemptOutcome
+    ) -> CGFloat {
+        switch outcome {
+        case .correct(_):
+            1
+
+        case .incorrect(_), .revealed(_):
+            -1
+        }
+    }
+
+    private func completeCardTransition() {
+        var transaction = Transaction()
+        transaction.disablesAnimations = true
+
+        withTransaction(transaction) {
+            session.advance()
+            enteredAnswer = ""
+            cardOffset = 0
+            cardRotation = 0
+            isCardTransitioning = false
+        }
+
+        guard !session.isCompleted else { return }
+
+        isAnswerFocused = true
     }
     
 }
