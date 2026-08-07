@@ -34,6 +34,7 @@ struct TypingAnswerComposer: View {
     let canAdvance: Bool
     let isFocused: FocusState<Bool>.Binding
     let onSubmit: () -> Void
+    let onRetry: () -> Void
     let onAdvance: () -> Void
 
     private var canSubmit: Bool {
@@ -103,6 +104,24 @@ struct TypingAnswerComposer: View {
                     .autocorrectionDisabled()
                     .submitLabel(.done)
                     .onSubmit(submitIfPossible)
+
+                if case .incorrect = outcome {
+                    Button(action: onRetry) {
+                        Image(systemName: "arrow.uturn.backward")
+                            .font(.headline.bold())
+                            .foregroundStyle(Color.accentColor)
+                            .frame(
+                                width: Constants.buttonSize,
+                                height: Constants.buttonSize
+                            )
+                            .background(
+                                Color.accentColor.opacity(0.12),
+                                in: RoundedRectangle(
+                                    cornerRadius: Constants.buttonCornerRadius
+                                )
+                            )
+                    }
+                }
 
                 Button(action: performPrimaryAction) {
                     Image(systemName: actionSystemImage)
@@ -205,6 +224,7 @@ private struct TypingAnswerComposerPreview: View {
             canAdvance: true,
             isFocused: $isFocused,
             onSubmit: {},
+            onRetry: {},
             onAdvance: {}
         )
         .padding()

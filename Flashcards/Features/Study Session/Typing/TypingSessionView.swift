@@ -35,13 +35,6 @@ struct TypingSessionView: View {
 
     @FocusState private var isAnswerFocused: Bool
 
-    private var undoAction: (() -> Void)? {
-        guard session.canUndo else { return nil }
-
-        return undoLastReview
-    }
-    
-    
     // MARK: - Initialization
     init(
         cards: [PracticeSessionCard],
@@ -89,8 +82,7 @@ struct TypingSessionView: View {
 
     private var completionContent: some View {
         SessionResultView(
-            summary: session.summary,
-            onUndo: undoAction
+            summary: session.summary
         )
     }
 
@@ -147,6 +139,7 @@ struct TypingSessionView: View {
                     canAdvance: session.canAdvance && !isCardTransitioning,
                     isFocused: $isAnswerFocused,
                     onSubmit: submitAnswer,
+                    onRetry: retryAnswer,
                     onAdvance: advance
                 )
             }
@@ -194,29 +187,19 @@ struct TypingSessionView: View {
             return
         }
 
-        do {
-            try session.revealAnswer(
-                settings: settings.repetition,
-                modelContext: modelContext
-            )
-            enteredAnswer = expectedAnswer
-            isAnswerFocused = false
-        } catch {
-            assertionFailure("Failed to reveal answer: \(error)")
-        }
+        session.revealAnswer()
+        enteredAnswer = expectedAnswer
+        isAnswerFocused = false
     }
 
     private func submitAnswer() {
-        do {
-            try session.submitAnswer(
-                enteredAnswer,
-                settings: settings.repetition,
-                modelContext: modelContext
-            )
-            isAnswerFocused = false
-        } catch {
-            assertionFailure("Failed to submit answer: \(error)")
-        }
+        session.submitAnswer(enteredAnswer)
+        isAnswerFocused = false
+    }
+
+    private func retryAnswer() {
+        session.retryAnswer()
+        isAnswerFocused = true
     }
 
     private func advance() {
@@ -243,25 +226,10 @@ struct TypingSessionView: View {
             completeCardTransition()
         }
     }
-
-    private func undoLastReview() {
-        do {
-            try session.undo(modelContext: modelContext)
-            enteredAnswer = ""
-            cardOffset = 0
-            cardRotation = 0
-            isCardTransitioning = false
-            isAnswerFocused = true
-        } catch {
-            assertionFailure("Failed to undo typed answer: \(error)")
-        }
-    }
-
+    
 
     // MARK: - Transition
-    private func exitDirection(
-        for outcome: TypingAttemptOutcome
-    ) -> CGFloat {
+    private func exitDirection(for outcome: TypingAttemptOutcome) -> CGFloat {
         switch outcome {
         case .correct(_):
             1
@@ -274,15 +242,26 @@ struct TypingSessionView: View {
     private func completeCardTransition() {
         var transaction = Transaction()
         transaction.disablesAnimations = true
+        var didAdvance = false
 
         withTransaction(transaction) {
-            session.advance()
-            enteredAnswer = ""
+            do {
+                try session.advance(
+                    settings: settings.repetition,
+                    modelContext: modelContext
+                )
+                enteredAnswer = ""
+                didAdvance = true
+            } catch {
+                assertionFailure("Failed to save typed answer: \(error)")
+            }
+
             cardOffset = 0
             cardRotation = 0
             isCardTransitioning = false
         }
 
+        guard didAdvance else { return }
         guard !session.isCompleted else { return }
 
         isAnswerFocused = true

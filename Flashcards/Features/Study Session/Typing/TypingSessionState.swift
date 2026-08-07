@@ -19,14 +19,6 @@ final class TypingSessionState {
         var revealed = 0
     }
 
-    private struct ReviewHistoryEntry {
-        let cardIndex: Int
-        let progressSnapshot: CardProgressSnapshot?
-        let outcome: TypingAttemptOutcome
-        let reviewResult: ReviewResult
-    }
-    
-    
     // MARK: - Properties
     let cards: [PracticeSessionCard]
     let progressPolicy: SessionProgressPolicy
@@ -35,7 +27,7 @@ final class TypingSessionState {
     private(set) var outcome: TypingAttemptOutcome?
     private(set) var isCompleted = false
 
-    private var reviewHistory: [ReviewHistoryEntry] = []
+    private var reviewHistory: [TypingAttemptOutcome] = []
 
 
     var currentCard: PracticeSessionCard? {
@@ -77,13 +69,15 @@ final class TypingSessionState {
         outcome != nil && !isCompleted
     }
 
-    var canUndo: Bool {
-        !reviewHistory.isEmpty
+    var canRetryAnswer: Bool {
+        guard case .incorrect = outcome else { return false }
+
+        return !isCompleted
     }
 
     var answerCounts: AnswerCounts {
-        reviewHistory.reduce(into: AnswerCounts()) { counts, entry in
-            switch entry.outcome {
+        reviewHistory.reduce(into: AnswerCounts()) { counts, outcome in
+            switch outcome {
             case .correct(_):
                 counts.correct += 1
 
@@ -120,11 +114,7 @@ final class TypingSessionState {
 
 
     // MARK: - Public API
-    func submitAnswer(
-        _ enteredAnswer: String,
-        settings: RepetitionSettings,
-        modelContext: ModelContext
-    ) throws {
+    func submitAnswer(_ enteredAnswer: String) {
         guard let currentCard, canSubmitAnswer else { return }
 
         let evaluation = TextAnswerEvaluator.evaluate(
@@ -134,67 +124,42 @@ final class TypingSessionState {
         let outcome: TypingAttemptOutcome = evaluation.isCorrect
             ? .correct(evaluation)
             : .incorrect(evaluation)
-        let reviewResult: ReviewResult = evaluation.isCorrect ? .good : .again
+        self.outcome = outcome
+    }
 
-        try recordAttempt(
-            outcome,
-            reviewResult: reviewResult,
-            settings: settings,
-            modelContext: modelContext
+    func revealAnswer() {
+        guard let currentCard, canRevealAnswer else { return }
+
+        outcome = .revealed(
+            expectedAnswer: currentCard.expectedTextAnswer
         )
     }
 
-    func revealAnswer(
+    func retryAnswer() {
+        guard canRetryAnswer else { return }
+
+        outcome = nil
+    }
+
+    func advance(
         settings: RepetitionSettings,
         modelContext: ModelContext
     ) throws {
-        guard let currentCard, canRevealAnswer else { return }
+        guard let outcome, canAdvance else { return }
 
         try recordAttempt(
-            .revealed(expectedAnswer: currentCard.expectedTextAnswer),
-            reviewResult: .again,
+            outcome,
+            reviewResult: reviewResult(for: outcome),
             settings: settings,
             modelContext: modelContext
         )
-    }
-
-    func advance() {
-        guard canAdvance else { return }
 
         if currentIndex < cards.count - 1 {
             currentIndex += 1
-            outcome = nil
+            self.outcome = nil
         } else {
             isCompleted = true
         }
-    }
-
-    func undo(modelContext: ModelContext) throws {
-        guard
-            let historyEntry = reviewHistory.last,
-            cards.indices.contains(historyEntry.cardIndex)
-        else {
-            return
-        }
-
-        if let progressSnapshot = historyEntry.progressSnapshot {
-            let progress = cards[historyEntry.cardIndex].card.progress
-            let reviewedSnapshot = progress.makeSnapshot()
-
-            progress.restore(from: progressSnapshot)
-
-            do {
-                try modelContext.save()
-            } catch {
-                progress.restore(from: reviewedSnapshot)
-                throw error
-            }
-        }
-
-        reviewHistory.removeLast()
-        currentIndex = historyEntry.cardIndex
-        outcome = nil
-        isCompleted = false
     }
 
 
@@ -209,14 +174,9 @@ final class TypingSessionState {
 
         let progress = currentCard.card.progress
         let updatesProgress = shouldUpdateProgress(for: reviewResult)
-        let historyEntry = ReviewHistoryEntry(
-            cardIndex: currentIndex,
-            progressSnapshot: updatesProgress ? progress.makeSnapshot() : nil,
-            outcome: outcome,
-            reviewResult: reviewResult
-        )
+        let progressSnapshot = updatesProgress ? progress.makeSnapshot() : nil
 
-        if let progressSnapshot = historyEntry.progressSnapshot {
+        if let progressSnapshot {
             ReviewScheduler().apply(
                 reviewResult,
                 to: progress,
@@ -231,8 +191,17 @@ final class TypingSessionState {
             }
         }
 
-        reviewHistory.append(historyEntry)
-        self.outcome = outcome
+        reviewHistory.append(outcome)
+    }
+
+    private func reviewResult(for outcome: TypingAttemptOutcome) -> ReviewResult {
+        switch outcome {
+        case .correct:
+            .good
+
+        case .incorrect, .revealed:
+            .again
+        }
     }
 
     private func shouldUpdateProgress(for result: ReviewResult) -> Bool {
