@@ -32,8 +32,16 @@ struct TypingSessionView: View {
     @State private var cardOffset: CGFloat = 0
     @State private var cardRotation = 0.0
     @State private var isCardTransitioning = false
+    @State private var nextSessionCards: [PracticeSessionCard] = []
 
     @FocusState private var isAnswerFocused: Bool
+
+    private var startNewSessionAction: (() -> Void)? {
+        guard !nextSessionCards.isEmpty else { return nil }
+
+        return { startNewSession() }
+    }
+    
 
     // MARK: - Initialization
     init(
@@ -82,8 +90,12 @@ struct TypingSessionView: View {
 
     private var completionContent: some View {
         SessionResultView(
-            summary: session.summary
+            summary: session.summary,
+            onStartNewSession: startNewSessionAction
         )
+        .task {
+            prepareNextSession()
+        }
     }
 
     private func sessionContent(
@@ -224,6 +236,39 @@ struct TypingSessionView: View {
             cardRotation = direction * Constants.cardExitRotation
         } completion: {
             completeCardTransition()
+        }
+    }
+
+
+    // MARK: - Session Actions
+    private func startNewSession() {
+        guard !nextSessionCards.isEmpty else { return }
+
+        session = TypingSessionState(
+            cards: nextSessionCards,
+            progressPolicy: .scheduledReview
+        )
+        enteredAnswer = ""
+        cardOffset = 0
+        cardRotation = 0
+        isCardTransitioning = false
+        nextSessionCards = []
+        isAnswerFocused = true
+    }
+
+    private func prepareNextSession() {
+        do {
+            nextSessionCards = try PracticeSessionProvider().readySessionCards(
+                for: .typing,
+                settings: settings.practiceModes,
+                repeatMastered: settings.repeatLearned,
+                modelContext: modelContext
+            )
+        } catch {
+            nextSessionCards = []
+            assertionFailure(
+                "Failed to fetch cards for the next typing session: \(error)"
+            )
         }
     }
     
