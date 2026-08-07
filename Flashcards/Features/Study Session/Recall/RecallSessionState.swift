@@ -92,7 +92,8 @@ final class RecallSessionState {
             totalItemCount: reviewHistory.count,
             successfulItemCount: counts.successful,
             unsuccessfulItemCount: counts.unsuccessful,
-            ungradedItemCount: counts.ungraded
+            ungradedItemCount: counts.ungraded,
+            accuracyItemCount: counts.successful + counts.unsuccessful
         )
     }
 

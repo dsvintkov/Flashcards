@@ -151,7 +151,8 @@ struct SessionResultView: View {
         totalItemCount: 23,
         successfulItemCount: 17,
         unsuccessfulItemCount: 4,
-        ungradedItemCount: 2
+        ungradedItemCount: 2,
+        accuracyItemCount: 21
     )
     
     SessionResultView(

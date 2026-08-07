@@ -31,6 +31,7 @@ private struct SessionResultMetricConfiguration {
     let ungradedTitle: LocalizedStringKey
     let unsuccessfulTone: SessionResultMetricTone
     let ungradedTone: SessionResultMetricTone
+    let includesUngradedInAccuracy: Bool
 }
 
 
@@ -45,7 +46,8 @@ private extension PracticeMode {
                 unsuccessfulTitle: "Review Again",
                 ungradedTitle: "Stopped Reviewing",
                 unsuccessfulTone: .warning,
-                ungradedTone: .neutral
+                ungradedTone: .neutral,
+                includesUngradedInAccuracy: false
             )
 
         case .typing:
@@ -54,7 +56,8 @@ private extension PracticeMode {
                 unsuccessfulTitle: "Incorrect",
                 ungradedTitle: "Revealed",
                 unsuccessfulTone: .negative,
-                ungradedTone: .warning
+                ungradedTone: .warning,
+                includesUngradedInAccuracy: true
             )
 
         case .multipleChoice:
@@ -63,7 +66,8 @@ private extension PracticeMode {
                 unsuccessfulTitle: "Incorrect",
                 ungradedTitle: "Skipped",
                 unsuccessfulTone: .negative,
-                ungradedTone: .neutral
+                ungradedTone: .neutral,
+                includesUngradedInAccuracy: false
             )
 
         case .matching:
@@ -72,7 +76,8 @@ private extension PracticeMode {
                 unsuccessfulTitle: "Mistakes",
                 ungradedTitle: "Skipped",
                 unsuccessfulTone: .negative,
-                ungradedTone: .neutral
+                ungradedTone: .neutral,
+                includesUngradedInAccuracy: false
             )
         }
     }
@@ -106,6 +111,14 @@ extension SessionSummary {
                 tone: configuration.ungradedTone
             )
         ]
+    }
+
+    var accuracyMetrics: [SessionResultMetric] {
+        let configuration = mode.resultMetricConfiguration
+
+        return resultMetrics.filter { metric in
+            metric.kind != .ungraded || configuration.includesUngradedInAccuracy
+        }
     }
     
 }

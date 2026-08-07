@@ -98,7 +98,8 @@ final class TypingSessionState {
             totalItemCount: reviewHistory.count,
             successfulItemCount: counts.correct,
             unsuccessfulItemCount: counts.incorrect,
-            ungradedItemCount: counts.revealed
+            ungradedItemCount: counts.revealed,
+            accuracyItemCount: reviewHistory.count
         )
     }
 

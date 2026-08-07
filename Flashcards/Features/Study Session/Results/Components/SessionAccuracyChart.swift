@@ -30,7 +30,7 @@ struct SessionAccuracyChart: View {
     let summary: SessionSummary
 
     private var segments: [Segment] {
-        let metrics = summary.resultMetrics
+        let metrics = summary.accuracyMetrics
         let totalCount = metrics.reduce(0) { result, metric in
             result + max(0, metric.count)
         }
@@ -101,7 +101,8 @@ struct SessionAccuracyChart: View {
             totalItemCount: 14,
             successfulItemCount: 11,
             unsuccessfulItemCount: 2,
-            ungradedItemCount: 1
+            ungradedItemCount: 1,
+            accuracyItemCount: 13
         )
     )
     .frame(width: 180, height: 180)
