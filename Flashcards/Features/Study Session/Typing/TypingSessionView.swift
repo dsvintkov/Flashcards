@@ -41,6 +41,12 @@ struct TypingSessionView: View {
 
         return { startNewSession() }
     }
+
+    private var retryMissedCardsAction: (() -> Void)? {
+        guard !session.missedCards.isEmpty else { return nil }
+
+        return { retryMissedCards() }
+    }
     
 
     // MARK: - Initialization
@@ -91,7 +97,9 @@ struct TypingSessionView: View {
     private var completionContent: some View {
         SessionResultView(
             summary: session.summary,
-            onStartNewSession: startNewSessionAction
+            onStartNewSession: startNewSessionAction,
+            repeatSessionTitle: "Retry Missed Cards",
+            onRepeatSession: retryMissedCardsAction
         )
         .task {
             prepareNextSession()
@@ -242,11 +250,27 @@ struct TypingSessionView: View {
 
     // MARK: - Session Actions
     private func startNewSession() {
-        guard !nextSessionCards.isEmpty else { return }
+        beginSession(with: nextSessionCards)
+    }
+
+    private func retryMissedCards() {
+        let missedCards = session.missedCards.shuffled()
+
+        beginSession(
+            with: missedCards,
+            progressPolicy: .practiceOnly
+        )
+    }
+
+    private func beginSession(
+        with cards: [PracticeSessionCard],
+        progressPolicy: SessionProgressPolicy = .scheduledReview
+    ) {
+        guard !cards.isEmpty else { return }
 
         session = TypingSessionState(
-            cards: nextSessionCards,
-            progressPolicy: .scheduledReview
+            cards: cards,
+            progressPolicy: progressPolicy
         )
         enteredAnswer = ""
         cardOffset = 0

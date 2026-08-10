@@ -26,6 +26,7 @@ struct SessionResultView: View {
 
     let onUndo: (() -> Void)?
     let onStartNewSession: (() -> Void)?
+    let repeatSessionTitle: LocalizedStringKey
     let onRepeatSession: (() -> Void)?
     
     
@@ -34,11 +35,13 @@ struct SessionResultView: View {
         summary: SessionSummary,
         onUndo: (() -> Void)? = nil,
         onStartNewSession: (() -> Void)? = nil,
+        repeatSessionTitle: LocalizedStringKey = "Repeat This Session",
         onRepeatSession: (() -> Void)? = nil
     ) {
         self.summary = summary
         self.onUndo = onUndo
         self.onStartNewSession = onStartNewSession
+        self.repeatSessionTitle = repeatSessionTitle
         self.onRepeatSession = onRepeatSession
     }
     
@@ -123,7 +126,7 @@ struct SessionResultView: View {
                     if let onRepeatSession {
                         Button(action: onRepeatSession) {
                             Label(
-                                "Repeat This Session",
+                                repeatSessionTitle,
                                 systemImage: "arrow.clockwise"
                             )
                             .frame(maxWidth: .infinity)

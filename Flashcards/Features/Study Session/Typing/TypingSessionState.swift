@@ -19,6 +19,11 @@ final class TypingSessionState {
         var revealed = 0
     }
 
+    private struct ReviewHistoryEntry {
+        let card: PracticeSessionCard
+        let outcome: TypingAttemptOutcome
+    }
+
     // MARK: - Properties
     let cards: [PracticeSessionCard]
     let progressPolicy: SessionProgressPolicy
@@ -27,7 +32,7 @@ final class TypingSessionState {
     private(set) var outcome: TypingAttemptOutcome?
     private(set) var isCompleted = false
 
-    private var reviewHistory: [TypingAttemptOutcome] = []
+    private var reviewHistory: [ReviewHistoryEntry] = []
 
 
     var currentCard: PracticeSessionCard? {
@@ -75,9 +80,21 @@ final class TypingSessionState {
         return !isCompleted
     }
 
+    var missedCards: [PracticeSessionCard] {
+        reviewHistory.compactMap { entry in
+            switch entry.outcome {
+            case .incorrect, .revealed:
+                entry.card
+
+            case .correct:
+                nil
+            }
+        }
+    }
+
     var answerCounts: AnswerCounts {
-        reviewHistory.reduce(into: AnswerCounts()) { counts, outcome in
-            switch outcome {
+        reviewHistory.reduce(into: AnswerCounts()) { counts, entry in
+            switch entry.outcome {
             case .correct(_):
                 counts.correct += 1
 
@@ -192,7 +209,12 @@ final class TypingSessionState {
             }
         }
 
-        reviewHistory.append(outcome)
+        reviewHistory.append(
+            ReviewHistoryEntry(
+                card: currentCard,
+                outcome: outcome
+            )
+        )
     }
 
     private func reviewResult(for outcome: TypingAttemptOutcome) -> ReviewResult {
