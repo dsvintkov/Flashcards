@@ -15,10 +15,16 @@ struct MultipleChoiceSessionView: View {
         static let horizontalPadding: CGFloat = 20
         static let contentSpacing: CGFloat = 20
         static let optionSpacing: CGFloat = 11
+        
+        static let correctAnswerDelay: UInt64 = 900_000_000
+        static let incorrectAnswerDelay: UInt64 = 1_800_000_000
+        static let questionTransitionDuration = 0.28
     }
 
 
     // MARK: - Properties
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    
     @State private var questions: [MultipleChoiceQuestion]
     @State private var currentIndex = 0
     @State private var selectedOptionID: UUID?
@@ -89,12 +95,22 @@ struct MultipleChoiceSessionView: View {
                 .frame(maxWidth: .infinity)
 
             ScrollView {
-                questionContent(for: question)
-                    .padding(.horizontal, Constants.horizontalPadding)
-                    .padding(.vertical, 28)
+                ZStack(alignment: .top) {
+                    questionContent(for: question)
+                        .padding(.horizontal, Constants.horizontalPadding)
+                        .padding(.vertical, 28)
+                        .id(question.id)
+                        .transition(questionTransition)
+                }
+                .frame(maxWidth: .infinity)
             }
             .scrollIndicators(.hidden)
             .scrollBounceBehavior(.basedOnSize)
+        }
+        .task(id: isAnswerRevealed) {
+            guard isAnswerRevealed else { return }
+
+            await advanceAfterFeedback(for: question)
         }
     }
 
@@ -128,18 +144,13 @@ struct MultipleChoiceSessionView: View {
                 }
             }
 
-            if isAnswerRevealed {
-                Button(action: showNextQuestion) {
-                    Label("Next", systemImage: "arrow.right")
-                        .frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.borderedProminent)
-            } else {
-                Button("I don’t know", action: revealAnswer)
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(.secondary)
-                    .padding(.vertical, 8)
-            }
+            Button("I don’t know", action: revealAnswer)
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(.secondary)
+                .padding(.vertical, 8)
+                .opacity(isAnswerRevealed ? 0 : 1)
+                .disabled(isAnswerRevealed)
+                .accessibilityHidden(isAnswerRevealed)
         }
     }
 
@@ -157,6 +168,15 @@ struct MultipleChoiceSessionView: View {
         }
     }
 
+    private var questionTransition: AnyTransition {
+        guard !reduceMotion else { return .identity }
+
+        return .asymmetric(
+            insertion: .move(edge: .trailing).combined(with: .opacity),
+            removal: .move(edge: .leading).combined(with: .opacity)
+        )
+    }
+
 
     // MARK: - Temporary UI Actions
     private func select(_ option: MultipleChoiceOption) {
@@ -171,6 +191,37 @@ struct MultipleChoiceSessionView: View {
 
         selectedOptionID = nil
         isAnswerRevealed = true
+    }
+
+    private func advanceAfterFeedback(
+        for question: MultipleChoiceQuestion
+    ) async {
+        let isCorrect = selectedOptionID == question.correctOptionID
+        let delay = isCorrect
+            ? Constants.correctAnswerDelay
+            : Constants.incorrectAnswerDelay
+
+        do {
+            try await Task.sleep(nanoseconds: delay)
+        } catch {
+            return
+        }
+
+        guard
+            !Task.isCancelled,
+            isAnswerRevealed,
+            currentQuestion?.id == question.id
+        else { return }
+
+        if reduceMotion {
+            showNextQuestion()
+        } else {
+            withAnimation(
+                .easeInOut(duration: Constants.questionTransitionDuration)
+            ) {
+                showNextQuestion()
+            }
+        }
     }
 
     private func showNextQuestion() {
