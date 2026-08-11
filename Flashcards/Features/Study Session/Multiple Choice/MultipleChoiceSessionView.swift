@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct MultipleChoiceSessionView: View {
 
@@ -23,23 +24,23 @@ struct MultipleChoiceSessionView: View {
 
 
     // MARK: - Properties
+    @Environment(AppSettingsStore.self) private var settings
+    @Environment(\.modelContext) private var modelContext
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     
-    @State private var questions: [MultipleChoiceQuestion]
-    @State private var currentIndex = 0
-    @State private var selectedOptionID: UUID?
-    @State private var isAnswerRevealed = false
+    @State private var session: MultipleChoiceSessionState
+    @State private var nextSessionCards: [PracticeSessionCard] = []
 
-    private var currentQuestion: MultipleChoiceQuestion? {
-        guard questions.indices.contains(currentIndex) else { return nil }
+    private var startNewSessionAction: (() -> Void)? {
+        guard !nextSessionCards.isEmpty else { return nil }
 
-        return questions[currentIndex]
+        return { startNewSession() }
     }
 
-    private var progress: Double {
-        guard !questions.isEmpty else { return 0 }
+    private var retryMissedCardsAction: (() -> Void)? {
+        guard !session.missedCards.isEmpty else { return nil }
 
-        return Double(currentIndex + 1) / Double(questions.count)
+        return { retryMissedCards() }
     }
 
 
@@ -47,13 +48,15 @@ struct MultipleChoiceSessionView: View {
     init(
         cards: [PracticeSessionCard],
         optionPool: [Card],
-        optionCount: Int
+        optionCount: Int,
+        progressPolicy: SessionProgressPolicy = .scheduledReview
     ) {
-        _questions = State(
-            initialValue: MultipleChoiceQuestionFactory.makeQuestions(
-                from: cards,
+        _session = State(
+            initialValue: MultipleChoiceSessionState(
+                cards: cards,
                 optionPool: optionPool,
-                optionCount: optionCount
+                optionCount: optionCount,
+                progressPolicy: progressPolicy
             )
         )
     }
@@ -62,16 +65,20 @@ struct MultipleChoiceSessionView: View {
     // MARK: - Body
     var body: some View {
         Group {
-            if questions.isEmpty {
+            if session.questions.isEmpty {
                 emptyContent
-            } else if let currentQuestion {
+            } else if session.isCompleted {
+                completionContent
+            } else if let currentQuestion = session.currentQuestion {
                 studyContent(for: currentQuestion)
             }
         }
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .principal) {
-                Text("\(currentIndex + 1) / \(questions.count)")
+                Text(
+                    "\(session.displayedQuestionNumber) / \(session.questions.count)"
+                )
                     .font(.headline)
             }
         }
@@ -86,11 +93,23 @@ struct MultipleChoiceSessionView: View {
         )
     }
 
+    private var completionContent: some View {
+        SessionResultView(
+            summary: session.summary,
+            onStartNewSession: startNewSessionAction,
+            repeatSessionTitle: "Retry Missed Questions",
+            onRepeatSession: retryMissedCardsAction
+        )
+        .task {
+            prepareNextSession()
+        }
+    }
+
     private func studyContent(
         for question: MultipleChoiceQuestion
     ) -> some View {
         VStack(spacing: 0) {
-            ProgressView(value: progress)
+            ProgressView(value: session.progress)
                 .progressViewStyle(.linear)
                 .frame(maxWidth: .infinity)
 
@@ -107,8 +126,8 @@ struct MultipleChoiceSessionView: View {
             .scrollIndicators(.hidden)
             .scrollBounceBehavior(.basedOnSize)
         }
-        .task(id: isAnswerRevealed) {
-            guard isAnswerRevealed else { return }
+        .task(id: session.outcome) {
+            guard session.outcome != nil else { return }
 
             await advanceAfterFeedback(for: question)
         }
@@ -135,8 +154,8 @@ struct MultipleChoiceSessionView: View {
                     MultipleChoiceOptionRow(
                         option: option,
                         index: index,
-                        selectedOptionID: selectedOptionID,
-                        correctOptionID: isAnswerRevealed
+                        selectedOptionID: session.selectedOptionID,
+                        correctOptionID: session.isAnswerRevealed
                             ? question.correctOptionID
                             : nil,
                         onSelect: { select(option) }
@@ -148,9 +167,9 @@ struct MultipleChoiceSessionView: View {
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(.secondary)
                 .padding(.vertical, 8)
-                .opacity(isAnswerRevealed ? 0 : 1)
-                .disabled(isAnswerRevealed)
-                .accessibilityHidden(isAnswerRevealed)
+                .opacity(session.isAnswerRevealed ? 0 : 1)
+                .disabled(!session.canAnswer)
+                .accessibilityHidden(session.isAnswerRevealed)
         }
     }
 
@@ -178,26 +197,21 @@ struct MultipleChoiceSessionView: View {
     }
 
 
-    // MARK: - Temporary UI Actions
+    // MARK: - Actions
     private func select(_ option: MultipleChoiceOption) {
-        guard !isAnswerRevealed else { return }
-
-        selectedOptionID = option.id
-        isAnswerRevealed = true
+        session.selectOption(id: option.id)
     }
 
     private func revealAnswer() {
-        guard !isAnswerRevealed else { return }
-
-        selectedOptionID = nil
-        isAnswerRevealed = true
+        session.revealAnswer()
     }
 
     private func advanceAfterFeedback(
         for question: MultipleChoiceQuestion
     ) async {
-        let isCorrect = selectedOptionID == question.correctOptionID
-        let delay = isCorrect
+        guard let outcome = session.outcome else { return }
+
+        let delay: UInt64 = outcome == .correct
             ? Constants.correctAnswerDelay
             : Constants.incorrectAnswerDelay
 
@@ -209,27 +223,78 @@ struct MultipleChoiceSessionView: View {
 
         guard
             !Task.isCancelled,
-            isAnswerRevealed,
-            currentQuestion?.id == question.id
+            session.outcome == outcome,
+            session.currentQuestion?.id == question.id
         else { return }
 
         if reduceMotion {
-            showNextQuestion()
+            completeQuestion()
         } else {
             withAnimation(
                 .easeInOut(duration: Constants.questionTransitionDuration)
             ) {
-                showNextQuestion()
+                completeQuestion()
             }
         }
     }
 
-    private func showNextQuestion() {
-        guard !questions.isEmpty else { return }
+    private func completeQuestion() {
+        do {
+            try session.advance(
+                settings: settings.repetition,
+                modelContext: modelContext
+            )
+        } catch {
+            assertionFailure("Failed to save multiple-choice answer: \(error)")
+        }
+    }
 
-        currentIndex = (currentIndex + 1) % questions.count
-        selectedOptionID = nil
-        isAnswerRevealed = false
+
+    // MARK: - Session Actions
+    private func startNewSession() {
+        beginSession(with: nextSessionCards)
+    }
+
+    private func retryMissedCards() {
+        beginSession(
+            with: session.missedCards.shuffled(),
+            optionPool: session.optionPool,
+            progressPolicy: .practiceOnly
+        )
+    }
+
+    private func beginSession(
+        with cards: [PracticeSessionCard],
+        optionPool: [Card]? = nil,
+        progressPolicy: SessionProgressPolicy = .scheduledReview
+    ) {
+        guard !cards.isEmpty else { return }
+
+        let resolvedOptionPool = optionPool ?? cards.map(\.card)
+
+        session = MultipleChoiceSessionState(
+            cards: cards,
+            optionPool: resolvedOptionPool,
+            optionCount: session.optionCount,
+            progressPolicy: progressPolicy
+        )
+        nextSessionCards = []
+    }
+
+    private func prepareNextSession() {
+        do {
+            nextSessionCards = try PracticeSessionProvider().readySessionCards(
+                for: .multipleChoice,
+                settings: settings.practiceModes,
+                repeatMastered: settings.repeatLearned,
+                modelContext: modelContext
+            )
+        } catch {
+            nextSessionCards = []
+            assertionFailure(
+                "Failed to fetch cards for the next multiple-choice session: \(error)"
+            )
+        }
     }
     
 }
@@ -253,4 +318,6 @@ struct MultipleChoiceSessionView: View {
             optionCount: 4
         )
     }
+    .environment(AppSettingsStore())
+    .modelContainer(PreviewSampleData.shared.modelContainer)
 }

@@ -64,10 +64,10 @@ private extension PracticeMode {
             SessionResultMetricConfiguration(
                 successfulTitle: "Correct",
                 unsuccessfulTitle: "Incorrect",
-                ungradedTitle: "Skipped",
+                ungradedTitle: "Revealed",
                 unsuccessfulTone: .negative,
-                ungradedTone: .neutral,
-                includesUngradedInAccuracy: false
+                ungradedTone: .warning,
+                includesUngradedInAccuracy: true
             )
 
         case .matching:
