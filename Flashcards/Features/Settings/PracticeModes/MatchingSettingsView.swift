@@ -22,7 +22,7 @@ struct MatchingSettingsView: View {
             
             Group {
                 IntegerSettingStepper(
-                    title: "Cards",
+                    title: "Pairs per session",
                     rules: Rules.cardsPerSession,
                     value: $settings.practiceModes.matching.cardsPerSession
                 )

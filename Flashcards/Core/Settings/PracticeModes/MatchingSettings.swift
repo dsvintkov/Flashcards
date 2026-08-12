@@ -24,9 +24,9 @@ extension MatchingSettings {
         )
         
         static let pairsPerRound = IntSettingRules(
-            range: 4...6,
+            range: 3...5,
             step: 1,
-            defaultValue: 6
+            defaultValue: 4
         )
     }
 }

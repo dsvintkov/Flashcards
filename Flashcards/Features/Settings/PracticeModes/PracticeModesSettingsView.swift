@@ -45,8 +45,8 @@ struct PracticeModesSettingsView: View {
                         systemImage: "square.grid.2x2",
                         isEnabled: settings.practiceModes.matching.isEnabled,
                         summary: """
-                                \(settings.practiceModes.matching.cardsPerSession) cards · \
-                                \(settings.practiceModes.matching.pairsPerRound) pairs
+                                \(settings.practiceModes.matching.cardsPerSession) pairs · \
+                                \(settings.practiceModes.matching.pairsPerRound) per round
                                 """
                     )
                 }

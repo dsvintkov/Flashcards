@@ -86,6 +86,9 @@
 		AA1000070000000000000007 /* MultipleChoiceOptionRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA1000080000000000000008 /* MultipleChoiceOptionRow.swift */; };
 		AA10000B000000000000000B /* MultipleChoicePromptCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA10000C000000000000000C /* MultipleChoicePromptCard.swift */; };
 		AA10000D000000000000000D /* MultipleChoiceSessionState.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA10000E000000000000000E /* MultipleChoiceSessionState.swift */; };
+		AC1000010000000000000001 /* MatchingSessionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC1000020000000000000002 /* MatchingSessionView.swift */; };
+		AC1000030000000000000003 /* MatchingRound.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC1000040000000000000004 /* MatchingRound.swift */; };
+		AC1000050000000000000005 /* MatchingTileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC1000060000000000000006 /* MatchingTileView.swift */; };
 		B30000010000000000000001 /* SessionResultPresentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = B30000020000000000000002 /* SessionResultPresentation.swift */; };
 		B40000010000000000000001 /* SessionAccuracyChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = B40000020000000000000002 /* SessionAccuracyChart.swift */; };
 		B50000010000000000000001 /* PracticeSessionProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = B50000020000000000000002 /* PracticeSessionProvider.swift */; };
@@ -184,6 +187,9 @@
 		AA1000080000000000000008 /* MultipleChoiceOptionRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultipleChoiceOptionRow.swift; sourceTree = "<group>"; };
 		AA10000C000000000000000C /* MultipleChoicePromptCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultipleChoicePromptCard.swift; sourceTree = "<group>"; };
 		AA10000E000000000000000E /* MultipleChoiceSessionState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultipleChoiceSessionState.swift; sourceTree = "<group>"; };
+		AC1000020000000000000002 /* MatchingSessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatchingSessionView.swift; sourceTree = "<group>"; };
+		AC1000040000000000000004 /* MatchingRound.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatchingRound.swift; sourceTree = "<group>"; };
+		AC1000060000000000000006 /* MatchingTileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatchingTileView.swift; sourceTree = "<group>"; };
 		B30000020000000000000002 /* SessionResultPresentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionResultPresentation.swift; sourceTree = "<group>"; };
 		B40000020000000000000002 /* SessionAccuracyChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionAccuracyChart.swift; sourceTree = "<group>"; };
 		B50000020000000000000002 /* PracticeSessionProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeSessionProvider.swift; sourceTree = "<group>"; };
@@ -489,6 +495,7 @@
 				0058CDD9301B9F300058CE91 /* Recall */,
 				007E386B30235FF90081AB0A /* Typing */,
 				AA1000090000000000000009 /* Multiple Choice */,
+				AC1000070000000000000007 /* Matching */,
 				00C0D0DE30222EB5001C4574 /* Results */,
 				00E72CA43020C3C200441234 /* Shared */,
 			);
@@ -624,6 +631,24 @@
 			children = (
 				AA1000080000000000000008 /* MultipleChoiceOptionRow.swift */,
 				AA10000C000000000000000C /* MultipleChoicePromptCard.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		AC1000070000000000000007 /* Matching */ = {
+			isa = PBXGroup;
+			children = (
+				AC1000020000000000000002 /* MatchingSessionView.swift */,
+				AC1000040000000000000004 /* MatchingRound.swift */,
+				AC1000080000000000000008 /* Components */,
+			);
+			path = Matching;
+			sourceTree = "<group>";
+		};
+		AC1000080000000000000008 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				AC1000060000000000000006 /* MatchingTileView.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -821,6 +846,9 @@
 				AA1000070000000000000007 /* MultipleChoiceOptionRow.swift in Sources */,
 				AA10000B000000000000000B /* MultipleChoicePromptCard.swift in Sources */,
 				AA10000D000000000000000D /* MultipleChoiceSessionState.swift in Sources */,
+				AC1000010000000000000001 /* MatchingSessionView.swift in Sources */,
+				AC1000030000000000000003 /* MatchingRound.swift in Sources */,
+				AC1000050000000000000005 /* MatchingTileView.swift in Sources */,
 				D10000030000000000000003 /* FlowLayout.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

@@ -15,7 +15,7 @@ struct Main: View {
     @Query private var cards: [Card]
 
     @State private var sessionCards: [PracticeSessionCard] = []
-    @State private var selectedPracticeMode: PracticeMode = .multipleChoice
+    @State private var selectedPracticeMode: PracticeMode = .matching
     @State private var presentedPracticeMode: PracticeMode?
 
 
@@ -85,9 +85,10 @@ struct Main: View {
                 )
 
             case .matching:
-                ContentUnavailableView(
-                    "\(mode.title) is not implemented yet",
-                    systemImage: mode.systemImage
+                MatchingSessionView(
+                    cards: sessionCards,
+                    pairsPerRound:
+                        settings.practiceModes.matching.pairsPerRound
                 )
             }
         }
