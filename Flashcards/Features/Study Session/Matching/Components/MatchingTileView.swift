@@ -14,6 +14,7 @@ struct MatchingTileView: View {
         case selected
         case incorrect
         case matched
+        case removed
 
         var foregroundColor: Color {
             switch self {
@@ -23,7 +24,7 @@ struct MatchingTileView: View {
             case .selected:
                 .accentColor
 
-            case .matched:
+            case .matched, .removed:
                 .green
 
             case .incorrect:
@@ -36,7 +37,7 @@ struct MatchingTileView: View {
             case .neutral:
                 Color.secondary.opacity(0.22)
 
-            case .selected, .incorrect, .matched:
+            case .selected, .incorrect, .matched, .removed:
                 foregroundColor
             }
         }
@@ -49,7 +50,7 @@ struct MatchingTileView: View {
             case .selected:
                 Color.accentColor.opacity(0.12)
 
-            case .matched:
+            case .matched, .removed:
                 Color.green.opacity(0.14)
 
             case .incorrect:
@@ -69,6 +70,8 @@ struct MatchingTileView: View {
     // MARK: - Properties
     let tile: MatchingTile
     let appearance: Appearance
+    let shakeTrigger: Int
+    let reduceMotion: Bool
     let onSelect: () -> Void
 
 
@@ -92,7 +95,27 @@ struct MatchingTileView: View {
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .disabled(appearance == .matched)
+        .scaleEffect(appearance == .removed ? 0.05 : 1)
+        .opacity(appearance == .removed ? 0 : 1)
+        .disabled(appearance == .matched || appearance == .removed)
+        .keyframeAnimator(
+            initialValue: CGFloat.zero,
+            trigger: shakeTrigger
+        ) { content, horizontalOffset in
+            content.offset(
+                x: appearance == .incorrect && !reduceMotion
+                    ? horizontalOffset
+                    : 0
+            )
+        } keyframes: { _ in
+            KeyframeTrack {
+                CubicKeyframe(-7, duration: 0.07)
+                CubicKeyframe(6, duration: 0.07)
+                CubicKeyframe(-4, duration: 0.07)
+                CubicKeyframe(3, duration: 0.07)
+                CubicKeyframe(0, duration: 0.07)
+            }
+        }
     }
 
 }
@@ -108,6 +131,8 @@ struct MatchingTileView: View {
             side: .front
         ),
         appearance: .matched,
+        shakeTrigger: 0,
+        reduceMotion: false,
         onSelect: {}
     )
     .padding()
@@ -121,6 +146,8 @@ struct MatchingTileView: View {
             side: .front
         ),
         appearance: .incorrect,
+        shakeTrigger: 1,
+        reduceMotion: false,
         onSelect: {}
     )
     .padding()
@@ -134,6 +161,8 @@ struct MatchingTileView: View {
             side: .back
         ),
         appearance: .selected,
+        shakeTrigger: 0,
+        reduceMotion: false,
         onSelect: {}
     )
     .padding()
@@ -147,6 +176,8 @@ struct MatchingTileView: View {
             side: .front
         ),
         appearance: .neutral,
+        shakeTrigger: 0,
+        reduceMotion: false,
         onSelect: {}
     )
     .padding()

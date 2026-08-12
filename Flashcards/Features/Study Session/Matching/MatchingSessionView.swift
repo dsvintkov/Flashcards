@@ -9,19 +9,42 @@ import SwiftUI
 
 struct MatchingSessionView: View {
 
+    private enum MatchFeedback: Hashable {
+        case correct(pairID: UUID)
+        case incorrect(firstTileID: UUID, secondTileID: UUID)
+
+        func contains(tile: MatchingTile) -> Bool {
+            switch self {
+            case let .correct(pairID):
+                tile.pairID == pairID
+
+            case let .incorrect(firstTileID, secondTileID):
+                tile.id == firstTileID || tile.id == secondTileID
+            }
+        }
+    }
+
     // MARK: - Private Constants
     private enum Constants {
         static let horizontalPadding: CGFloat = 18
         static let gridSpacing: CGFloat = 12
+        static let correctFeedbackDelay: UInt64 = 500_000_000
+        static let incorrectFeedbackDelay: UInt64 = 650_000_000
+        static let completedRoundDelay: UInt64 = 600_000_000
+        static let removalAnimationDuration = 0.24
+        static let roundTransitionDuration = 0.28
     }
 
 
     // MARK: - Properties
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
     @State private var rounds: [MatchingRound]
     @State private var currentRoundIndex = 0
     @State private var selectedTileID: UUID?
-    @State private var incorrectTileIDs: Set<UUID> = []
+    @State private var feedback: MatchFeedback?
     @State private var matchedPairIDs: Set<UUID> = []
+    @State private var shakeTrigger = 0
     @State private var isCompleted = false
 
     private let columns = [
@@ -103,29 +126,25 @@ struct MatchingSessionView: View {
                             MatchingTileView(
                                 tile: tile,
                                 appearance: appearance(for: tile),
+                                shakeTrigger: shakeTrigger,
+                                reduceMotion: reduceMotion,
                                 onSelect: { select(tile) }
                             )
                         }
                     }
-
-                    if matchedPairIDs == round.pairIDs {
-                        Button(action: showNextRound) {
-                            Label(
-                                currentRoundIndex < rounds.count - 1
-                                    ? "Next Round"
-                                    : "Finish Preview",
-                                systemImage: "arrow.right"
-                            )
-                            .frame(maxWidth: .infinity)
-                        }
-                        .buttonStyle(.borderedProminent)
-                    }
                 }
                 .padding(.horizontal, Constants.horizontalPadding)
                 .padding(.vertical, 24)
+                .id(round.id)
+                .transition(roundTransition)
             }
             .scrollIndicators(.hidden)
             .scrollBounceBehavior(.basedOnSize)
+        }
+        .task(id: feedback) {
+            guard let feedback else { return }
+
+            await resolve(feedback, in: round)
         }
     }
 
@@ -155,11 +174,17 @@ struct MatchingSessionView: View {
         for tile: MatchingTile
     ) -> MatchingTileView.Appearance {
         if matchedPairIDs.contains(tile.pairID) {
-            return .matched
+            return .removed
         }
 
-        if incorrectTileIDs.contains(tile.id) {
-            return .incorrect
+        if let feedback, feedback.contains(tile: tile) {
+            switch feedback {
+            case .correct:
+                return .matched
+
+            case .incorrect:
+                return .incorrect
+            }
         }
 
         if selectedTileID == tile.id {
@@ -172,13 +197,10 @@ struct MatchingSessionView: View {
 
     // MARK: - Actions
     private func select(_ tile: MatchingTile) {
-        guard !matchedPairIDs.contains(tile.pairID) else {
-            return
-        }
-
-        if !incorrectTileIDs.isEmpty {
-            incorrectTileIDs = []
-            selectedTileID = tile.id
+        guard
+            feedback == nil,
+            !matchedPairIDs.contains(tile.pairID)
+        else {
             return
         }
 
@@ -199,24 +221,102 @@ struct MatchingSessionView: View {
             return
         }
 
+        self.selectedTileID = nil
+
         if selectedTile.pairID == tile.pairID {
-            matchedPairIDs.insert(tile.pairID)
-            self.selectedTileID = nil
+            feedback = .correct(pairID: tile.pairID)
         } else {
-            incorrectTileIDs = [selectedTile.id, tile.id]
-            self.selectedTileID = nil
+            shakeTrigger += 1
+            feedback = .incorrect(
+                firstTileID: selectedTile.id,
+                secondTileID: tile.id
+            )
+        }
+    }
+
+    private func resolve(
+        _ feedback: MatchFeedback,
+        in round: MatchingRound
+    ) async {
+        switch feedback {
+        case let .correct(pairID):
+            guard await wait(for: Constants.correctFeedbackDelay) else { return }
+            guard self.feedback == feedback else { return }
+
+            withOptionalAnimation(
+                .easeInOut(duration: Constants.removalAnimationDuration)
+            ) {
+                matchedPairIDs.insert(pairID)
+            }
+
+            if matchedPairIDs == round.pairIDs {
+                guard await wait(for: Constants.completedRoundDelay) else {
+                    return
+                }
+
+                showNextRound()
+            } else {
+                self.feedback = nil
+            }
+
+        case .incorrect:
+            guard await wait(for: Constants.incorrectFeedbackDelay) else {
+                return
+            }
+            guard self.feedback == feedback else { return }
+
+            self.feedback = nil
         }
     }
 
     private func showNextRound() {
-        if currentRoundIndex < rounds.count - 1 {
-            currentRoundIndex += 1
-            matchedPairIDs = []
-            selectedTileID = nil
-            incorrectTileIDs = []
-        } else {
-            isCompleted = true
+        let changes = {
+            feedback = nil
+
+            if currentRoundIndex < rounds.count - 1 {
+                currentRoundIndex += 1
+                matchedPairIDs = []
+                selectedTileID = nil
+            } else {
+                isCompleted = true
+            }
         }
+
+        withOptionalAnimation(
+            .easeInOut(duration: Constants.roundTransitionDuration),
+            changes: changes
+        )
+    }
+
+    private func wait(for nanoseconds: UInt64) async -> Bool {
+        do {
+            try await Task.sleep(nanoseconds: nanoseconds)
+            return !Task.isCancelled
+        } catch {
+            return false
+        }
+    }
+
+    private func withOptionalAnimation(
+        _ animation: Animation,
+        changes: () -> Void
+    ) {
+        if reduceMotion {
+            changes()
+        } else {
+            withAnimation(animation, changes)
+        }
+    }
+
+
+    // MARK: - Transitions
+    private var roundTransition: AnyTransition {
+        guard !reduceMotion else { return .identity }
+
+        return .asymmetric(
+            insertion: .move(edge: .trailing).combined(with: .opacity),
+            removal: .move(edge: .leading).combined(with: .opacity)
+        )
     }
 
 }
