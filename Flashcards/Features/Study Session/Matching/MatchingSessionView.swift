@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct MatchingSessionView: View {
 
@@ -37,43 +38,45 @@ struct MatchingSessionView: View {
 
 
     // MARK: - Properties
+    @Environment(AppSettingsStore.self) private var settings
+    @Environment(\.modelContext) private var modelContext
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    @State private var rounds: [MatchingRound]
-    @State private var currentRoundIndex = 0
+    @State private var session: MatchingSessionState
     @State private var selectedTileID: UUID?
     @State private var feedback: MatchFeedback?
-    @State private var matchedPairIDs: Set<UUID> = []
     @State private var shakeTrigger = 0
-    @State private var isCompleted = false
+    @State private var nextSessionCards: [PracticeSessionCard] = []
 
     private let columns = [
         GridItem(.flexible(), spacing: Constants.gridSpacing),
         GridItem(.flexible(), spacing: Constants.gridSpacing)
     ]
 
-    private var currentRound: MatchingRound? {
-        guard rounds.indices.contains(currentRoundIndex) else { return nil }
+    private var startNewSessionAction: (() -> Void)? {
+        guard !nextSessionCards.isEmpty else { return nil }
 
-        return rounds[currentRoundIndex]
+        return { startNewSession() }
     }
 
-    private var roundProgress: Double {
-        guard let currentRound, currentRound.pairCount > 0 else { return 0 }
+    private var retryMissedPairsAction: (() -> Void)? {
+        guard !session.missedCards.isEmpty else { return nil }
 
-        return Double(matchedPairIDs.count) / Double(currentRound.pairCount)
+        return { retryMissedPairs() }
     }
 
 
     // MARK: - Initialization
     init(
         cards: [PracticeSessionCard],
-        pairsPerRound: Int
+        pairsPerRound: Int,
+        progressPolicy: SessionProgressPolicy = .scheduledReview
     ) {
-        _rounds = State(
-            initialValue: MatchingRoundFactory.makeRounds(
-                from: cards,
-                pairsPerRound: pairsPerRound
+        _session = State(
+            initialValue: MatchingSessionState(
+                cards: cards,
+                pairsPerRound: pairsPerRound,
+                progressPolicy: progressPolicy
             )
         )
     }
@@ -82,11 +85,11 @@ struct MatchingSessionView: View {
     // MARK: - Body
     var body: some View {
         Group {
-            if rounds.isEmpty {
+            if session.rounds.isEmpty {
                 emptyContent
-            } else if isCompleted {
+            } else if session.isCompleted {
                 completionContent
-            } else if let currentRound {
+            } else if let currentRound = session.currentRound {
                 roundContent(currentRound)
             }
         }
@@ -104,16 +107,20 @@ struct MatchingSessionView: View {
     }
 
     private var completionContent: some View {
-        ContentUnavailableView(
-            "Practice completed",
-            systemImage: "checkmark.circle.fill",
-            description: Text("All pairs have been matched.")
+        SessionResultView(
+            summary: session.summary,
+            onStartNewSession: startNewSessionAction,
+            repeatSessionTitle: "Retry Missed Pairs",
+            onRepeatSession: retryMissedPairsAction
         )
+        .task {
+            prepareNextSession()
+        }
     }
 
     private func roundContent(_ round: MatchingRound) -> some View {
         VStack(spacing: 0) {
-            ProgressView(value: roundProgress)
+            ProgressView(value: session.roundProgress)
                 .progressViewStyle(.linear)
                 .frame(maxWidth: .infinity)
 
@@ -144,19 +151,21 @@ struct MatchingSessionView: View {
         .task(id: feedback) {
             guard let feedback else { return }
 
-            await resolve(feedback, in: round)
+            await resolve(feedback)
         }
     }
 
     private func roundHeader(_ round: MatchingRound) -> some View {
         VStack(spacing: 6) {
             HStack {
-                Text("Round \(currentRoundIndex + 1) of \(rounds.count)")
+                Text(
+                    "Round \(session.displayedRoundNumber) of \(session.rounds.count)"
+                )
                     .font(.headline)
 
                 Spacer()
 
-                Text("\(matchedPairIDs.count) / \(round.pairCount)")
+                Text("\(session.completedPairIDs.count) / \(round.pairCount)")
                     .font(.subheadline.monospacedDigit())
                     .foregroundStyle(.secondary)
             }
@@ -173,7 +182,7 @@ struct MatchingSessionView: View {
     private func appearance(
         for tile: MatchingTile
     ) -> MatchingTileView.Appearance {
-        if matchedPairIDs.contains(tile.pairID) {
+        if session.completedPairIDs.contains(tile.pairID) {
             return .removed
         }
 
@@ -199,7 +208,7 @@ struct MatchingSessionView: View {
     private func select(_ tile: MatchingTile) {
         guard
             feedback == nil,
-            !matchedPairIDs.contains(tile.pairID)
+            !session.completedPairIDs.contains(tile.pairID)
         else {
             return
         }
@@ -214,7 +223,7 @@ struct MatchingSessionView: View {
             return
         }
 
-        guard let selectedTile = currentRound?.tiles.first(
+        guard let selectedTile = session.currentRound?.tiles.first(
             where: { $0.id == selectedTileID }
         ) else {
             self.selectedTileID = tile.id
@@ -226,6 +235,10 @@ struct MatchingSessionView: View {
         if selectedTile.pairID == tile.pairID {
             feedback = .correct(pairID: tile.pairID)
         } else {
+            session.recordMistake(
+                between: selectedTile.pairID,
+                and: tile.pairID
+            )
             shakeTrigger += 1
             feedback = .incorrect(
                 firstTileID: selectedTile.id,
@@ -234,22 +247,26 @@ struct MatchingSessionView: View {
         }
     }
 
-    private func resolve(
-        _ feedback: MatchFeedback,
-        in round: MatchingRound
-    ) async {
+    private func resolve(_ feedback: MatchFeedback) async {
         switch feedback {
         case let .correct(pairID):
             guard await wait(for: Constants.correctFeedbackDelay) else { return }
             guard self.feedback == feedback else { return }
 
+            var didCompletePair = false
+
             withOptionalAnimation(
                 .easeInOut(duration: Constants.removalAnimationDuration)
             ) {
-                matchedPairIDs.insert(pairID)
+                didCompletePair = completePair(pairID)
             }
 
-            if matchedPairIDs == round.pairIDs {
+            guard didCompletePair else {
+                self.feedback = nil
+                return
+            }
+
+            if session.isCurrentRoundCompleted {
                 guard await wait(for: Constants.completedRoundDelay) else {
                     return
                 }
@@ -272,20 +289,73 @@ struct MatchingSessionView: View {
     private func showNextRound() {
         let changes = {
             feedback = nil
-
-            if currentRoundIndex < rounds.count - 1 {
-                currentRoundIndex += 1
-                matchedPairIDs = []
-                selectedTileID = nil
-            } else {
-                isCompleted = true
-            }
+            selectedTileID = nil
+            session.advanceRound()
         }
 
         withOptionalAnimation(
             .easeInOut(duration: Constants.roundTransitionDuration),
             changes: changes
         )
+    }
+
+    private func completePair(_ pairID: UUID) -> Bool {
+        do {
+            return try session.completePair(
+                pairID,
+                settings: settings.repetition,
+                modelContext: modelContext
+            )
+        } catch {
+            assertionFailure("Failed to save matching result: \(error)")
+            return false
+        }
+    }
+
+
+    // MARK: - Session Actions
+    private func startNewSession() {
+        beginSession(with: nextSessionCards)
+    }
+
+    private func retryMissedPairs() {
+        beginSession(
+            with: session.missedCards.shuffled(),
+            progressPolicy: .practiceOnly
+        )
+    }
+
+    private func beginSession(
+        with cards: [PracticeSessionCard],
+        progressPolicy: SessionProgressPolicy = .scheduledReview
+    ) {
+        guard !cards.isEmpty else { return }
+
+        session = MatchingSessionState(
+            cards: cards,
+            pairsPerRound: settings.practiceModes.matching.pairsPerRound,
+            progressPolicy: progressPolicy
+        )
+        selectedTileID = nil
+        feedback = nil
+        shakeTrigger = 0
+        nextSessionCards = []
+    }
+
+    private func prepareNextSession() {
+        do {
+            nextSessionCards = try PracticeSessionProvider().readySessionCards(
+                for: .matching,
+                settings: settings.practiceModes,
+                repeatMastered: settings.repeatLearned,
+                modelContext: modelContext
+            )
+        } catch {
+            nextSessionCards = []
+            assertionFailure(
+                "Failed to fetch cards for the next matching session: \(error)"
+            )
+        }
     }
 
     private func wait(for nanoseconds: UInt64) async -> Bool {
@@ -334,4 +404,6 @@ struct MatchingSessionView: View {
             pairsPerRound: 4
         )
     }
+    .environment(AppSettingsStore())
+    .modelContainer(PreviewSampleData.shared.modelContainer)
 }

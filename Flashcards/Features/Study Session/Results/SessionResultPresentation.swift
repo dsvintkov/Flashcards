@@ -32,6 +32,7 @@ private struct SessionResultMetricConfiguration {
     let unsuccessfulTone: SessionResultMetricTone
     let ungradedTone: SessionResultMetricTone
     let includesUngradedInAccuracy: Bool
+    let showsUngradedMetric: Bool
 }
 
 
@@ -47,7 +48,8 @@ private extension PracticeMode {
                 ungradedTitle: "Stopped Reviewing",
                 unsuccessfulTone: .warning,
                 ungradedTone: .neutral,
-                includesUngradedInAccuracy: false
+                includesUngradedInAccuracy: false,
+                showsUngradedMetric: true
             )
 
         case .typing:
@@ -57,7 +59,8 @@ private extension PracticeMode {
                 ungradedTitle: "Revealed",
                 unsuccessfulTone: .negative,
                 ungradedTone: .warning,
-                includesUngradedInAccuracy: true
+                includesUngradedInAccuracy: true,
+                showsUngradedMetric: true
             )
 
         case .multipleChoice:
@@ -67,17 +70,19 @@ private extension PracticeMode {
                 ungradedTitle: "Revealed",
                 unsuccessfulTone: .negative,
                 ungradedTone: .warning,
-                includesUngradedInAccuracy: true
+                includesUngradedInAccuracy: true,
+                showsUngradedMetric: true
             )
 
         case .matching:
             SessionResultMetricConfiguration(
-                successfulTitle: "Matches",
-                unsuccessfulTitle: "Mistakes",
+                successfulTitle: "Correct",
+                unsuccessfulTitle: "Missed",
                 ungradedTitle: "Skipped",
                 unsuccessfulTone: .negative,
                 ungradedTone: .neutral,
-                includesUngradedInAccuracy: false
+                includesUngradedInAccuracy: false,
+                showsUngradedMetric: false
             )
         }
     }
@@ -91,7 +96,7 @@ extension SessionSummary {
     var resultMetrics: [SessionResultMetric] {
         let configuration = mode.resultMetricConfiguration
 
-        return [
+        var metrics = [
             SessionResultMetric(
                 kind: .successful,
                 title: configuration.successfulTitle,
@@ -103,14 +108,21 @@ extension SessionSummary {
                 title: configuration.unsuccessfulTitle,
                 count: unsuccessfulItemCount,
                 tone: configuration.unsuccessfulTone
-            ),
-            SessionResultMetric(
-                kind: .ungraded,
-                title: configuration.ungradedTitle,
-                count: ungradedItemCount,
-                tone: configuration.ungradedTone
             )
         ]
+
+        if configuration.showsUngradedMetric {
+            metrics.append(
+                SessionResultMetric(
+                    kind: .ungraded,
+                    title: configuration.ungradedTitle,
+                    count: ungradedItemCount,
+                    tone: configuration.ungradedTone
+                )
+            )
+        }
+
+        return metrics
     }
 
     var accuracyMetrics: [SessionResultMetric] {

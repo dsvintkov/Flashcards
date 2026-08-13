@@ -9,12 +9,26 @@ import SwiftUI
 
 struct MatchingTileView: View {
 
-    enum Appearance {
+    enum Appearance: Equatable {
         case neutral
         case selected
         case incorrect
         case matched
         case removed
+
+        // Provide a nonisolated Equatable conformance to avoid main-actor isolation from SwiftUI types
+        nonisolated static func == (lhs: Appearance, rhs: Appearance) -> Bool {
+            switch (lhs, rhs) {
+            case (.neutral, .neutral),
+                 (.selected, .selected),
+                 (.incorrect, .incorrect),
+                 (.matched, .matched),
+                 (.removed, .removed):
+                return true
+            default:
+                return false
+            }
+        }
 
         var foregroundColor: Color {
             switch self {
@@ -119,6 +133,7 @@ struct MatchingTileView: View {
     }
 
 }
+
 
 
 
