@@ -23,10 +23,12 @@ struct Main: View {
             hasher.combine(id)
         }
     }
-    
+
 
     // MARK: - Private Constants
     private enum Constants {
+        static let sheetHeight: CGFloat = 330
+
         static let horizontalPadding: CGFloat = 18
         static let sectionSpacing: CGFloat = 24
         static let sectionTitleSpacing: CGFloat = 10
@@ -41,6 +43,7 @@ struct Main: View {
 
     @State private var selectedPracticeMode: PracticeMode = .recall
     @State private var presentedPractice: PracticeRoute?
+    @State private var isPracticePickerPresented = false
 
     private var activeCards: [Card] {
         cards.filter { $0.progress.retiredAt == nil }
@@ -78,6 +81,14 @@ struct Main: View {
     private var canStartSession: Bool {
         settings.practiceModes.isEnabled(selectedPracticeMode) &&
         sessionCardCount > 0
+    }
+
+    private var enabledPracticeModes: Set<PracticeMode> {
+        Set(
+            PracticeMode.allCases.filter {
+                settings.practiceModes.isEnabled($0)
+            }
+        )
     }
 
     private var nextAvailabilityDate: Date? {
@@ -122,6 +133,15 @@ struct Main: View {
             .navigationDestination(item: $presentedPractice) { route in
                 practiceDestination(for: route.mode, cards: route.cards)
             }
+            .sheet(isPresented: $isPracticePickerPresented) {
+                PracticeModePickerView(
+                    selectedMode: selectedPracticeMode,
+                    enabledModes: enabledPracticeModes,
+                    onSelect: selectPracticeMode
+                )
+                .presentationDetents([.height(Constants.sheetHeight)])
+                .presentationDragIndicator(.visible)
+            }
         }
     }
 
@@ -156,6 +176,7 @@ struct Main: View {
                 mode: selectedPracticeMode,
                 cardCount: sessionCardCount,
                 canStart: canStartSession,
+                onChangeMode: { isPracticePickerPresented = true },
                 onStart: { startSession(for: selectedPracticeMode) }
             )
         }
@@ -163,6 +184,13 @@ struct Main: View {
 
 
     // MARK: - Actions
+    private func selectPracticeMode(_ mode: PracticeMode) {
+        guard settings.practiceModes.isEnabled(mode) else { return }
+
+        selectedPracticeMode = mode
+        isPracticePickerPresented = false
+    }
+
     private func startSession(for mode: PracticeMode) {
         guard settings.practiceModes.isEnabled(mode) else { return }
 

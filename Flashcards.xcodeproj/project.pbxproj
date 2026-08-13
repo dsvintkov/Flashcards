@@ -92,6 +92,8 @@
 		AC1000090000000000000009 /* MatchingSessionState.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC10000A000000000000000A /* MatchingSessionState.swift */; };
 		AD1000010000000000000001 /* CardStudyOverviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD1000020000000000000002 /* CardStudyOverviewView.swift */; };
 		AD1000030000000000000003 /* PracticeLaunchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD1000040000000000000004 /* PracticeLaunchView.swift */; };
+		AD1000050000000000000005 /* PracticeModePickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD1000060000000000000006 /* PracticeModePickerView.swift */; };
+		AD1000070000000000000007 /* PracticeModeOptionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD1000080000000000000008 /* PracticeModeOptionView.swift */; };
 		B30000010000000000000001 /* SessionResultPresentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = B30000020000000000000002 /* SessionResultPresentation.swift */; };
 		B40000010000000000000001 /* SessionAccuracyChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = B40000020000000000000002 /* SessionAccuracyChart.swift */; };
 		B50000010000000000000001 /* PracticeSessionProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = B50000020000000000000002 /* PracticeSessionProvider.swift */; };
@@ -196,6 +198,8 @@
 		AC10000A000000000000000A /* MatchingSessionState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatchingSessionState.swift; sourceTree = "<group>"; };
 		AD1000020000000000000002 /* CardStudyOverviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardStudyOverviewView.swift; sourceTree = "<group>"; };
 		AD1000040000000000000004 /* PracticeLaunchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeLaunchView.swift; sourceTree = "<group>"; };
+		AD1000060000000000000006 /* PracticeModePickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeModePickerView.swift; sourceTree = "<group>"; };
+		AD1000080000000000000008 /* PracticeModeOptionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeModeOptionView.swift; sourceTree = "<group>"; };
 		B30000020000000000000002 /* SessionResultPresentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionResultPresentation.swift; sourceTree = "<group>"; };
 		B40000020000000000000002 /* SessionAccuracyChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionAccuracyChart.swift; sourceTree = "<group>"; };
 		B50000020000000000000002 /* PracticeSessionProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeSessionProvider.swift; sourceTree = "<group>"; };
@@ -481,8 +485,8 @@
 			isa = PBXGroup;
 			children = (
 				00B7C67E2FF7DD3B00818D06 /* Main.swift */,
-				AD1000020000000000000002 /* CardStudyOverviewView.swift */,
-				AD1000040000000000000004 /* PracticeLaunchView.swift */,
+				AD1000060000000000000006 /* PracticeModePickerView.swift */,
+				00CC8633302E302600C829E9 /* Components */,
 			);
 			path = Main;
 			sourceTree = "<group>";
@@ -608,6 +612,16 @@
 			children = (
 				00C69500300FA39F00C4C84A /* IntegerSettingStepper.swift */,
 				00C69502300FA47A00C4C84A /* StudyDirectionPicker.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		00CC8633302E302600C829E9 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				AD1000020000000000000002 /* CardStudyOverviewView.swift */,
+				AD1000040000000000000004 /* PracticeLaunchView.swift */,
+				AD1000080000000000000008 /* PracticeModeOptionView.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -861,6 +875,8 @@
 				AC1000090000000000000009 /* MatchingSessionState.swift in Sources */,
 				AD1000010000000000000001 /* CardStudyOverviewView.swift in Sources */,
 				AD1000030000000000000003 /* PracticeLaunchView.swift in Sources */,
+				AD1000050000000000000005 /* PracticeModePickerView.swift in Sources */,
+				AD1000070000000000000007 /* PracticeModeOptionView.swift in Sources */,
 				D10000030000000000000003 /* FlowLayout.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

@@ -24,6 +24,7 @@ struct PracticeLaunchView: View {
     let mode: PracticeMode
     let cardCount: Int
     let canStart: Bool
+    let onChangeMode: () -> Void
     let onStart: () -> Void
 
     private var modeDescription: LocalizedStringKey {
@@ -46,33 +47,43 @@ struct PracticeLaunchView: View {
     // MARK: - Body
     var body: some View {
         VStack(spacing: Constants.contentSpacing) {
-            HStack(spacing: 12) {
-                Image(systemName: mode.systemImage)
-                    .font(.title3.weight(.semibold))
-                    .foregroundStyle(Color.accentColor)
-                    .frame(
-                        width: Constants.iconSize,
-                        height: Constants.iconSize
-                    )
-                    .background(
-                        Color.accentColor.opacity(0.12),
-                        in: RoundedRectangle(
-                            cornerRadius: Constants.iconCornerRadius
+            Button(action: onChangeMode) {
+                HStack(spacing: 12) {
+                    Image(systemName: mode.systemImage)
+                        .font(.title3.weight(.semibold))
+                        .foregroundStyle(Color.accentColor)
+                        .frame(
+                            width: Constants.iconSize,
+                            height: Constants.iconSize
                         )
-                    )
+                        .background(
+                            Color.accentColor.opacity(0.12),
+                            in: RoundedRectangle(
+                                cornerRadius: Constants.iconCornerRadius
+                            )
+                        )
 
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(mode.title)
-                        .font(.headline)
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(mode.title)
+                            .font(.headline)
 
-                    Text(modeDescription)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .lineLimit(1)
+                        Text(modeDescription)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .lineLimit(1)
+                    }
+
+                    Spacer(minLength: 0)
+
+                    HStack(spacing: 2) {
+                        Text("Change")
+                        Image(systemName: "chevron.right")
+                    }
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(Color.accentColor)
                 }
-
-                Spacer(minLength: 0)
             }
+            .buttonStyle(.plain)
 
             Button(action: onStart) {
                 Text("Start \(mode.title) · \(cardCount) cards")
@@ -106,6 +117,7 @@ struct PracticeLaunchView: View {
         mode: .recall,
         cardCount: 12,
         canStart: true,
+        onChangeMode: {},
         onStart: {}
     )
     .padding()
