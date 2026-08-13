@@ -90,6 +90,8 @@
 		AC1000030000000000000003 /* MatchingRound.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC1000040000000000000004 /* MatchingRound.swift */; };
 		AC1000050000000000000005 /* MatchingTileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC1000060000000000000006 /* MatchingTileView.swift */; };
 		AC1000090000000000000009 /* MatchingSessionState.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC10000A000000000000000A /* MatchingSessionState.swift */; };
+		AD1000010000000000000001 /* CardStudyOverviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD1000020000000000000002 /* CardStudyOverviewView.swift */; };
+		AD1000030000000000000003 /* PracticeLaunchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD1000040000000000000004 /* PracticeLaunchView.swift */; };
 		B30000010000000000000001 /* SessionResultPresentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = B30000020000000000000002 /* SessionResultPresentation.swift */; };
 		B40000010000000000000001 /* SessionAccuracyChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = B40000020000000000000002 /* SessionAccuracyChart.swift */; };
 		B50000010000000000000001 /* PracticeSessionProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = B50000020000000000000002 /* PracticeSessionProvider.swift */; };
@@ -192,6 +194,8 @@
 		AC1000040000000000000004 /* MatchingRound.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatchingRound.swift; sourceTree = "<group>"; };
 		AC1000060000000000000006 /* MatchingTileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatchingTileView.swift; sourceTree = "<group>"; };
 		AC10000A000000000000000A /* MatchingSessionState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatchingSessionState.swift; sourceTree = "<group>"; };
+		AD1000020000000000000002 /* CardStudyOverviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardStudyOverviewView.swift; sourceTree = "<group>"; };
+		AD1000040000000000000004 /* PracticeLaunchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeLaunchView.swift; sourceTree = "<group>"; };
 		B30000020000000000000002 /* SessionResultPresentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionResultPresentation.swift; sourceTree = "<group>"; };
 		B40000020000000000000002 /* SessionAccuracyChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionAccuracyChart.swift; sourceTree = "<group>"; };
 		B50000020000000000000002 /* PracticeSessionProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeSessionProvider.swift; sourceTree = "<group>"; };
@@ -477,6 +481,8 @@
 			isa = PBXGroup;
 			children = (
 				00B7C67E2FF7DD3B00818D06 /* Main.swift */,
+				AD1000020000000000000002 /* CardStudyOverviewView.swift */,
+				AD1000040000000000000004 /* PracticeLaunchView.swift */,
 			);
 			path = Main;
 			sourceTree = "<group>";
@@ -853,6 +859,8 @@
 				AC1000030000000000000003 /* MatchingRound.swift in Sources */,
 				AC1000050000000000000005 /* MatchingTileView.swift in Sources */,
 				AC1000090000000000000009 /* MatchingSessionState.swift in Sources */,
+				AD1000010000000000000001 /* CardStudyOverviewView.swift in Sources */,
+				AD1000030000000000000003 /* PracticeLaunchView.swift in Sources */,
 				D10000030000000000000003 /* FlowLayout.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
