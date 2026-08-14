@@ -241,7 +241,8 @@ struct RecallSessionView: View {
 
         answerFeedback = TextAnswerEvaluator.evaluate(
             enteredAnswer: enteredAnswer,
-            expectedAnswer: sessionCard.expectedTextAnswer
+            expectedAnswer: sessionCard.expectedTextAnswer,
+            allowsOmittingLeadingTo: sessionCard.allowsOmittingLeadingTo
         )
     }
 

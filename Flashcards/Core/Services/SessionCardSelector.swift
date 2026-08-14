@@ -21,6 +21,10 @@ struct PracticeSessionCard: Identifiable {
             card.front
         }
     }
+
+    var allowsOmittingLeadingTo: Bool {
+        initialSide == .back
+    }
 }
 
 

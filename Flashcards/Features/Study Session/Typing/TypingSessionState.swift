@@ -137,7 +137,8 @@ final class TypingSessionState {
 
         let evaluation = TextAnswerEvaluator.evaluate(
             enteredAnswer: enteredAnswer,
-            expectedAnswer: currentCard.expectedTextAnswer
+            expectedAnswer: currentCard.expectedTextAnswer,
+            allowsOmittingLeadingTo: currentCard.allowsOmittingLeadingTo
         )
         let outcome: TypingAttemptOutcome = evaluation.isCorrect
             ? .correct(evaluation)
