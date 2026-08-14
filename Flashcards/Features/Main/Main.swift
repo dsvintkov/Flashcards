@@ -129,6 +129,7 @@ struct Main: View {
                 .padding(.vertical, 12)
             }
             .background(Color(.systemGroupedBackground))
+            .scrollBounceBehavior(.basedOnSize)
             .navigationTitle("Flashcards")
             .navigationDestination(item: $presentedPractice) { route in
                 practiceDestination(for: route.mode, cards: route.cards)

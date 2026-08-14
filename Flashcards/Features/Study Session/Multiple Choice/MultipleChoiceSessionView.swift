@@ -122,9 +122,9 @@ struct MultipleChoiceSessionView: View {
                         .transition(questionTransition)
                 }
                 .frame(maxWidth: .infinity)
+                .enclosingScrollTopEdgePinned()
             }
             .scrollIndicators(.hidden)
-            .scrollBounceBehavior(.basedOnSize)
         }
         .task(id: session.outcome) {
             guard session.outcome != nil else { return }

@@ -85,6 +85,7 @@ struct CardEditor: View {
     var body: some View {
         Form {
             frontSection
+                .enclosingScrollTopEdgePinned()
             backSection
             appearanceSection
 

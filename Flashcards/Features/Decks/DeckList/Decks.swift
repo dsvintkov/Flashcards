@@ -55,6 +55,7 @@ struct Decks: View {
                         )
                     }
                 }
+                .enclosingScrollTopEdgePinned()
             }
             .padding(.horizontal)
             .navigationDestination(item: $presentedDeck) { deck in

@@ -61,6 +61,7 @@ struct DeckEditor: View {
             categorySection
         }
         .navigationTitle(deck == nil ? "New Deck" : "Edit Deck")
+        .scrollBounceBehavior(.basedOnSize)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             editorToolbar

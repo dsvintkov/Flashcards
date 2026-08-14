@@ -13,7 +13,7 @@ struct TypingSessionView: View {
     // MARK: - Private Constants
     private enum Constants {
         static let horizontalPadding: CGFloat = 20
-        static let progressViewBottomPadding: CGFloat = 28
+        static let headerAndContentSpacing: CGFloat = 24
         static let contentSpacing: CGFloat = 16
         static let sectionSpacing: CGFloat = 12
         
@@ -109,69 +109,82 @@ struct TypingSessionView: View {
     private func sessionContent(
         for currentCard: PracticeSessionCard
     ) -> some View {
-        VStack(spacing: Constants.progressViewBottomPadding) {
-            ProgressView(value: session.progress)
-                .progressViewStyle(.linear)
-                .frame(maxWidth: .infinity)
+        VStack(spacing: Constants.contentSpacing) {
+            ScrollView {
+                VStack(
+                    alignment: .leading,
+                    spacing: Constants.sectionSpacing
+                ) {
+                    Text(promptTitle(for: currentCard))
+                        .font(.caption.weight(.bold))
+                        .tracking(1.2)
+                        .foregroundStyle(.secondary)
+                        .enclosingScrollTopEdgePinned()
 
-            VStack(spacing: Constants.contentSpacing) {
-                ScrollView {
-                    VStack(alignment: .leading, spacing: Constants.sectionSpacing) {
-                        Text(promptTitle(for: currentCard))
-                            .font(.caption.weight(.bold))
-                            .tracking(1.2)
-                            .foregroundStyle(.secondary)
+                    TypingCardStack(
+                        currentCard: currentCard,
+                        nextCard: session.nextCard,
+                        horizontalOffset: cardOffset,
+                        rotation: cardRotation,
+                        isTransitioning: isCardTransitioning
+                    )
 
-                        TypingCardStack(
-                            currentCard: currentCard,
-                            nextCard: session.nextCard,
-                            horizontalOffset: cardOffset,
-                            rotation: cardRotation,
-                            isTransitioning: isCardTransitioning
-                        )
-
-                        TypingSupportControls(
-                            canRevealFirstLetter:
-                                session.canSubmitAnswer && enteredAnswer.isEmpty,
-                            canRevealAnswer: session.canRevealAnswer,
-                            onListen: {},
-                            onRevealFirstLetter: revealFirstLetter,
-                            onRevealAnswer: revealAnswer
-                        )
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 4)
-                        .allowsHitTesting(!isCardTransitioning)
-                    }
+                    TypingSupportControls(
+                        canRevealFirstLetter:
+                            session.canSubmitAnswer && enteredAnswer.isEmpty,
+                        canRevealAnswer: session.canRevealAnswer,
+                        onListen: {},
+                        onRevealFirstLetter: revealFirstLetter,
+                        onRevealAnswer: revealAnswer
+                    )
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 4)
+                    .allowsHitTesting(!isCardTransitioning)
                 }
-                .scrollIndicators(.hidden)
-                .scrollBounceBehavior(.basedOnSize)
-                .scrollDismissesKeyboard(.interactively)
-                .scrollClipDisabled()
-
-                if let outcome = session.outcome {
-                    TypingAnswerFeedbackView(outcome: outcome)
-                        .transition(.move(edge: .bottom).combined(with: .opacity))
-                }
-
-                TypingAnswerComposer(
-                    answer: $enteredAnswer,
-                    outcome: session.outcome,
-                    canAdvance: session.canAdvance && !isCardTransitioning,
-                    isFocused: $isAnswerFocused,
-                    onSubmit: submitAnswer,
-                    onRetry: retryAnswer,
-                    onAdvance: advance
-                )
+                .padding(.horizontal, Constants.horizontalPadding)
             }
+            .safeAreaInset(edge: .top, spacing: Constants.headerAndContentSpacing) {
+                progressHeader
+            }
+            .scrollIndicators(.hidden)
+            .scrollBounceBehavior(.basedOnSize)
+            .scrollDismissesKeyboard(.interactively)
+            .scrollClipDisabled()
+
+            if let outcome = session.outcome {
+                TypingAnswerFeedbackView(outcome: outcome)
+                    .padding(.horizontal, Constants.horizontalPadding)
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+            }
+
+            TypingAnswerComposer(
+                answer: $enteredAnswer,
+                outcome: session.outcome,
+                canAdvance: session.canAdvance && !isCardTransitioning,
+                isFocused: $isAnswerFocused,
+                onSubmit: submitAnswer,
+                onRetry: retryAnswer,
+                onAdvance: advance
+            )
             .padding(.horizontal, Constants.horizontalPadding)
-            .padding(.bottom, Constants.sectionSpacing)
         }
+        .padding(.bottom, Constants.sectionSpacing)
         .animation(.easeInOut(duration: 0.2), value: session.outcome)
         .task(id: currentCard.id) {
             guard session.outcome == nil else { return }
 
             isAnswerFocused = true
         }
+    }
+
+    private var progressHeader: some View {
+        VStack(spacing: 0) {
+            ProgressView(value: session.progress)
+                .progressViewStyle(.linear)
+                .frame(maxWidth: .infinity)
+        }
+        .background(.background)
+        .zIndex(1)
     }
 
 

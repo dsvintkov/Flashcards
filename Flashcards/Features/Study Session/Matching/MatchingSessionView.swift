@@ -142,6 +142,7 @@ struct MatchingSessionView: View {
                 }
                 .padding(.horizontal, Constants.horizontalPadding)
                 .padding(.vertical, 24)
+                .enclosingScrollTopEdgePinned()
                 .id(round.id)
                 .transition(roundTransition)
             }

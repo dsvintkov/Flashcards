@@ -35,6 +35,7 @@ struct DeckView: View {
                     isPresentingCardEditor = true
                 }
                 .padding(.bottom, Constants.headerBottomPadding)
+                .enclosingScrollTopEdgePinned()
                 
                 ForEach(deck.cards) { card in
                     NavigationLink {

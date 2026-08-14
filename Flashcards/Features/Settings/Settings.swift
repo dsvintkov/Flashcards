@@ -69,6 +69,7 @@ struct Settings: View {
                     .disabled(categories.isEmpty)
                 }
             }
+            .scrollBounceBehavior(.basedOnSize)
             .alert(
                 "Delete all decks?",
                 isPresented: $showsDeleteAllDecksAlert

@@ -94,6 +94,7 @@
 		AD1000030000000000000003 /* PracticeLaunchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD1000040000000000000004 /* PracticeLaunchView.swift */; };
 		AD1000050000000000000005 /* PracticeModePickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD1000060000000000000006 /* PracticeModePickerView.swift */; };
 		AD1000070000000000000007 /* PracticeModeOptionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD1000080000000000000008 /* PracticeModeOptionView.swift */; };
+		AE1000010000000000000001 /* ScrollTopEdgeConfigurator.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE1000020000000000000002 /* ScrollTopEdgeConfigurator.swift */; };
 		B30000010000000000000001 /* SessionResultPresentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = B30000020000000000000002 /* SessionResultPresentation.swift */; };
 		B40000010000000000000001 /* SessionAccuracyChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = B40000020000000000000002 /* SessionAccuracyChart.swift */; };
 		B50000010000000000000001 /* PracticeSessionProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = B50000020000000000000002 /* PracticeSessionProvider.swift */; };
@@ -200,6 +201,7 @@
 		AD1000040000000000000004 /* PracticeLaunchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeLaunchView.swift; sourceTree = "<group>"; };
 		AD1000060000000000000006 /* PracticeModePickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeModePickerView.swift; sourceTree = "<group>"; };
 		AD1000080000000000000008 /* PracticeModeOptionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeModeOptionView.swift; sourceTree = "<group>"; };
+		AE1000020000000000000002 /* ScrollTopEdgeConfigurator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScrollTopEdgeConfigurator.swift; sourceTree = "<group>"; };
 		B30000020000000000000002 /* SessionResultPresentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionResultPresentation.swift; sourceTree = "<group>"; };
 		B40000020000000000000002 /* SessionAccuracyChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionAccuracyChart.swift; sourceTree = "<group>"; };
 		B50000020000000000000002 /* PracticeSessionProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeSessionProvider.swift; sourceTree = "<group>"; };
@@ -290,6 +292,23 @@
 			path = Models;
 			sourceTree = "<group>";
 		};
+		003924C6302F5BC900AE8F1E /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				003EDE753007CA3D004FB337 /* Components */,
+				003924C7302F5BF100AE8F1E /* Modifiers */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+		003924C7302F5BF100AE8F1E /* Modifiers */ = {
+			isa = PBXGroup;
+			children = (
+				AE1000020000000000000002 /* ScrollTopEdgeConfigurator.swift */,
+			);
+			path = Modifiers;
+			sourceTree = "<group>";
+		};
 		003EDE713007C94A004FB337 /* DeckList */ = {
 			isa = PBXGroup;
 			children = (
@@ -333,12 +352,12 @@
 			path = CardEditor;
 			sourceTree = "<group>";
 		};
-		003EDE753007CA3D004FB337 /* Layouts */ = {
+		003EDE753007CA3D004FB337 /* Components */ = {
 			isa = PBXGroup;
 			children = (
 				D10000040000000000000004 /* FlowLayout.swift */,
 			);
-			path = Layouts;
+			path = Components;
 			sourceTree = "<group>";
 		};
 		0058CDD9301B9F300058CE91 /* Recall */ = {
@@ -429,7 +448,7 @@
 		00B5AEF93006639B00AFEB5E /* Shared */ = {
 			isa = PBXGroup;
 			children = (
-				003EDE753007CA3D004FB337 /* Layouts */,
+				003924C6302F5BC900AE8F1E /* UI */,
 				00B5AEFA300663AC00AFEB5E /* Extensions */,
 			);
 			path = Shared;
@@ -877,6 +896,7 @@
 				AD1000030000000000000003 /* PracticeLaunchView.swift in Sources */,
 				AD1000050000000000000005 /* PracticeModePickerView.swift in Sources */,
 				AD1000070000000000000007 /* PracticeModeOptionView.swift in Sources */,
+				AE1000010000000000000001 /* ScrollTopEdgeConfigurator.swift in Sources */,
 				D10000030000000000000003 /* FlowLayout.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
