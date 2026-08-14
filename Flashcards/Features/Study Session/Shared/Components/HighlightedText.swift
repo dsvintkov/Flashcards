@@ -36,15 +36,16 @@ struct HighlightedText: View {
     // MARK: - Private Methods
     private var formattedText: AttributedString {
         var result = AttributedString(text)
+        let searchText = normalizedHighlightedText
         
-        guard !highlightedText.isEmpty else {
+        guard !searchText.isEmpty else {
             return result
         }
         
         var searchRange = result.startIndex..<result.endIndex
         
         while let matchRange = result[searchRange].range(
-            of: highlightedText,
+            of: searchText,
             options: [.caseInsensitive, .diacriticInsensitive]
         ) {
             result[matchRange].inlinePresentationIntent = .stronglyEmphasized
@@ -55,6 +56,21 @@ struct HighlightedText: View {
         
         return result
     }
+
+    private var normalizedHighlightedText: String {
+        let value = highlightedText
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        let parts = value.split(
+            maxSplits: 1,
+            whereSeparator: { $0.isWhitespace }
+        )
+
+        guard parts.count == 2, parts[0].lowercased() == "to" else {
+            return value
+        }
+
+        return String(parts[1])
+    }
     
 }
 
@@ -64,7 +80,7 @@ struct HighlightedText: View {
 
 #Preview {
     HighlightedText(
-        text: "We saw the owl in the owl's nest.",
-        highlightedText: "owl"
+        text: "He swimed in the beawer pool when she was swiming in the money",
+        highlightedText: "to swim"
     )
 }
