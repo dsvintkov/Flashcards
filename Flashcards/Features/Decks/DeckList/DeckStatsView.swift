@@ -17,7 +17,9 @@ struct DeckStatsView: View {
     
     
     // MARK: - Properties
-    let cardsCount: Int
+    let activeCardCount: Int
+    let learningCardCount: Int
+    let masteredCardCount: Int
     
     
     // MARK: - Body
@@ -27,24 +29,36 @@ struct DeckStatsView: View {
             Spacer()
             
             HStack(spacing: Constants.spacingBetweenTextAndImage) {
-                Text("\(cardsCount)")
-                Image(systemName: "rectangle.stack")
+                Text("\(activeCardCount)")
+                Image(systemName: "play")
+            }
+            .foregroundStyle(.accent)
+            
+            HStack(spacing: Constants.spacingBetweenTextAndImage) {
+                Text("\(learningCardCount)")
+                Image(systemName: "clock")
+            }
+            .foregroundStyle(.orange)
+            
+            HStack(spacing: Constants.spacingBetweenTextAndImage) {
+                Text("\(masteredCardCount)")
+                Image(systemName: "checkmark.circle")
             }
             .foregroundStyle(.green)
-            
-            Image(systemName: "graduationcap")
-                .foregroundStyle(.blue)
-            
-            Image(systemName: "checkmark.circle")
-                .foregroundStyle(.orange)
             
             Spacer()
         }
     }
 }
 
+
+
+
+
 #Preview {
-    let deck = PreviewSampleData.shared.deck
-    
-    DeckStatsView(cardsCount: deck.cards.count)
+    DeckStatsView(
+        activeCardCount: 23,
+        learningCardCount: 12,
+        masteredCardCount: 1
+    )
 }

@@ -25,11 +25,55 @@ struct DeckPreviewView: View {
     
     
     // MARK: - Properties
+    @Environment(AppSettingsStore.self) private var settings
+    
     @Bindable var deck: Deck
+
+    private func activeCardCount(at date: Date) -> Int {
+        deck.cards.filter { card in
+            let progress = card.progress
+
+            guard progress.retiredAt == nil else { return false }
+
+            return progress.totalReviews == 0 ||
+            (
+                (progress.masteredAt == nil || settings.repeatLearned) &&
+                (progress.nextReviewAt ?? .distantPast) <= date
+            )
+        }.count
+    }
+
+    private var statisticsUpdateDates: [Date] {
+        let now = Date.now
+        let futureReviewDates = deck.cards.compactMap { card -> Date? in
+            let progress = card.progress
+
+            guard
+                progress.retiredAt == nil,
+                progress.totalReviews > 0,
+                progress.masteredAt == nil || settings.repeatLearned,
+                let nextReviewAt = progress.nextReviewAt,
+                nextReviewAt > now
+            else {
+                return nil
+            }
+
+            return nextReviewAt
+        }
+
+        return ([now] + futureReviewDates).sorted()
+    }
+    
+    private var learningCardCount: Int {
+        deck.cards.filter { $0.progress.status == .inProgress }.count
+    }
+    
+    private var masteredCardCount: Int {
+        deck.cards.filter { $0.progress.status == .mastered }.count
+    }
     
     
     // MARK: - Body
-    
     var body: some View {
         VStack(spacing: Constants.verticalSpacing) {
             ZStack(alignment: .topTrailing) {
@@ -37,9 +81,9 @@ struct DeckPreviewView: View {
                     imageData: deck.imageData,
                     fallback: Image(AppAssets.Images.fallbackDeckCover)
                 )
-                    .scaledToFit()
-                    .frame(height: Constants.coverImageHeight)
-                    .frame(maxWidth: .infinity)
+                .scaledToFit()
+                .frame(height: Constants.coverImageHeight)
+                .frame(maxWidth: .infinity)
                 
                 FavoriteButton(isFavorite: $deck.isFavorite)
                     .padding(Constants.favoriteDeckImagePadding)
@@ -51,8 +95,14 @@ struct DeckPreviewView: View {
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: .infinity)
             
-            DeckStatsView(cardsCount: deck.cards.count)
-                .padding(.bottom, Constants.bottomPadding)
+            TimelineView(.explicit(statisticsUpdateDates)) { context in
+                DeckStatsView(
+                    activeCardCount: activeCardCount(at: context.date),
+                    learningCardCount: learningCardCount,
+                    masteredCardCount: masteredCardCount
+                )
+            }
+            .padding(.bottom, Constants.bottomPadding)
         }
         .clipShape(RoundedRectangle(cornerRadius: Constants.cornerRadius))
         .overlay {
@@ -68,5 +118,6 @@ struct DeckPreviewView: View {
 
 #Preview {
     DeckPreviewView(deck: PreviewSampleData.shared.deck)
+        .environment(AppSettingsStore())
         .modelContainer(PreviewSampleData.shared.modelContainer)
 }
