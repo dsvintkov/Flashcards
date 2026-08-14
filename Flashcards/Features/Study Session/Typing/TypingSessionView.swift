@@ -66,9 +66,7 @@ struct TypingSessionView: View {
     // MARK: - Body
     var body: some View {
         Group {
-            if session.cards.isEmpty {
-                emptyContent
-            } else if session.isCompleted {
+            if session.isCompleted {
                 completionContent
             } else if let currentCard = session.currentCard {
                 sessionContent(for: currentCard)
@@ -87,13 +85,6 @@ struct TypingSessionView: View {
 
 
     // MARK: - Content
-    private var emptyContent: some View {
-        ContentUnavailableView(
-            "No cards to study",
-            systemImage: "keyboard"
-        )
-    }
-
     private var completionContent: some View {
         SessionResultView(
             summary: session.summary,

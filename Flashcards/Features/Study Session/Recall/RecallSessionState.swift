@@ -103,6 +103,11 @@ final class RecallSessionState {
         cards: [PracticeSessionCard],
         progressPolicy: SessionProgressPolicy = .scheduledReview
     ) {
+        precondition(
+            !cards.isEmpty,
+            "RecallSessionState requires at least one card"
+        )
+
         self.cards = cards
         self.progressPolicy = progressPolicy
     }

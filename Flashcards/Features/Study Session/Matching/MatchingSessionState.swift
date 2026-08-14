@@ -112,6 +112,11 @@ final class MatchingSessionState {
         pairsPerRound: Int,
         progressPolicy: SessionProgressPolicy = .scheduledReview
     ) {
+        precondition(
+            !cards.isEmpty,
+            "MatchingSessionState requires at least one card"
+        )
+
         self.cards = cards
         self.pairsPerRound = max(1, pairsPerRound)
         self.progressPolicy = progressPolicy

@@ -85,9 +85,7 @@ struct MatchingSessionView: View {
     // MARK: - Body
     var body: some View {
         Group {
-            if session.rounds.isEmpty {
-                emptyContent
-            } else if session.isCompleted {
+            if session.isCompleted {
                 completionContent
             } else if let currentRound = session.currentRound {
                 roundContent(currentRound)
@@ -99,13 +97,6 @@ struct MatchingSessionView: View {
 
 
     // MARK: - Content
-    private var emptyContent: some View {
-        ContentUnavailableView(
-            "No cards to match",
-            systemImage: "square.grid.2x2"
-        )
-    }
-
     private var completionContent: some View {
         SessionResultView(
             summary: session.summary,

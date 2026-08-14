@@ -65,9 +65,7 @@ struct MultipleChoiceSessionView: View {
     // MARK: - Body
     var body: some View {
         Group {
-            if session.questions.isEmpty {
-                emptyContent
-            } else if session.isCompleted {
+            if session.isCompleted {
                 completionContent
             } else if let currentQuestion = session.currentQuestion {
                 studyContent(for: currentQuestion)
@@ -86,13 +84,6 @@ struct MultipleChoiceSessionView: View {
 
 
     // MARK: - Content
-    private var emptyContent: some View {
-        ContentUnavailableView(
-            "No cards to display",
-            systemImage: "checkmark.circle"
-        )
-    }
-
     private var completionContent: some View {
         SessionResultView(
             summary: session.summary,

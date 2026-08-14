@@ -122,6 +122,11 @@ final class MultipleChoiceSessionState {
         optionCount: Int,
         progressPolicy: SessionProgressPolicy = .scheduledReview
     ) {
+        precondition(
+            !cards.isEmpty,
+            "MultipleChoiceSessionState requires at least one card"
+        )
+
         self.cards = cards
         self.optionPool = optionPool
         self.optionCount = optionCount

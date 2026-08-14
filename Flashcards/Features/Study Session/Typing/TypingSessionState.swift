@@ -126,6 +126,11 @@ final class TypingSessionState {
         cards: [PracticeSessionCard],
         progressPolicy: SessionProgressPolicy = .scheduledReview
     ) {
+        precondition(
+            !cards.isEmpty,
+            "TypingSessionState requires at least one card"
+        )
+
         self.cards = cards
         self.progressPolicy = progressPolicy
     }

@@ -50,9 +50,7 @@ struct RecallSessionView: View {
     // MARK: - Body
     var body: some View {
         Group {
-            if session.cards.isEmpty {
-                emptyContent
-            } else if session.isCompleted {
+            if session.isCompleted {
                 completionContent
             } else if let currentCard = session.currentCard {
                 studyContent(for: currentCard)
@@ -85,13 +83,6 @@ struct RecallSessionView: View {
 
 
     // MARK: - Content
-    private var emptyContent: some View {
-        ContentUnavailableView(
-            "No cards to study",
-            systemImage: "rectangle.stack"
-        )
-    }
-
     private var completionContent: some View {
         SessionResultView(
             summary: session.summary,
