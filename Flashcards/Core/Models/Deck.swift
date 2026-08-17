@@ -39,6 +39,9 @@ final class Deck {
 
     // MARK: - Lifecycle
     func delete(from modelContext: ModelContext) throws {
+        let parentCategory = category
+        let isLastDeckInCategory = parentCategory.decks.count == 1
+            && parentCategory.decks.first?.id == id
         let affectedTags = cards.flatMap(\.tags)
 
         for card in cards {
@@ -46,7 +49,12 @@ final class Deck {
         }
 
         Tag.deleteOrphans(among: affectedTags, from: modelContext)
-        modelContext.delete(self)
+
+        if isLastDeckInCategory {
+            modelContext.delete(parentCategory)
+        } else {
+            modelContext.delete(self)
+        }
 
         do {
             try modelContext.save()
