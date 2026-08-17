@@ -23,6 +23,7 @@ struct DeckView: View {
     @Environment(\.dismiss) private var dismiss
 
     @State private var isPresentingCardEditor = false
+    @State private var cardToEdit: Card?
     
     @Bindable var deck: Deck
     
@@ -39,8 +40,8 @@ struct DeckView: View {
                 .enclosingScrollTopEdgePinned()
                 
                 ForEach(deck.cards) { card in
-                    NavigationLink {
-                        CardEditor(deck: deck, card: card)
+                    Button {
+                        cardToEdit = card
                     } label: {
                         CardRow(card: card)
                     }
@@ -60,6 +61,9 @@ struct DeckView: View {
         .navigationLinkIndicatorVisibility(.hidden)
         .navigationDestination(isPresented: $isPresentingCardEditor) {
             CardEditor(deck: deck)
+        }
+        .navigationDestination(item: $cardToEdit) { card in
+            CardEditor(deck: deck, card: card)
         }
         .scrollIndicators(.hidden)
         .toolbar {
