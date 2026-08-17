@@ -23,6 +23,9 @@ struct Decks: View {
 
     @State private var isPresentingDeckEditor = false
     @State private var presentedDeck: Deck?
+    @State private var deckToEdit: Deck?
+    @State private var deckToDelete: Deck?
+    @State private var deckActionErrorMessage: String?
     
     
     // MARK: - Body
@@ -34,7 +37,9 @@ struct Decks: View {
                     if !favoriteDecks.isEmpty {
                         CategorySectionView(
                             title: "Favorite",
-                            decks: favoriteDecks
+                            decks: favoriteDecks,
+                            onEditDeck: editDeck,
+                            onDeleteDeck: confirmDeckDeletion
                         )
                     }
                     
@@ -46,6 +51,8 @@ struct Decks: View {
                             decks: category.decks.sorted {
                                 $0.updatedAt > $1.updatedAt
                             },
+                            onEditDeck: editDeck,
+                            onDeleteDeck: confirmDeckDeletion,
                             onRename: {
                                 categoryAction = .rename(category)
                             },
@@ -57,6 +64,7 @@ struct Decks: View {
                 }
                 .enclosingScrollTopEdgePinned()
             }
+            .scrollClipDisabled()
             .padding(.horizontal)
             .navigationDestination(item: $presentedDeck) { deck in
                 DeckView(deck: deck)
@@ -68,6 +76,32 @@ struct Decks: View {
                     }
                 }
                 .interactiveDismissDisabled()
+            }
+            .sheet(item: $deckToEdit) { deck in
+                NavigationStack {
+                    DeckEditor(deck: deck, showsCancelButton: true)
+                }
+            }
+            .alert(
+                "Delete Deck?",
+                isPresented: isDeckDeletionPresented,
+                presenting: deckToDelete
+            ) { deck in
+                Button("Cancel", role: .cancel) {}
+
+                Button("Delete", role: .destructive) {
+                    deleteDeck(deck)
+                }
+            } message: { deck in
+                Text("The deck “\(deck.title)” and its \(deck.cards.count) cards will be permanently deleted.")
+            }
+            .alert(
+                "Couldn’t Delete Deck",
+                isPresented: isDeckActionErrorPresented
+            ) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text(deckActionErrorMessage ?? "")
             }
             .categoryActions(
                 action: $categoryAction,
@@ -129,6 +163,58 @@ struct Decks: View {
             presentedDeck = deck
         }
     }
+
+    private func editDeck(_ deck: Deck) {
+        deckToEdit = deck
+    }
+
+    private func confirmDeckDeletion(_ deck: Deck) {
+        deckToDelete = deck
+    }
+
+    private func deleteDeck(_ deck: Deck) {
+        let affectedTags = deck.cards.flatMap(\.tags)
+
+        for card in deck.cards {
+            card.tags.removeAll()
+        }
+
+        Tag.deleteOrphans(among: affectedTags, from: modelContext)
+        modelContext.delete(deck)
+
+        do {
+            try modelContext.save()
+        } catch {
+            modelContext.rollback()
+
+            Task { @MainActor in
+                await Task.yield()
+                deckActionErrorMessage = "Couldn’t delete the deck. Please try again."
+            }
+        }
+    }
+
+    private var isDeckDeletionPresented: Binding<Bool> {
+        Binding(
+            get: { deckToDelete != nil },
+            set: { isPresented in
+                if !isPresented {
+                    deckToDelete = nil
+                }
+            }
+        )
+    }
+
+    private var isDeckActionErrorPresented: Binding<Bool> {
+        Binding(
+            get: { deckActionErrorMessage != nil },
+            set: { isPresented in
+                if !isPresented {
+                    deckActionErrorMessage = nil
+                }
+            }
+        )
+    }
     
 }
 
@@ -138,5 +224,6 @@ struct Decks: View {
 
 #Preview {
     Decks()
+        .environment(AppSettingsStore())
         .modelContainer(PreviewSampleData.shared.modelContainer)
 }

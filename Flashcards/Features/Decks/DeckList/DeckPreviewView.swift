@@ -104,7 +104,15 @@ struct DeckPreviewView: View {
             }
             .padding(.bottom, Constants.bottomPadding)
         }
+        .background(
+            .background,
+            in: RoundedRectangle(cornerRadius: Constants.cornerRadius)
+        )
         .clipShape(RoundedRectangle(cornerRadius: Constants.cornerRadius))
+        .contentShape(
+            .contextMenuPreview,
+            RoundedRectangle(cornerRadius: Constants.cornerRadius)
+        )
         .overlay {
             RoundedRectangle(cornerRadius: Constants.cornerRadius)
                 .stroke(Color.black, lineWidth: 0.2)

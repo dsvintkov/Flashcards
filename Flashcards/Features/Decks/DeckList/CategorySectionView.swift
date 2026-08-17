@@ -11,6 +11,8 @@ import SwiftData
 struct CategorySectionView: View {
     let title: String
     let decks: [Deck]
+    let onEditDeck: (Deck) -> Void
+    let onDeleteDeck: (Deck) -> Void
     
     var onRename: (() -> Void)?
     var onDelete: (() -> Void)?
@@ -65,11 +67,28 @@ struct CategorySectionView: View {
                                 .frame(width: 180)
                         }
                         .buttonStyle(.plain)
+                        .contextMenu {
+                            Button {
+                                onEditDeck(deck)
+                            } label: {
+                                Label("Edit", systemImage: "pencil")
+                            }
+
+                            Divider()
+
+                            Button(role: .destructive) {
+                                onDeleteDeck(deck)
+                            } label: {
+                                Label("Delete", systemImage: "trash")
+                            }
+                        }
                     }
                 }
             }
+            .scrollClipDisabled()
         }
     }
+
 }
 
 
@@ -83,9 +102,12 @@ struct CategorySectionView: View {
         CategorySectionView(
             title: category.name,
             decks: category.decks,
+            onEditDeck: { _ in },
+            onDeleteDeck: { _ in },
             onRename: {},
             onDelete: {}
         )
-            .modelContainer(PreviewSampleData.shared.modelContainer)
+        .environment(AppSettingsStore())
+        .modelContainer(PreviewSampleData.shared.modelContainer)
     }
 }

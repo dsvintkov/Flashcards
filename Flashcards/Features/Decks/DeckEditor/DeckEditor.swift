@@ -21,6 +21,7 @@ struct DeckEditor: View {
 
     private let deck: Deck?
     private let onDeckCreated: ((Deck) -> Void)?
+    private let showsCancelButton: Bool
 
     @State private var title: String
     @State private var imageData: Data?
@@ -37,15 +38,17 @@ struct DeckEditor: View {
     init(onDeckCreated: ((Deck) -> Void)? = nil) {
         self.deck = nil
         self.onDeckCreated = onDeckCreated
+        self.showsCancelButton = true
         _title = State(initialValue: "")
         _imageData = State(initialValue: nil)
         _categorySelectionMode = State(initialValue: .existing)
         _selectedCategoryID = State(initialValue: nil)
     }
 
-    init(deck: Deck) {
+    init(deck: Deck, showsCancelButton: Bool = false) {
         self.deck = deck
         self.onDeckCreated = nil
+        self.showsCancelButton = showsCancelButton
         _title = State(initialValue: deck.title)
         _imageData = State(initialValue: deck.imageData)
         _categorySelectionMode = State(initialValue: .existing)
@@ -126,7 +129,7 @@ struct DeckEditor: View {
 
     @ToolbarContentBuilder
     private var editorToolbar: some ToolbarContent {
-        if deck == nil {
+        if showsCancelButton {
             ToolbarItem(placement: .cancellationAction) {
                 Button("Cancel") {
                     dismiss()
