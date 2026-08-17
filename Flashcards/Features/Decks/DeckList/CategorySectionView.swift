@@ -67,6 +67,13 @@ struct CategorySectionView: View {
                                 .frame(width: 180)
                         }
                         .buttonStyle(.plain)
+                        .transition(
+                            .asymmetric(
+                                insertion: .identity,
+                                removal: .scale(scale: 0.92)
+                                    .combined(with: .opacity)
+                            )
+                        )
                         .contextMenu {
                             Button {
                                 onEditDeck(deck)
@@ -84,6 +91,10 @@ struct CategorySectionView: View {
                         }
                     }
                 }
+                .animation(
+                    DeckAnimation.removal,
+                    value: decks.map(\.id)
+                )
             }
             .scrollClipDisabled()
         }

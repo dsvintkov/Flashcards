@@ -1,6 +1,16 @@
 import SwiftUI
 import SwiftData
 
+enum DeckAnimation {
+    static let removal = Animation.spring(
+        response: 0.4,
+        dampingFraction: 0.86,
+        blendDuration: 0.12
+    )
+}
+
+
+
 enum DeckAction: Identifiable {
     case edit(Deck)
     case delete(Deck)
@@ -123,19 +133,18 @@ private extension DeckActionsModifier {
 // MARK: - Actions
 private extension DeckActionsModifier {
     func delete(_ deck: Deck) {
-        do {
-            try deck.delete(from: modelContext)
-            action = nil
+        action = nil
 
-            Task { @MainActor in
-                await Task.yield()
+        Task { @MainActor in
+            await Task.yield()
+
+            do {
+                try withAnimation(DeckAnimation.removal) {
+                    try deck.delete(from: modelContext)
+                }
+
                 onDeckDeleted?()
-            }
-        } catch {
-            action = nil
-
-            Task { @MainActor in
-                await Task.yield()
+            } catch {
                 errorMessage = "Couldn’t delete the deck. Please try again."
             }
         }

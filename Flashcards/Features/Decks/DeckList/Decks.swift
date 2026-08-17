@@ -31,6 +31,8 @@ struct Decks: View {
         NavigationStack {
             ScrollView(showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 24) {
+                    newDeckAction
+                    
                     if !favoriteDecks.isEmpty {
                         CategorySectionView(
                             title: "Favorite",
@@ -38,9 +40,10 @@ struct Decks: View {
                             onEditDeck: editDeck,
                             onDeleteDeck: confirmDeckDeletion
                         )
+                        .transition(
+                            .opacity.combined(with: .blurReplace)
+                        )
                     }
-                    
-                    newDeckAction
                     
                     ForEach(categories) { category in
                         CategorySectionView(
@@ -59,6 +62,10 @@ struct Decks: View {
                         )
                     }
                 }
+                .animation(
+                    DeckAnimation.removal,
+                    value: favoriteDecks.map(\.id)
+                )
                 .enclosingScrollTopEdgePinned()
             }
             .scrollClipDisabled()
