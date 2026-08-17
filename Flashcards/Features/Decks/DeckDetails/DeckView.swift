@@ -107,6 +107,7 @@ struct DeckView: View {
 #Preview {
     NavigationStack {
         DeckView(deck: PreviewSampleData.shared.deck)
+            .environment(AppSettingsStore())
             .modelContainer(PreviewSampleData.shared.modelContainer)
     }
 }

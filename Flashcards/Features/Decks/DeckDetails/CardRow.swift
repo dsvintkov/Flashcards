@@ -13,7 +13,8 @@ struct CardRow: View {
     // MARK: - Private Constants
     private enum Constants {
         static let padding: CGFloat = 8
-        static let spacing: CGFloat = 8
+        static let contentSpacing: CGFloat = 10
+        static let textSpacing: CGFloat = 8
         static let cornerRadius: CGFloat = 10
         
         static let shadowColor: Color = .black.opacity(0.15)
@@ -25,16 +26,26 @@ struct CardRow: View {
     
     
     // MARK: - Properties
+    @Environment(AppSettingsStore.self) private var settings
+
     let card: Card
     
     
     // MARK: - Body
     var body: some View {
-        VStack(alignment: .leading, spacing: Constants.spacing) {
-            Text(card.front)
-                .bold()
-            
-            Text(card.back)
+        HStack(spacing: Constants.contentSpacing) {
+            CardStudyProgressIndicator(
+                progress: card.progress,
+                stageCount: settings.repetition.stageCount
+            )
+
+            VStack(alignment: .leading, spacing: Constants.textSpacing) {
+                Text(card.front)
+                    .bold()
+
+                Text(card.back)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(Constants.padding)
@@ -55,7 +66,12 @@ struct CardRow: View {
     }
 }
 
+
+
+
+
 #Preview {
     CardRow(card: PreviewSampleData.shared.cards.first!)
+        .environment(AppSettingsStore())
         .modelContainer(PreviewSampleData.shared.modelContainer)
 }

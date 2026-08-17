@@ -35,6 +35,7 @@
 		007E386F302372D80081AB0A /* TypingSessionState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 007E386E302372D80081AB0A /* TypingSessionState.swift */; };
 		007E387230239FD90081AB0A /* HighlightedText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 007E387130239FD90081AB0A /* HighlightedText.swift */; };
 		009FBCCA301778B700A396D6 /* CardProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 009FBCC9301778B700A396D6 /* CardProgress.swift */; };
+		00AAC77330337BC400350CA6 /* CardStudyProgressIndicator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00AAC77230337BC400350CA6 /* CardStudyProgressIndicator.swift */; };
 		00B5AEF83006403D00AFEB5E /* CategoryActionsModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00B5AEF73006403D00AFEB5E /* CategoryActionsModifier.swift */; };
 		00B5AEFC300663CD00AFEB5E /* CardColor+SwiftUI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00B5AEFB300663CD00AFEB5E /* CardColor+SwiftUI.swift */; };
 		00B5AEFE3006652500AFEB5E /* CardColorPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00B5AEFD3006652500AFEB5E /* CardColorPicker.swift */; };
@@ -143,6 +144,7 @@
 		007E386E302372D80081AB0A /* TypingSessionState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TypingSessionState.swift; sourceTree = "<group>"; };
 		007E387130239FD90081AB0A /* HighlightedText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HighlightedText.swift; sourceTree = "<group>"; };
 		009FBCC9301778B700A396D6 /* CardProgress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardProgress.swift; sourceTree = "<group>"; };
+		00AAC77230337BC400350CA6 /* CardStudyProgressIndicator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardStudyProgressIndicator.swift; sourceTree = "<group>"; };
 		00B5AEF73006403D00AFEB5E /* CategoryActionsModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryActionsModifier.swift; sourceTree = "<group>"; };
 		00B5AEFB300663CD00AFEB5E /* CardColor+SwiftUI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CardColor+SwiftUI.swift"; sourceTree = "<group>"; };
 		00B5AEFD3006652500AFEB5E /* CardColorPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardColorPicker.swift; sourceTree = "<group>"; };
@@ -161,7 +163,6 @@
 		00C2B4112FFFD0BE00D12813 /* FavoriteButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteButton.swift; sourceTree = "<group>"; };
 		00C2B4142FFFD75200D12813 /* DeckEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeckEditor.swift; sourceTree = "<group>"; };
 		00C2B4162FFFD90000D12813 /* StoredImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoredImage.swift; sourceTree = "<group>"; };
-		DA1000020000000000000002 /* DeckActionsModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeckActionsModifier.swift; sourceTree = "<group>"; };
 		00C694E4300F8BA700C4C84A /* MultipleChoiceSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultipleChoiceSettingsView.swift; sourceTree = "<group>"; };
 		00C694EB300F972700C4C84A /* MultipleChoiceSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultipleChoiceSettings.swift; sourceTree = "<group>"; };
 		00C694EC300F972700C4C84A /* PracticeModesSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeModesSettings.swift; sourceTree = "<group>"; };
@@ -211,6 +212,7 @@
 		D10000020000000000000002 /* Tag.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tag.swift; sourceTree = "<group>"; };
 		D10000040000000000000004 /* FlowLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlowLayout.swift; sourceTree = "<group>"; };
 		D20000020000000000000002 /* RepetitionSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RepetitionSettings.swift; sourceTree = "<group>"; };
+		DA1000020000000000000002 /* DeckActionsModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeckActionsModifier.swift; sourceTree = "<group>"; };
 		E10000030000000000000003 /* TextAnswerEvaluation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextAnswerEvaluation.swift; sourceTree = "<group>"; };
 		E10000040000000000000004 /* TextAnswerEvaluator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextAnswerEvaluator.swift; sourceTree = "<group>"; };
 		F10000020000000000000002 /* TypingPromptCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TypingPromptCard.swift; sourceTree = "<group>"; };
@@ -330,6 +332,7 @@
 				00C2B4042FFFD0A200D12813 /* DeckHeaderView.swift */,
 				00C2B4022FFFD0A200D12813 /* CardRow.swift */,
 				005072F930012EF700FE5A26 /* AddCardButton.swift */,
+				00AAC77230337BC400350CA6 /* CardStudyProgressIndicator.swift */,
 			);
 			path = DeckDetails;
 			sourceTree = "<group>";
@@ -799,6 +802,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				00AAC77330337BC400350CA6 /* CardStudyProgressIndicator.swift in Sources */,
 				001BD49B2FF53172000DB867 /* ContentView.swift in Sources */,
 				D20000010000000000000001 /* RepetitionSettings.swift in Sources */,
 				0058CDDF301BB2600058CE91 /* StudyStatus.swift in Sources */,
