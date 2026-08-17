@@ -20,6 +20,7 @@ struct DeckView: View {
     
     // MARK: - Properties
     @Environment(\.modelContext) private var context
+    @Environment(\.dismiss) private var dismiss
 
     @State private var isPresentingCardEditor = false
     
@@ -66,7 +67,10 @@ struct DeckView: View {
                 FavoriteButton(isFavorite: $deck.isFavorite)
                 
                 NavigationLink {
-                    DeckEditor(deck: deck)
+                    DeckEditor(
+                        deck: deck,
+                        onDeckDeleted: { dismiss() }
+                    )
                 } label: {
                     Label("Edit", systemImage: "pencil")
                 }

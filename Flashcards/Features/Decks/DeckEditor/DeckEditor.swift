@@ -21,6 +21,7 @@ struct DeckEditor: View {
 
     private let deck: Deck?
     private let onDeckCreated: ((Deck) -> Void)?
+    private let onDeckDeleted: (() -> Void)?
     private let showsCancelButton: Bool
 
     @State private var title: String
@@ -31,13 +32,14 @@ struct DeckEditor: View {
     @State private var newCategoryName = ""
     
     @State private var isLoadingPhoto = false
+    @State private var deckAction: DeckAction?
 
 
-    // MARK: - Init
-
+    // MARK: - Initialization
     init(onDeckCreated: ((Deck) -> Void)? = nil) {
         self.deck = nil
         self.onDeckCreated = onDeckCreated
+        self.onDeckDeleted = nil
         self.showsCancelButton = true
         _title = State(initialValue: "")
         _imageData = State(initialValue: nil)
@@ -45,9 +47,14 @@ struct DeckEditor: View {
         _selectedCategoryID = State(initialValue: nil)
     }
 
-    init(deck: Deck, showsCancelButton: Bool = false) {
+    init(
+        deck: Deck,
+        showsCancelButton: Bool = false,
+        onDeckDeleted: (() -> Void)? = nil
+    ) {
         self.deck = deck
         self.onDeckCreated = nil
+        self.onDeckDeleted = onDeckDeleted
         self.showsCancelButton = showsCancelButton
         _title = State(initialValue: deck.title)
         _imageData = State(initialValue: deck.imageData)
@@ -57,7 +64,6 @@ struct DeckEditor: View {
 
 
     // MARK: - Body
-    
     var body: some View {
         Form {
             detailsSection
@@ -72,11 +78,14 @@ struct DeckEditor: View {
         .onAppear {
             prepareCategorySelectionIfNeeded()
         }
+        .deckActions(
+            action: $deckAction,
+            onDeckDeleted: handleDeckDeleted
+        )
     }
 
 
     // MARK: - Content
-
     private var detailsSection: some View {
         Section {
             PhotoPickerView(imageData: $imageData, isLoading: $isLoadingPhoto) { imageData in
@@ -86,8 +95,10 @@ struct DeckEditor: View {
                     .frame(height: 220)
                     .clipShape(RoundedRectangle(cornerRadius: 16))
             }
-            
+
             TextField("Title", text: $title)
+
+            if deck != nil { deleteButton }
         }
     }
 
@@ -124,9 +135,20 @@ struct DeckEditor: View {
         }
     }
 
+    private var deleteButton: some View {
+        Button(role: .destructive) {
+            if let deck {
+                deckAction = .delete(deck)
+            }
+        } label: {
+            Label("Delete Deck", systemImage: "trash")
+                .foregroundStyle(.red)
+                .frame(maxWidth: .infinity)
+        }
+    }
+
 
     // MARK: - Toolbar
-
     @ToolbarContentBuilder
     private var editorToolbar: some ToolbarContent {
         if showsCancelButton {
@@ -145,7 +167,6 @@ struct DeckEditor: View {
     
     
     // MARK: - Private Methods
-
     private func save() {
         let cleanTitle = title.trimmingCharacters(in: .whitespacesAndNewlines)
         guard let selectedCategory = resolveSelectedCategory() else { return }
@@ -219,10 +240,17 @@ struct DeckEditor: View {
             categorySelectionMode = .new
         }
     }
+
+    private func handleDeckDeleted() {
+        if let onDeckDeleted {
+            onDeckDeleted()
+        } else {
+            dismiss()
+        }
+    }
     
     
     // MARK: - Helpers
-    
     private var canSave: Bool {
         let hasTitle = !title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
 
@@ -235,7 +263,7 @@ struct DeckEditor: View {
 
         return hasTitle && hasCategory && !isLoadingPhoto
     }
-    
+
 }
 
 

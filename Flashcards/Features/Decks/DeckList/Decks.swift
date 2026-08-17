@@ -9,7 +9,6 @@ import SwiftUI
 import SwiftData
 
 struct Decks: View {
-    @Environment(\.modelContext) private var modelContext
     @Query(sort: \Category.name) private var categories: [Category]
     
     @Query(
@@ -23,9 +22,7 @@ struct Decks: View {
 
     @State private var isPresentingDeckEditor = false
     @State private var presentedDeck: Deck?
-    @State private var deckToEdit: Deck?
-    @State private var deckToDelete: Deck?
-    @State private var deckActionErrorMessage: String?
+    @State private var deckAction: DeckAction?
     
     
     // MARK: - Body
@@ -77,32 +74,7 @@ struct Decks: View {
                 }
                 .interactiveDismissDisabled()
             }
-            .sheet(item: $deckToEdit) { deck in
-                NavigationStack {
-                    DeckEditor(deck: deck, showsCancelButton: true)
-                }
-            }
-            .alert(
-                "Delete Deck?",
-                isPresented: isDeckDeletionPresented,
-                presenting: deckToDelete
-            ) { deck in
-                Button("Cancel", role: .cancel) {}
-
-                Button("Delete", role: .destructive) {
-                    deleteDeck(deck)
-                }
-            } message: { deck in
-                Text("The deck “\(deck.title)” and its \(deck.cards.count) cards will be permanently deleted.")
-            }
-            .alert(
-                "Couldn’t Delete Deck",
-                isPresented: isDeckActionErrorPresented
-            ) {
-                Button("OK", role: .cancel) {}
-            } message: {
-                Text(deckActionErrorMessage ?? "")
-            }
+            .deckActions(action: $deckAction)
             .categoryActions(
                 action: $categoryAction,
                 categories: categories
@@ -165,55 +137,11 @@ struct Decks: View {
     }
 
     private func editDeck(_ deck: Deck) {
-        deckToEdit = deck
+        deckAction = .edit(deck)
     }
 
     private func confirmDeckDeletion(_ deck: Deck) {
-        deckToDelete = deck
-    }
-
-    private func deleteDeck(_ deck: Deck) {
-        let affectedTags = deck.cards.flatMap(\.tags)
-
-        for card in deck.cards {
-            card.tags.removeAll()
-        }
-
-        Tag.deleteOrphans(among: affectedTags, from: modelContext)
-        modelContext.delete(deck)
-
-        do {
-            try modelContext.save()
-        } catch {
-            modelContext.rollback()
-
-            Task { @MainActor in
-                await Task.yield()
-                deckActionErrorMessage = "Couldn’t delete the deck. Please try again."
-            }
-        }
-    }
-
-    private var isDeckDeletionPresented: Binding<Bool> {
-        Binding(
-            get: { deckToDelete != nil },
-            set: { isPresented in
-                if !isPresented {
-                    deckToDelete = nil
-                }
-            }
-        )
-    }
-
-    private var isDeckActionErrorPresented: Binding<Bool> {
-        Binding(
-            get: { deckActionErrorMessage != nil },
-            set: { isPresented in
-                if !isPresented {
-                    deckActionErrorMessage = nil
-                }
-            }
-        )
+        deckAction = .delete(deck)
     }
     
 }

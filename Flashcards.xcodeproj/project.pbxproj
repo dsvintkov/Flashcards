@@ -102,6 +102,7 @@
 		D10000010000000000000001 /* Tag.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10000020000000000000002 /* Tag.swift */; };
 		D10000030000000000000003 /* FlowLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10000040000000000000004 /* FlowLayout.swift */; };
 		D20000010000000000000001 /* RepetitionSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = D20000020000000000000002 /* RepetitionSettings.swift */; };
+		DA1000010000000000000001 /* DeckActionsModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA1000020000000000000002 /* DeckActionsModifier.swift */; };
 		E10000010000000000000001 /* TextAnswerEvaluation.swift in Sources */ = {isa = PBXBuildFile; fileRef = E10000030000000000000003 /* TextAnswerEvaluation.swift */; };
 		E10000020000000000000002 /* TextAnswerEvaluator.swift in Sources */ = {isa = PBXBuildFile; fileRef = E10000040000000000000004 /* TextAnswerEvaluator.swift */; };
 		F10000010000000000000001 /* TypingPromptCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000020000000000000002 /* TypingPromptCard.swift */; };
@@ -160,6 +161,7 @@
 		00C2B4112FFFD0BE00D12813 /* FavoriteButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteButton.swift; sourceTree = "<group>"; };
 		00C2B4142FFFD75200D12813 /* DeckEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeckEditor.swift; sourceTree = "<group>"; };
 		00C2B4162FFFD90000D12813 /* StoredImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoredImage.swift; sourceTree = "<group>"; };
+		DA1000020000000000000002 /* DeckActionsModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeckActionsModifier.swift; sourceTree = "<group>"; };
 		00C694E4300F8BA700C4C84A /* MultipleChoiceSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultipleChoiceSettingsView.swift; sourceTree = "<group>"; };
 		00C694EB300F972700C4C84A /* MultipleChoiceSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultipleChoiceSettings.swift; sourceTree = "<group>"; };
 		00C694EC300F972700C4C84A /* PracticeModesSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeModesSettings.swift; sourceTree = "<group>"; };
@@ -573,6 +575,7 @@
 		00C2B4132FFFD49B00D12813 /* Shared */ = {
 			isa = PBXGroup;
 			children = (
+				DA1000020000000000000002 /* DeckActionsModifier.swift */,
 				003AE36B3004FBB600ADB9FB /* PhotoPickerView.swift */,
 				00C2B4112FFFD0BE00D12813 /* FavoriteButton.swift */,
 				00C2B4162FFFD90000D12813 /* StoredImage.swift */,
@@ -808,6 +811,7 @@
 				0065A7033008F41B003C255A /* FlashcardContent.swift in Sources */,
 				00C694F9300F987F00C4C84A /* IntSettingRules.swift in Sources */,
 				00B5AEF83006403D00AFEB5E /* CategoryActionsModifier.swift in Sources */,
+				DA1000010000000000000001 /* DeckActionsModifier.swift in Sources */,
 				00C694E5300F8BA700C4C84A /* MultipleChoiceSettingsView.swift in Sources */,
 				00C2B40B2FFFD0A200D12813 /* CategorySectionView.swift in Sources */,
 				00C2B40C2FFFD0A200D12813 /* DeckHeaderView.swift in Sources */,

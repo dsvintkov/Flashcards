@@ -23,8 +23,7 @@ final class Deck {
     var cards: [Card] = []
     
     
-    // MARK: - Init
-    
+    // MARK: - Initialization
     init(
         title: String,
         imageData: Data? = nil,
@@ -36,10 +35,29 @@ final class Deck {
         self.createdAt = Date()
         self.updatedAt = Date()
     }
+
+
+    // MARK: - Lifecycle
+    func delete(from modelContext: ModelContext) throws {
+        let affectedTags = cards.flatMap(\.tags)
+
+        for card in cards {
+            card.tags.removeAll()
+        }
+
+        Tag.deleteOrphans(among: affectedTags, from: modelContext)
+        modelContext.delete(self)
+
+        do {
+            try modelContext.save()
+        } catch {
+            modelContext.rollback()
+            throw error
+        }
+    }
     
     
     // MARK: - Sample Data
-    
     static let sampleData: [Deck] = [
         Deck(title: "Phrasal Verbs", category: Category.sampleData[0]),
         Deck(title: "Irregular Verbs", category: Category.sampleData[0]),
