@@ -77,13 +77,7 @@ struct DeckPreviewView: View {
     var body: some View {
         VStack(spacing: Constants.verticalSpacing) {
             ZStack(alignment: .topTrailing) {
-                StoredImage(
-                    imageData: deck.imageData,
-                    fallback: Image(AppAssets.Images.fallbackDeckCover)
-                )
-                .scaledToFit()
-                .frame(height: Constants.coverImageHeight)
-                .frame(maxWidth: .infinity)
+                deckCover
                 
                 FavoriteButton(isFavorite: $deck.isFavorite)
                     .padding(Constants.favoriteDeckImagePadding)
@@ -118,6 +112,27 @@ struct DeckPreviewView: View {
                 .stroke(Color.black, lineWidth: 0.2)
         }
     }
+
+
+    // MARK: - Cover
+    private var deckCover: some View {
+        GeometryReader { proxy in
+            coverImage
+                .frame(
+                    width: proxy.size.width,
+                    height: proxy.size.height
+                )
+        }
+        .frame(height: Constants.coverImageHeight)
+    }
+
+    private var coverImage: some View {
+        StoredImage(
+            imageData: deck.imageData,
+            fallback: Image(AppAssets.Images.fallbackDeckCover)
+        )
+    }
+    
 }
 
 
@@ -126,6 +141,7 @@ struct DeckPreviewView: View {
 
 #Preview {
     DeckPreviewView(deck: PreviewSampleData.shared.deck)
+        .frame(width: 200)
         .environment(AppSettingsStore())
         .modelContainer(PreviewSampleData.shared.modelContainer)
 }
