@@ -24,6 +24,9 @@ struct DeckView: View {
 
     @State private var isPresentingCardEditor = false
     @State private var cardToEdit: Card?
+
+    @AppStorage("deckCardSortOption")
+    private var storedSortOption = CardSortOption.progress.rawValue
     
     @Bindable var deck: Deck
     
@@ -33,13 +36,16 @@ struct DeckView: View {
     var body: some View {
         List {
             Group {
-                DeckHeaderView(deck: deck) {
+                DeckHeaderView(
+                    deck: deck,
+                    sortOption: sortOptionBinding
+                ) {
                     isPresentingCardEditor = true
                 }
                 .padding(.bottom, Constants.headerBottomPadding)
                 .enclosingScrollTopEdgePinned()
                 
-                ForEach(deck.cards) { card in
+                ForEach(sortedCards) { card in
                     Button {
                         cardToEdit = card
                     } label: {
@@ -84,10 +90,13 @@ struct DeckView: View {
     
     
     // MARK: - Actions
-    
     private func deleteCard(indexes: IndexSet) {
-        for index in indexes {
-            let card = deck.cards[index]
+        let visibleCards = sortedCards
+        let cardsToDelete = indexes.compactMap { index in
+            visibleCards.indices.contains(index) ? visibleCards[index] : nil
+        }
+
+        for card in cardsToDelete {
             let affectedTags = card.tags
 
             card.tags.removeAll()
@@ -96,6 +105,27 @@ struct DeckView: View {
         }
 
         deck.updatedAt = Date()
+    }
+
+
+    // MARK: - Sorting
+    private var sortOption: CardSortOption {
+        CardSortOption(rawValue: storedSortOption) ?? .progress
+    }
+
+    private var sortOptionBinding: Binding<CardSortOption> {
+        Binding(
+            get: { sortOption },
+            set: { option in
+                withAnimation(.smooth(duration: 0.3)) {
+                    storedSortOption = option.rawValue
+                }
+            }
+        )
+    }
+
+    private var sortedCards: [Card] {
+        sortOption.sorted(deck.cards)
     }
     
 }

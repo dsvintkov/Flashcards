@@ -9,13 +9,15 @@ import SwiftUI
 import SwiftData
 
 struct DeckHeaderView: View {
-    let deck: Deck
     
+    // MARK: - Properties
+    let deck: Deck
+    @Binding var sortOption: CardSortOption
+
     var onAddCard: () -> Void
 
 
     // MARK: - Body
-
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             StoredImage(
@@ -28,14 +30,21 @@ struct DeckHeaderView: View {
             .padding(.bottom, 8)
             
             HStack {
-                VStack(alignment: .leading) {
+                VStack(alignment: .leading, spacing: 4) {
                     Text(deck.title)
-                        .font(.title)
-                    
-                    Text("\(deck.cards.count) words")
-                        .foregroundStyle(.gray)
+                        .font(.title.bold())
+
+                    HStack(spacing: 6) {
+                        Text("\(deck.cards.count) cards")
+
+                        Text("•")
+                            .accessibilityHidden(true)
+
+                        sortMenu
+                    }
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
                 }
-                .bold()
                 
                 Spacer()
                 
@@ -46,6 +55,29 @@ struct DeckHeaderView: View {
             .padding(.horizontal, 8)
         }
     }
+
+
+    // MARK: - Sorting
+    private var sortMenu: some View {
+        Menu {
+            Picker("Sort Cards", selection: $sortOption) {
+                ForEach(CardSortOption.allCases) { option in
+                    Text(option.title)
+                        .tag(option)
+                }
+            }
+        } label: {
+            HStack(spacing: 3) {
+                Image(systemName: "arrow.up.arrow.down")
+
+                Text(sortOption.title)
+
+                Image(systemName: "chevron.down")
+                    .font(.caption2.bold())
+            }
+        }
+    }
+    
 }
 
 
@@ -53,6 +85,9 @@ struct DeckHeaderView: View {
 
 
 #Preview {
-    DeckHeaderView(deck: PreviewSampleData.shared.deck){}
+    DeckHeaderView(
+        deck: PreviewSampleData.shared.deck,
+        sortOption: .constant(.progress)
+    ) {}
         .modelContainer(PreviewSampleData.shared.modelContainer)
 }
