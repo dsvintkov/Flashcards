@@ -96,11 +96,7 @@ struct DeckPreviewView: View {
                 }
             }
             
-            Text(deck.title)
-                .font(.headline)
-                .lineLimit(Constants.titleLineLimit)
-                .multilineTextAlignment(.center)
-                .frame(maxWidth: .infinity)
+            deckTitle
             
             TimelineView(.explicit(statisticsUpdateDates)) { context in
                 DeckStatsView(
@@ -144,6 +140,25 @@ struct DeckPreviewView: View {
             imageData: deck.imageData,
             fallback: Image(AppAssets.Images.fallbackDeckCover)
         )
+    }
+
+
+    // MARK: - Title
+
+    private var deckTitle: some View {
+        ZStack(alignment: .center) {
+            Text("A\nA")
+                .font(.headline)
+                .hidden()
+                .accessibilityHidden(true)
+
+            Text(deck.title)
+                .font(.headline)
+                .lineLimit(Constants.titleLineLimit)
+                .truncationMode(.tail)
+                .multilineTextAlignment(.center)
+        }
+        .frame(maxWidth: .infinity)
     }
     
 }
