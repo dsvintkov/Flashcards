@@ -26,6 +26,9 @@ struct DeckPreviewView: View {
     
     // MARK: - Properties
     @Environment(AppSettingsStore.self) private var settings
+
+    @ScaledMetric(relativeTo: .body)
+    private var coverImageHeight = Constants.coverImageHeight
     
     @Bindable var deck: Deck
 
@@ -132,7 +135,7 @@ struct DeckPreviewView: View {
                     height: proxy.size.height
                 )
         }
-        .frame(height: Constants.coverImageHeight)
+        .frame(height: coverImageHeight)
     }
 
     private var coverImage: some View {
@@ -144,7 +147,6 @@ struct DeckPreviewView: View {
 
 
     // MARK: - Title
-
     private var deckTitle: some View {
         ZStack(alignment: .center) {
             Text("A\nA")

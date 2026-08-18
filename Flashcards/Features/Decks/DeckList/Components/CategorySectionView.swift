@@ -9,6 +9,21 @@ import SwiftUI
 import SwiftData
 
 struct CategorySectionView: View {
+
+    // MARK: - Private Constants
+    private enum Constants {
+        static let deckPreviewWidth: CGFloat = 190
+        static let deckSpacing: CGFloat = 12
+    }
+
+
+    // MARK: - Properties
+    @ScaledMetric(relativeTo: .body)
+    private var deckPreviewWidth = Constants.deckPreviewWidth
+
+    @ScaledMetric(relativeTo: .body)
+    private var deckSpacing = Constants.deckSpacing
+
     let title: String
     let decks: [Deck]
     let onEditDeck: (Deck) -> Void
@@ -23,7 +38,6 @@ struct CategorySectionView: View {
     
     
     // MARK: - Body
-    
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
@@ -58,13 +72,14 @@ struct CategorySectionView: View {
             }
             
             ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 12) {
+                HStack(spacing: deckSpacing) {
                     ForEach(decks) { deck in
                         NavigationLink {
                             DeckView(deck: deck)
                         } label: {
                             DeckPreviewView(deck: deck)
-                                .frame(width: 180)
+                                .frame(width: deckPreviewWidth)
+                                .clipped()
                         }
                         .buttonStyle(.plain)
                         .transition(
