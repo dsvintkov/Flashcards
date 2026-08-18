@@ -9,6 +9,12 @@ import SwiftUI
 import SwiftData
 
 struct DeckHeaderView: View {
+
+    // MARK: - Private Constants
+    private enum Constants {
+        static let coverImageHeight: CGFloat = 300
+    }
+    
     
     // MARK: - Properties
     let deck: Deck
@@ -20,14 +26,8 @@ struct DeckHeaderView: View {
     // MARK: - Body
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            StoredImage(
-                imageData: deck.imageData,
-                fallback: Image(AppAssets.Images.fallbackDeckCover)
-            )
-            .scaledToFit()
-            .frame(maxWidth: .infinity)
-            .frame(height: 300)
-            .padding(.bottom, 8)
+            deckCover
+                .padding(.bottom, 8)
             
             HStack {
                 VStack(alignment: .leading, spacing: 4) {
@@ -54,6 +54,22 @@ struct DeckHeaderView: View {
             }
             .padding(.horizontal, 8)
         }
+    }
+
+
+    // MARK: - Cover
+    private var deckCover: some View {
+        GeometryReader { proxy in
+            StoredImage(
+                imageData: deck.imageData,
+                fallback: Image(AppAssets.Images.fallbackDeckCover)
+            )
+            .frame(
+                width: proxy.size.width,
+                height: proxy.size.height
+            )
+        }
+        .frame(height: Constants.coverImageHeight)
     }
 
 
