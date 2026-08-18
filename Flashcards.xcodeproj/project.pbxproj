@@ -105,6 +105,7 @@
 		D20000010000000000000001 /* RepetitionSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = D20000020000000000000002 /* RepetitionSettings.swift */; };
 		DA1000010000000000000001 /* DeckActionsModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA1000020000000000000002 /* DeckActionsModifier.swift */; };
 		DB1000010000000000000001 /* CardSortOption.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB1000020000000000000002 /* CardSortOption.swift */; };
+		DC1000010000000000000001 /* DeckMasteryProgressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC1000020000000000000002 /* DeckMasteryProgressView.swift */; };
 		E10000010000000000000001 /* TextAnswerEvaluation.swift in Sources */ = {isa = PBXBuildFile; fileRef = E10000030000000000000003 /* TextAnswerEvaluation.swift */; };
 		E10000020000000000000002 /* TextAnswerEvaluator.swift in Sources */ = {isa = PBXBuildFile; fileRef = E10000040000000000000004 /* TextAnswerEvaluator.swift */; };
 		F10000010000000000000001 /* TypingPromptCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000020000000000000002 /* TypingPromptCard.swift */; };
@@ -215,6 +216,7 @@
 		D20000020000000000000002 /* RepetitionSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RepetitionSettings.swift; sourceTree = "<group>"; };
 		DA1000020000000000000002 /* DeckActionsModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeckActionsModifier.swift; sourceTree = "<group>"; };
 		DB1000020000000000000002 /* CardSortOption.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardSortOption.swift; sourceTree = "<group>"; };
+		DC1000020000000000000002 /* DeckMasteryProgressView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeckMasteryProgressView.swift; sourceTree = "<group>"; };
 		E10000030000000000000003 /* TextAnswerEvaluation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextAnswerEvaluation.swift; sourceTree = "<group>"; };
 		E10000040000000000000004 /* TextAnswerEvaluator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextAnswerEvaluator.swift; sourceTree = "<group>"; };
 		F10000020000000000000002 /* TypingPromptCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TypingPromptCard.swift; sourceTree = "<group>"; };
@@ -323,6 +325,7 @@
 				00B5AEF73006403D00AFEB5E /* CategoryActionsModifier.swift */,
 				00C2B4052FFFD0A200D12813 /* DeckPreviewView.swift */,
 				00C2B4072FFFD0A200D12813 /* DeckStatsView.swift */,
+				DC1000020000000000000002 /* DeckMasteryProgressView.swift */,
 			);
 			path = DeckList;
 			sourceTree = "<group>";
@@ -808,6 +811,7 @@
 				00AAC77330337BC400350CA6 /* CardStudyProgressIndicator.swift in Sources */,
 				001BD49B2FF53172000DB867 /* ContentView.swift in Sources */,
 				D20000010000000000000001 /* RepetitionSettings.swift in Sources */,
+				DC1000010000000000000001 /* DeckMasteryProgressView.swift in Sources */,
 				DB1000010000000000000001 /* CardSortOption.swift in Sources */,
 				0058CDDF301BB2600058CE91 /* StudyStatus.swift in Sources */,
 				00C694F1300F974700C4C84A /* MatchingSettings.swift in Sources */,

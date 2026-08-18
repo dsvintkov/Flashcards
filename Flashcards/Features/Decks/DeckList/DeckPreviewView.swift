@@ -71,16 +71,29 @@ struct DeckPreviewView: View {
     private var masteredCardCount: Int {
         deck.cards.filter { $0.progress.status == .mastered }.count
     }
+
+    private var studyableCardCount: Int {
+        deck.cards.filter { $0.progress.status != .retired }.count
+    }
     
     
     // MARK: - Body
     var body: some View {
         VStack(spacing: Constants.verticalSpacing) {
-            ZStack(alignment: .topTrailing) {
-                deckCover
-                
-                FavoriteButton(isFavorite: $deck.isFavorite)
-                    .padding(Constants.favoriteDeckImagePadding)
+            ZStack(alignment: .bottom) {
+                ZStack(alignment: .topTrailing) {
+                    deckCover
+
+                    FavoriteButton(isFavorite: $deck.isFavorite)
+                        .padding(Constants.favoriteDeckImagePadding)
+                }
+
+                if studyableCardCount > 0 {
+                    DeckMasteryProgressView(
+                        masteredCardCount: masteredCardCount,
+                        totalCardCount: studyableCardCount
+                    )
+                }
             }
             
             Text(deck.title)
