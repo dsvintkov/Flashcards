@@ -238,6 +238,28 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		001394983034A9D900A9AF50 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				00C2B4032FFFD0A200D12813 /* CategorySectionView.swift */,
+				00C2B4052FFFD0A200D12813 /* DeckPreviewView.swift */,
+				00C2B4072FFFD0A200D12813 /* DeckStatsView.swift */,
+				DC1000020000000000000002 /* DeckMasteryProgressView.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		001394993034AA0900A9AF50 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				00C2B4042FFFD0A200D12813 /* DeckHeaderView.swift */,
+				00C2B4022FFFD0A200D12813 /* CardRow.swift */,
+				005072F930012EF700FE5A26 /* AddCardButton.swift */,
+				00AAC77230337BC400350CA6 /* CardStudyProgressIndicator.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
 		001BD4802FF53152000DB867 = {
 			isa = PBXGroup;
 			children = (
@@ -321,11 +343,8 @@
 			isa = PBXGroup;
 			children = (
 				00C2B4062FFFD0A200D12813 /* Decks.swift */,
-				00C2B4032FFFD0A200D12813 /* CategorySectionView.swift */,
 				00B5AEF73006403D00AFEB5E /* CategoryActionsModifier.swift */,
-				00C2B4052FFFD0A200D12813 /* DeckPreviewView.swift */,
-				00C2B4072FFFD0A200D12813 /* DeckStatsView.swift */,
-				DC1000020000000000000002 /* DeckMasteryProgressView.swift */,
+				001394983034A9D900A9AF50 /* Components */,
 			);
 			path = DeckList;
 			sourceTree = "<group>";
@@ -334,11 +353,8 @@
 			isa = PBXGroup;
 			children = (
 				00C2B4082FFFD0A200D12813 /* DeckView.swift */,
-				00C2B4042FFFD0A200D12813 /* DeckHeaderView.swift */,
 				DB1000020000000000000002 /* CardSortOption.swift */,
-				00C2B4022FFFD0A200D12813 /* CardRow.swift */,
-				005072F930012EF700FE5A26 /* AddCardButton.swift */,
-				00AAC77230337BC400350CA6 /* CardStudyProgressIndicator.swift */,
+				001394993034AA0900A9AF50 /* Components */,
 			);
 			path = DeckDetails;
 			sourceTree = "<group>";
