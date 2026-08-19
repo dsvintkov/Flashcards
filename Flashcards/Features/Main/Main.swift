@@ -24,10 +24,16 @@ struct Main: View {
     @Environment(\.modelContext) private var modelContext
     
     @Query private var cards: [Card]
+    @Query(sort: \Deck.updatedAt, order: .reverse)
+    private var decks: [Deck]
 
     @State private var selectedPracticeMode: PracticeMode = .recall
     @State private var presentedPractice: PracticeSessionRoute?
+    @State private var deckForNewCard: Deck?
+    @State private var pendingCreatedDeck: Deck?
     @State private var isPracticePickerPresented = false
+    @State private var isDeckEditorPresented = false
+    @State private var isNoDeckAlertPresented = false
 
     private var activeCards: [Card] {
         cards.filter { $0.progress.retiredAt == nil }
@@ -118,6 +124,9 @@ struct Main: View {
             .navigationDestination(item: $presentedPractice) { route in
                 PracticeSessionDestination(route: route)
             }
+            .navigationDestination(item: $deckForNewCard) { deck in
+                CardEditor(deck: deck)
+            }
             .sheet(isPresented: $isPracticePickerPresented) {
                 PracticeModePickerView(
                     purpose: .selection(
@@ -129,6 +138,25 @@ struct Main: View {
                 .presentationDetents([.height(Constants.sheetHeight)])
                 .presentationDragIndicator(.visible)
             }
+            .sheet(
+                isPresented: $isDeckEditorPresented,
+                onDismiss: openCardEditorForCreatedDeck
+            ) {
+                NavigationStack {
+                    DeckEditor(onDeckCreated: handleDeckCreated)
+                }
+                .interactiveDismissDisabled()
+            }
+            .alert(
+                "Create a Deck First",
+                isPresented: $isNoDeckAlertPresented
+            ) {
+                Button("Cancel", role: .cancel) {}
+
+                Button("Create Deck", action: presentDeckEditor)
+            } message: {
+                Text("Every card needs to belong to a deck.")
+            }
         }
     }
 
@@ -136,8 +164,17 @@ struct Main: View {
     // MARK: - Content
     private var cardOverviewSection: some View {
         VStack(alignment: .leading, spacing: Constants.sectionTitleSpacing) {
-            Text("Your cards")
-                .font(.headline)
+            HStack {
+                Text("Your cards")
+                    .font(.headline)
+
+                Spacer()
+
+                Button(action: addCard) {
+                    Label("Add card", systemImage: "plus")
+                        .font(.subheadline.weight(.semibold))
+                }
+            }
 
             CardStudyOverviewView(
                 readyCount: readyCardCount,
@@ -171,6 +208,33 @@ struct Main: View {
 
 
     // MARK: - Actions
+    private func addCard() {
+        guard let defaultDeck = decks.first else {
+            isNoDeckAlertPresented = true
+            return
+        }
+
+        deckForNewCard = defaultDeck
+    }
+
+    private func presentDeckEditor() {
+        Task { @MainActor in
+            await Task.yield()
+            isDeckEditorPresented = true
+        }
+    }
+
+    private func handleDeckCreated(_ deck: Deck) {
+        pendingCreatedDeck = deck
+    }
+
+    private func openCardEditorForCreatedDeck() {
+        guard let deck = pendingCreatedDeck else { return }
+
+        pendingCreatedDeck = nil
+        deckForNewCard = deck
+    }
+
     private func selectPracticeMode(_ mode: PracticeMode) {
         guard settings.practiceModes.isEnabled(mode) else { return }
 
