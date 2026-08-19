@@ -59,10 +59,11 @@ struct TagSelector: View {
     
     // MARK: - Body
     var body: some View {
-        Section("Tags") {
+        VStack(alignment: .leading, spacing: Constants.contentSpacing) {
             tagInput
             tagContent
         }
+        .padding(.vertical, 4)
     }
     
     
@@ -189,10 +190,12 @@ struct TagSelector: View {
     @Previewable @State var pendingTagNames: [String] = []
     
     Form {
-        TagSelector(
-            tags: Tag.sampleData,
-            selectedTagIDs: $selectedTagIDs,
-            pendingTagNames: $pendingTagNames
-        )
+        Section("Details") {
+            TagSelector(
+                tags: Tag.sampleData,
+                selectedTagIDs: $selectedTagIDs,
+                pendingTagNames: $pendingTagNames
+            )
+        }
     }
 }

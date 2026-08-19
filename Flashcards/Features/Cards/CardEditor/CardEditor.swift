@@ -84,19 +84,14 @@ struct CardEditor: View {
     // MARK: - Body
     var body: some View {
         Form {
-            frontSection
+            contentSection
                 .enclosingScrollTopEdgePinned()
-            backSection
-            appearanceSection
-
-            TagSelector(
-                tags: tags,
-                selectedTagIDs: $selectedTagIDs,
-                pendingTagNames: $pendingTagNames
-            )
+            detailsSection
 
             if let card {
-                CardProgressResetSection(card: card)
+                CardManagementSection(card: card) {
+                    dismiss()
+                }
             }
         }
         .navigationTitle(card == nil ? "New Card" : "Edit Card")
@@ -132,8 +127,8 @@ struct CardEditor: View {
 
 
     // MARK: - UI Elements
-    private var frontSection: some View {
-        Section("Front") {
+    private var contentSection: some View {
+        Section("Content") {
             PhotoPickerView(imageData: $imageData, isLoading: $isLoadingPhoto) { imageData in
                 StoredImage(imageData: imageData)
                     .scaledToFill()
@@ -143,19 +138,15 @@ struct CardEditor: View {
             }
 
             TextField("Front", text: $front)
-        }
-    }
 
-    private var backSection: some View {
-        Section("Back") {
             TextField("Back", text: $back)
             TextField("Example", text: $example, axis: .vertical)
                 .lineLimit(3...6)
         }
     }
 
-    private var appearanceSection: some View {
-        Section() {
+    private var detailsSection: some View {
+        Section("Details") {
             deckPicker
 
             HStack {
@@ -165,6 +156,12 @@ struct CardEditor: View {
 
                 CardColorPicker(selection: $selectedColor)
             }
+
+            TagSelector(
+                tags: tags,
+                selectedTagIDs: $selectedTagIDs,
+                pendingTagNames: $pendingTagNames
+            )
         }
     }
 
