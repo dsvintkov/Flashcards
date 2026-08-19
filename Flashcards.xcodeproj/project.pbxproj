@@ -108,6 +108,7 @@
 		DC1000010000000000000001 /* DeckMasteryProgressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC1000020000000000000002 /* DeckMasteryProgressView.swift */; };
 		DD1000010000000000000001 /* DeckPracticeButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD1000020000000000000002 /* DeckPracticeButton.swift */; };
 		DE1000010000000000000001 /* PracticeSessionRoute.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE1000020000000000000002 /* PracticeSessionRoute.swift */; };
+		DF1000010000000000000001 /* CardProgressResetSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF1000020000000000000002 /* CardProgressResetSection.swift */; };
 		E10000010000000000000001 /* TextAnswerEvaluation.swift in Sources */ = {isa = PBXBuildFile; fileRef = E10000030000000000000003 /* TextAnswerEvaluation.swift */; };
 		E10000020000000000000002 /* TextAnswerEvaluator.swift in Sources */ = {isa = PBXBuildFile; fileRef = E10000040000000000000004 /* TextAnswerEvaluator.swift */; };
 		F10000010000000000000001 /* TypingPromptCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000020000000000000002 /* TypingPromptCard.swift */; };
@@ -140,6 +141,7 @@
 		0042EC5B300A70110024EA32 /* IntervalSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntervalSettingsView.swift; sourceTree = "<group>"; };
 		005072F930012EF700FE5A26 /* AddCardButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddCardButton.swift; sourceTree = "<group>"; };
 		005072FD3001374C00FE5A26 /* CardEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardEditor.swift; sourceTree = "<group>"; };
+		DF1000020000000000000002 /* CardProgressResetSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardProgressResetSection.swift; sourceTree = "<group>"; };
 		0058CDDC301BB2100058CE91 /* CardProgressSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardProgressSnapshot.swift; sourceTree = "<group>"; };
 		0058CDDE301BB2600058CE91 /* StudyStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyStatus.swift; sourceTree = "<group>"; };
 		0065A7023008F41B003C255A /* FlashcardContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlashcardContent.swift; sourceTree = "<group>"; };
@@ -376,6 +378,7 @@
 			isa = PBXGroup;
 			children = (
 				005072FD3001374C00FE5A26 /* CardEditor.swift */,
+				DF1000020000000000000002 /* CardProgressResetSection.swift */,
 				003EDE783007E90E004FB337 /* CardPreview.swift */,
 				00B5AEFD3006652500AFEB5E /* CardColorPicker.swift */,
 				003EDE6F3007A000004FB337 /* TagSelector.swift */,
@@ -892,6 +895,7 @@
 				003EDE793007E90E004FB337 /* CardPreview.swift in Sources */,
 				00C2B4172FFFD90000D12813 /* StoredImage.swift in Sources */,
 				005072FE3001374C00FE5A26 /* CardEditor.swift in Sources */,
+				DF1000010000000000000001 /* CardProgressResetSection.swift in Sources */,
 				00C694FC300F9B9300C4C84A /* RecallSettingsView.swift in Sources */,
 				0058CDDD301BB2100058CE91 /* CardProgressSnapshot.swift in Sources */,
 				00E62535300E4F07007DD5AA /* IntervalEditorView.swift in Sources */,

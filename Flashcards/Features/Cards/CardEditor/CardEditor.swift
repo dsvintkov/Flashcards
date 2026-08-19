@@ -62,7 +62,7 @@ struct CardEditor: View {
     }
 
 
-    // MARK: - Init
+    // MARK: - Initialization
     init(deck: Deck, card: Card? = nil) {
         self.card = card
 
@@ -94,6 +94,10 @@ struct CardEditor: View {
                 selectedTagIDs: $selectedTagIDs,
                 pendingTagNames: $pendingTagNames
             )
+
+            if let card {
+                CardProgressResetSection(card: card)
+            }
         }
         .navigationTitle(card == nil ? "New Card" : "Edit Card")
         .navigationBarTitleDisplayMode(.inline)
