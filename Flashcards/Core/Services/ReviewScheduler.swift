@@ -81,6 +81,8 @@ private extension ReviewScheduler {
 
         guard !intervals.isEmpty else { return }
 
+        updateDeckDate(for: progress, at: date)
+
         let wasNew = progress.totalReviews == 0
         let wasAwaitingRetry = progress.isAwaitingRetry
 
@@ -119,6 +121,8 @@ private extension ReviewScheduler {
         let intervals = activeIntervals(from: settings)
 
         guard !intervals.isEmpty else { return }
+
+        updateDeckDate(for: progress, at: date)
 
         let wasLearned = progress.completedIntervalCount > 0 || progress.masteredAt != nil
 
@@ -162,10 +166,15 @@ private extension ReviewScheduler {
         progress.nextReviewAt = reviewDate(after: interval, from: date)
     }
     
-    func retire(_ progress: CardProgress,at date: Date) {
+    func retire(_ progress: CardProgress, at date: Date) {
+        updateDeckDate(for: progress, at: date)
         progress.retiredAt = date
         progress.isAwaitingRetry = false
         progress.nextReviewAt = nil
+    }
+
+    func updateDeckDate(for progress: CardProgress, at date: Date) {
+        progress.card?.deck.updatedAt = date
     }
     
 }

@@ -19,6 +19,7 @@ struct CardProgressSnapshot {
     let nextReviewAt: Date?
     let masteredAt: Date?
     let retiredAt: Date?
+    let deckUpdatedAt: Date?
 
     init(progress: CardProgress) {
         completedIntervalCount = progress.completedIntervalCount
@@ -31,6 +32,7 @@ struct CardProgressSnapshot {
         nextReviewAt = progress.nextReviewAt
         masteredAt = progress.masteredAt
         retiredAt = progress.retiredAt
+        deckUpdatedAt = progress.card?.deck.updatedAt
     }
 }
 
@@ -53,6 +55,10 @@ extension CardProgress {
         nextReviewAt = snapshot.nextReviewAt
         masteredAt = snapshot.masteredAt
         retiredAt = snapshot.retiredAt
+
+        if let deckUpdatedAt = snapshot.deckUpdatedAt {
+            card?.deck.updatedAt = deckUpdatedAt
+        }
     }
     
 }

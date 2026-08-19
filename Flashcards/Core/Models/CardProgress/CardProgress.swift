@@ -46,7 +46,7 @@ final class CardProgress {
 
 extension CardProgress {
 
-    func reset() {
+    func reset(at date: Date = .now) {
         completedIntervalCount = 0
         isAwaitingRetry = false
 
@@ -59,6 +59,8 @@ extension CardProgress {
         nextReviewAt = nil
         masteredAt = nil
         retiredAt = nil
+
+        card?.deck.updatedAt = date
     }
     
 }

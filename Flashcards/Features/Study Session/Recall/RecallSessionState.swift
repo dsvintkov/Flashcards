@@ -161,6 +161,7 @@ final class RecallSessionState {
             let reviewedSnapshot = progress.makeSnapshot()
 
             progress.restore(from: progressSnapshot)
+            progress.card?.deck.updatedAt = .now
 
             do {
                 try modelContext.save()
