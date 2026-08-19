@@ -9,22 +9,6 @@ import SwiftUI
 import SwiftData
 
 struct Main: View {
-
-    private struct PracticeRoute: Identifiable, Hashable {
-        let id = UUID()
-        let mode: PracticeMode
-        let cards: [PracticeSessionCard]
-
-        static func == (lhs: Self, rhs: Self) -> Bool {
-            lhs.id == rhs.id
-        }
-
-        func hash(into hasher: inout Hasher) {
-            hasher.combine(id)
-        }
-    }
-
-
     // MARK: - Private Constants
     private enum Constants {
         static let sheetHeight: CGFloat = 330
@@ -42,7 +26,7 @@ struct Main: View {
     @Query private var cards: [Card]
 
     @State private var selectedPracticeMode: PracticeMode = .recall
-    @State private var presentedPractice: PracticeRoute?
+    @State private var presentedPractice: PracticeSessionRoute?
     @State private var isPracticePickerPresented = false
 
     private var activeCards: [Card] {
@@ -132,11 +116,13 @@ struct Main: View {
             .scrollBounceBehavior(.basedOnSize)
             .navigationTitle("Flashcards")
             .navigationDestination(item: $presentedPractice) { route in
-                practiceDestination(for: route.mode, cards: route.cards)
+                PracticeSessionDestination(route: route)
             }
             .sheet(isPresented: $isPracticePickerPresented) {
                 PracticeModePickerView(
-                    selectedMode: selectedPracticeMode,
+                    purpose: .selection(
+                        selectedMode: selectedPracticeMode
+                    ),
                     enabledModes: enabledPracticeModes,
                     onSelect: selectPracticeMode
                 )
@@ -205,47 +191,13 @@ struct Main: View {
 
             guard !sessionCards.isEmpty else { return }
 
-            presentedPractice = PracticeRoute(
+            presentedPractice = PracticeSessionRoute(
                 mode: mode,
                 cards: sessionCards
             )
         } catch {
             assertionFailure("Failed to fetch session cards: \(error)")
         }
-    }
-
-
-    // MARK: - Navigation
-    @ViewBuilder
-    private func practiceDestination(
-        for mode: PracticeMode,
-        cards: [PracticeSessionCard]
-    ) -> some View {
-        Group {
-            switch mode {
-            case .recall:
-                RecallSessionView(cards: cards)
-                
-            case .typing:
-                TypingSessionView(cards: cards)
-
-            case .multipleChoice:
-                MultipleChoiceSessionView(
-                    cards: cards,
-                    optionPool: cards.map(\.card),
-                    optionCount:
-                        settings.practiceModes.multipleChoice.answerOptionCount
-                )
-
-            case .matching:
-                MatchingSessionView(
-                    cards: cards,
-                    pairsPerRound:
-                        settings.practiceModes.matching.pairsPerRound
-                )
-            }
-        }
-        .toolbarVisibility(.hidden, for: .tabBar)
     }
     
 }

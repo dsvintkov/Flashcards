@@ -22,7 +22,24 @@ struct PracticeModeOptionView: View {
     let mode: PracticeMode
     let isSelected: Bool
     let isEnabled: Bool
+    let subtitle: String?
     let action: () -> Void
+
+
+    // MARK: - Initialization
+    init(
+        mode: PracticeMode,
+        isSelected: Bool,
+        isEnabled: Bool,
+        subtitle: String? = nil,
+        action: @escaping () -> Void
+    ) {
+        self.mode = mode
+        self.isSelected = isSelected
+        self.isEnabled = isEnabled
+        self.subtitle = subtitle
+        self.action = action
+    }
 
 
     // MARK: - Body
@@ -85,10 +102,21 @@ struct PracticeModeOptionView: View {
                 )
                 .lineLimit(1)
 
-            Text(isEnabled ? mode.pickerSubtitle : "Disabled")
+            optionSubtitle
                 .font(.caption2)
                 .foregroundStyle(.secondary)
                 .lineLimit(1)
+        }
+    }
+
+    @ViewBuilder
+    private var optionSubtitle: some View {
+        if !isEnabled {
+            Text("Disabled")
+        } else if let subtitle {
+            Text(subtitle)
+        } else {
+            Text(mode.pickerSubtitle)
         }
     }
 

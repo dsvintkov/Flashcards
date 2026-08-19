@@ -7,6 +7,13 @@
 
 import SwiftUI
 
+enum PracticeModePickerPurpose {
+    case selection(selectedMode: PracticeMode)
+    case launch(cardCounts: [PracticeMode: Int])
+}
+
+
+
 struct PracticeModePickerView: View {
 
     // MARK: - Private Constants
@@ -19,7 +26,7 @@ struct PracticeModePickerView: View {
     // MARK: - Properties
     @Environment(\.dismiss) private var dismiss
 
-    let selectedMode: PracticeMode
+    let purpose: PracticeModePickerPurpose
     let enabledModes: Set<PracticeMode>
     let onSelect: (PracticeMode) -> Void
 
@@ -36,8 +43,9 @@ struct PracticeModePickerView: View {
                 ForEach(PracticeMode.allCases) { mode in
                     PracticeModeOptionView(
                         mode: mode,
-                        isSelected: mode == selectedMode,
-                        isEnabled: enabledModes.contains(mode),
+                        isSelected: isSelected(mode),
+                        isEnabled: isEnabled(mode),
+                        subtitle: subtitle(for: mode),
                         action: { onSelect(mode) }
                     )
                 }
@@ -46,7 +54,7 @@ struct PracticeModePickerView: View {
             .padding(.top, 8)
             .frame(maxHeight: .infinity, alignment: .top)
             .background(Color(.systemGroupedBackground))
-            .navigationTitle("Choose practice")
+            .navigationTitle(navigationTitle)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
@@ -59,6 +67,42 @@ struct PracticeModePickerView: View {
         }
     }
 
+
+    // MARK: - Presentation
+    private var navigationTitle: String {
+        switch purpose {
+        case .selection:
+            "Choose practice"
+        case .launch:
+            "Practice this deck"
+        }
+    }
+
+    private func isSelected(_ mode: PracticeMode) -> Bool {
+        guard case .selection(let selectedMode) = purpose else {
+            return false
+        }
+
+        return mode == selectedMode
+    }
+
+    private func isEnabled(_ mode: PracticeMode) -> Bool {
+        guard enabledModes.contains(mode) else { return false }
+
+        if case .launch(let cardCounts) = purpose {
+            return cardCounts[mode, default: 0] > 0
+        }
+
+        return true
+    }
+
+    private func subtitle(for mode: PracticeMode) -> String? {
+        guard case .launch(let cardCounts) = purpose else { return nil }
+
+        let count = cardCounts[mode, default: 0]
+        return count == 1 ? "1 card" : "\(count) cards"
+    }
+
 }
 
 
@@ -67,7 +111,7 @@ struct PracticeModePickerView: View {
 
 #Preview("All Modes Available") {
     PracticeModePickerView(
-        selectedMode: .recall,
+        purpose: .selection(selectedMode: .recall),
         enabledModes: Set(PracticeMode.allCases),
         onSelect: { _ in }
     )
@@ -75,8 +119,20 @@ struct PracticeModePickerView: View {
 
 #Preview("With Disabled Mode") {
     PracticeModePickerView(
-        selectedMode: .recall,
+        purpose: .selection(selectedMode: .recall),
         enabledModes: Set(PracticeMode.allCases.dropLast()),
+        onSelect: { _ in }
+    )
+}
+
+#Preview("Launch Deck Practice") {
+    PracticeModePickerView(
+        purpose: .launch(
+            cardCounts: Dictionary(
+                uniqueKeysWithValues: PracticeMode.allCases.map { ($0, 8) }
+            )
+        ),
+        enabledModes: Set(PracticeMode.allCases),
         onSelect: { _ in }
     )
 }

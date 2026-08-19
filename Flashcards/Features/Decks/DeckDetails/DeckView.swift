@@ -12,6 +12,9 @@ struct DeckView: View {
     
     // MARK: - Private Constants
     private enum Constants {
+        static let practicePickerHeight: CGFloat = 330
+        static let readyCountRefreshInterval: TimeInterval = 60
+
         static let verticalPadding: CGFloat = 6
         static let horizontalPadding: CGFloat = 8
         static let headerBottomPadding: CGFloat = 12
@@ -21,9 +24,12 @@ struct DeckView: View {
     // MARK: - Properties
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
+    @Environment(AppSettingsStore.self) private var settings
 
     @State private var isPresentingCardEditor = false
+    @State private var isPresentingPracticePicker = false
     @State private var cardToEdit: Card?
+    @State private var presentedPractice: PracticeSessionRoute?
 
     @AppStorage("deckCardSortOption")
     private var storedSortOption = CardSortOption.progress.rawValue
@@ -36,11 +42,21 @@ struct DeckView: View {
     var body: some View {
         List {
             Group {
-                DeckHeaderView(
-                    deck: deck,
-                    sortOption: sortOptionBinding
-                ) {
-                    isPresentingCardEditor = true
+                TimelineView(
+                    .periodic(
+                        from: .now,
+                        by: Constants.readyCountRefreshInterval
+                    )
+                ) { context in
+                    DeckHeaderView(
+                        deck: deck,
+                        readyCardCount: readyCards(at: context.date).count,
+                        sortOption: sortOptionBinding
+                    ) {
+                        isPresentingCardEditor = true
+                    } onPractice: {
+                        isPresentingPracticePicker = true
+                    }
                 }
                 .padding(.bottom, Constants.headerBottomPadding)
                 .enclosingScrollTopEdgePinned()
@@ -62,7 +78,6 @@ struct DeckView: View {
         }
         .listStyle(.plain)
         .ignoresSafeArea(edges: .top)
-        .navigationTitle(deck.title)
         .navigationBarTitleDisplayMode(.inline)
         .navigationLinkIndicatorVisibility(.hidden)
         .navigationDestination(isPresented: $isPresentingCardEditor) {
@@ -70,6 +85,18 @@ struct DeckView: View {
         }
         .navigationDestination(item: $cardToEdit) { card in
             CardEditor(deck: deck, card: card)
+        }
+        .navigationDestination(item: $presentedPractice) { route in
+            PracticeSessionDestination(route: route)
+        }
+        .sheet(isPresented: $isPresentingPracticePicker) {
+            PracticeModePickerView(
+                purpose: .launch(cardCounts: sessionCardCounts),
+                enabledModes: enabledPracticeModes,
+                onSelect: startPractice
+            )
+            .presentationDetents([.height(Constants.practicePickerHeight)])
+            .presentationDragIndicator(.visible)
         }
         .scrollIndicators(.hidden)
         .toolbar {
@@ -105,6 +132,66 @@ struct DeckView: View {
         }
 
         deck.updatedAt = Date()
+    }
+
+    private func startPractice(_ mode: PracticeMode) {
+        guard settings.practiceModes.isEnabled(mode) else { return }
+
+        let sessionCards = PracticeSessionProvider().readySessionCards(
+            from: deck.cards,
+            for: mode,
+            settings: settings.practiceModes,
+            repeatMastered: settings.repeatLearned
+        )
+
+        guard !sessionCards.isEmpty else { return }
+
+        let route = PracticeSessionRoute(
+            mode: mode,
+            cards: sessionCards,
+            optionPool: deck.cards.filter { $0.progress.retiredAt == nil }
+        )
+
+        isPresentingPracticePicker = false
+
+        Task { @MainActor in
+            await Task.yield()
+            presentedPractice = route
+        }
+    }
+
+
+    // MARK: - Practice Availability
+    private var enabledPracticeModes: Set<PracticeMode> {
+        Set(
+            PracticeMode.allCases.filter {
+                settings.practiceModes.isEnabled($0)
+            }
+        )
+    }
+
+    private var sessionCardCounts: [PracticeMode: Int] {
+        let readyCardCount = readyCards(at: .now).count
+
+        return Dictionary(
+            uniqueKeysWithValues: PracticeMode.allCases.map { mode in
+                (
+                    mode,
+                    min(
+                        readyCardCount,
+                        settings.practiceModes.cardsPerSession(for: mode)
+                    )
+                )
+            }
+        )
+    }
+
+    private func readyCards(at date: Date) -> [Card] {
+        PracticeSessionProvider().readyCards(
+            from: deck.cards,
+            repeatMastered: settings.repeatLearned,
+            at: date
+        )
     }
 
 

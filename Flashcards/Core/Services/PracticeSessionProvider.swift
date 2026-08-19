@@ -36,6 +36,40 @@ struct PracticeSessionProvider {
         )
     }
 
+    func readySessionCards(
+        from cards: [Card],
+        for mode: PracticeMode,
+        settings: PracticeModesSettings,
+        repeatMastered: Bool,
+        at date: Date = .now
+    ) -> [PracticeSessionCard] {
+        let readyCards = readyCards(
+            from: cards,
+            repeatMastered: repeatMastered,
+            at: date
+        )
+        let selectedCards = SessionCardSelector().select(
+            from: readyCards,
+            count: settings.cardsPerSession(for: mode)
+        )
+
+        return sessionCards(
+            from: selectedCards,
+            for: mode,
+            settings: settings
+        )
+    }
+
+    func readyCards(
+        from cards: [Card],
+        repeatMastered: Bool,
+        at date: Date = .now
+    ) -> [Card] {
+        cards.filter {
+            isReady($0, repeatMastered: repeatMastered, at: date)
+        }
+    }
+
     func sessionCards(
         from cards: [Card],
         for mode: PracticeMode,
@@ -53,6 +87,22 @@ struct PracticeSessionProvider {
 
 
     // MARK: - Private Methods
+    private func isReady(
+        _ card: Card,
+        repeatMastered: Bool,
+        at date: Date
+    ) -> Bool {
+        let progress = card.progress
+
+        guard progress.retiredAt == nil else { return false }
+
+        return progress.totalReviews == 0 ||
+            (
+                (progress.masteredAt == nil || repeatMastered) &&
+                (progress.nextReviewAt ?? .distantPast) <= date
+            )
+    }
+
     private func fetchReadyCards(
         repeatMastered: Bool,
         modelContext: ModelContext,
@@ -75,4 +125,5 @@ struct PracticeSessionProvider {
             FetchDescriptor<Card>(predicate: predicate)
         )
     }
+    
 }

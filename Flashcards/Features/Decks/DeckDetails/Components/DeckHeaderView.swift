@@ -18,9 +18,11 @@ struct DeckHeaderView: View {
     
     // MARK: - Properties
     let deck: Deck
+    let readyCardCount: Int
     @Binding var sortOption: CardSortOption
 
     var onAddCard: () -> Void
+    var onPractice: () -> Void
 
 
     // MARK: - Body
@@ -47,9 +49,16 @@ struct DeckHeaderView: View {
                 }
                 
                 Spacer()
-                
-                AddCardButton {
-                    onAddCard()
+
+                HStack(spacing: 10) {
+                    AddCardButton {
+                        onAddCard()
+                    }
+
+                    DeckPracticeButton(
+                        readyCardCount: readyCardCount,
+                        action: onPractice
+                    )
                 }
             }
             .padding(.horizontal, 8)
@@ -103,7 +112,10 @@ struct DeckHeaderView: View {
 #Preview {
     DeckHeaderView(
         deck: PreviewSampleData.shared.deck,
+        readyCardCount: 8,
         sortOption: .constant(.progress)
-    ) {}
-        .modelContainer(PreviewSampleData.shared.modelContainer)
+    ) {
+    } onPractice: {
+    }
+    .modelContainer(PreviewSampleData.shared.modelContainer)
 }

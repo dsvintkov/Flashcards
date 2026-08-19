@@ -106,6 +106,8 @@
 		DA1000010000000000000001 /* DeckActionsModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA1000020000000000000002 /* DeckActionsModifier.swift */; };
 		DB1000010000000000000001 /* CardSortOption.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB1000020000000000000002 /* CardSortOption.swift */; };
 		DC1000010000000000000001 /* DeckMasteryProgressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC1000020000000000000002 /* DeckMasteryProgressView.swift */; };
+		DD1000010000000000000001 /* DeckPracticeButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD1000020000000000000002 /* DeckPracticeButton.swift */; };
+		DE1000010000000000000001 /* PracticeSessionRoute.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE1000020000000000000002 /* PracticeSessionRoute.swift */; };
 		E10000010000000000000001 /* TextAnswerEvaluation.swift in Sources */ = {isa = PBXBuildFile; fileRef = E10000030000000000000003 /* TextAnswerEvaluation.swift */; };
 		E10000020000000000000002 /* TextAnswerEvaluator.swift in Sources */ = {isa = PBXBuildFile; fileRef = E10000040000000000000004 /* TextAnswerEvaluator.swift */; };
 		F10000010000000000000001 /* TypingPromptCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000020000000000000002 /* TypingPromptCard.swift */; };
@@ -217,6 +219,8 @@
 		DA1000020000000000000002 /* DeckActionsModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeckActionsModifier.swift; sourceTree = "<group>"; };
 		DB1000020000000000000002 /* CardSortOption.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardSortOption.swift; sourceTree = "<group>"; };
 		DC1000020000000000000002 /* DeckMasteryProgressView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeckMasteryProgressView.swift; sourceTree = "<group>"; };
+		DD1000020000000000000002 /* DeckPracticeButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeckPracticeButton.swift; sourceTree = "<group>"; };
+		DE1000020000000000000002 /* PracticeSessionRoute.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeSessionRoute.swift; sourceTree = "<group>"; };
 		E10000030000000000000003 /* TextAnswerEvaluation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextAnswerEvaluation.swift; sourceTree = "<group>"; };
 		E10000040000000000000004 /* TextAnswerEvaluator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextAnswerEvaluator.swift; sourceTree = "<group>"; };
 		F10000020000000000000002 /* TypingPromptCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TypingPromptCard.swift; sourceTree = "<group>"; };
@@ -255,6 +259,7 @@
 				00C2B4042FFFD0A200D12813 /* DeckHeaderView.swift */,
 				00C2B4022FFFD0A200D12813 /* CardRow.swift */,
 				005072F930012EF700FE5A26 /* AddCardButton.swift */,
+				DD1000020000000000000002 /* DeckPracticeButton.swift */,
 				00AAC77230337BC400350CA6 /* CardStudyProgressIndicator.swift */,
 			);
 			path = Components;
@@ -676,6 +681,7 @@
 		00E72CA43020C3C200441234 /* Shared */ = {
 			isa = PBXGroup;
 			children = (
+				DE1000020000000000000002 /* PracticeSessionRoute.swift */,
 				00E72CA53020C41300441234 /* SessionSummary.swift */,
 				B60000020000000000000002 /* SessionProgressPolicy.swift */,
 				E10000050000000000000005 /* Answer Evaluation */,
@@ -828,6 +834,8 @@
 				001BD49B2FF53172000DB867 /* ContentView.swift in Sources */,
 				D20000010000000000000001 /* RepetitionSettings.swift in Sources */,
 				DC1000010000000000000001 /* DeckMasteryProgressView.swift in Sources */,
+				DD1000010000000000000001 /* DeckPracticeButton.swift in Sources */,
+				DE1000010000000000000001 /* PracticeSessionRoute.swift in Sources */,
 				DB1000010000000000000001 /* CardSortOption.swift in Sources */,
 				0058CDDF301BB2600058CE91 /* StudyStatus.swift in Sources */,
 				00C694F1300F974700C4C84A /* MatchingSettings.swift in Sources */,
