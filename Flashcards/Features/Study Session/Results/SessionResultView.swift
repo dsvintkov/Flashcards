@@ -121,22 +121,33 @@ struct SessionResultView: View {
                             .frame(maxWidth: .infinity)
                         }
                         .buttonStyle(.borderedProminent)
+                        .frame(height: Constants.buttonHeight)
                     }
 
                     if let onRepeatSession {
-                        Button(action: onRepeatSession) {
+                        VStack(spacing: 6) {
+                            Button(action: onRepeatSession) {
+                                Label(
+                                    repeatSessionTitle,
+                                    systemImage: "arrow.clockwise"
+                                )
+                                .frame(maxWidth: .infinity)
+                            }
+                            .buttonStyle(.bordered)
+                            .foregroundStyle(.primary)
+                            .frame(height: Constants.buttonHeight)
+
                             Label(
-                                repeatSessionTitle,
-                                systemImage: "arrow.clockwise"
+                                "Practice only. Repeating won’t change the status or progress of cards already reviewed.",
+                                systemImage: "info.circle"
                             )
-                            .frame(maxWidth: .infinity)
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                            .multilineTextAlignment(.center)
                         }
-                        .buttonStyle(.bordered)
-                        .foregroundStyle(.primary)
                     }
                 }
                 .font(.title3.bold())
-                .frame(height: Constants.buttonHeight)
             }
             .padding(.horizontal, Constants.contentSpacing)
         }
