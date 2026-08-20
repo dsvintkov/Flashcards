@@ -40,6 +40,7 @@ struct PhotoPickerView<Photo: View>: View {
                 trashButton
             }
         }
+        .alignmentGuide(.listRowSeparatorLeading) { _ in 0 }
         .onChange(of: selectedPhoto) {
             loadSelectedPhoto()
         }
