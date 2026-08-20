@@ -29,6 +29,57 @@ struct ReviewSchedulerConfiguration {
 
 
 
+// MARK: - Interval Rescheduling Snapshot
+
+@MainActor
+struct IntervalRescheduleSnapshot {
+    private struct ProgressState {
+        let progress: CardProgress
+        let nextReviewAt: Date?
+    }
+
+    private struct DeckState {
+        let deck: Deck
+        let updatedAt: Date
+    }
+
+    private let progressStates: [ProgressState]
+    private let deckStates: [DeckState]
+
+    fileprivate init(cards: [Card]) {
+        progressStates = cards.map { card in
+            ProgressState(
+                progress: card.progress,
+                nextReviewAt: card.progress.nextReviewAt
+            )
+        }
+
+        var capturedDeckIDs = Set<UUID>()
+        deckStates = cards.compactMap { card in
+            let deck = card.deck
+
+            guard capturedDeckIDs.insert(deck.id).inserted else {
+                return nil
+            }
+
+            return DeckState(deck: deck, updatedAt: deck.updatedAt)
+        }
+    }
+
+    func restore() {
+        for state in progressStates {
+            state.progress.nextReviewAt = state.nextReviewAt
+        }
+
+        for state in deckStates {
+            state.deck.updatedAt = state.updatedAt
+        }
+    }
+    
+}
+
+
+
 // MARK: - Review Scheduler
 
 @MainActor
@@ -66,6 +117,37 @@ struct ReviewScheduler {
         case .retire:
             break
         }
+    }
+
+    func reschedule(
+        cards: [Card],
+        forIntervalAt intervalIndex: Int,
+        intervalInMinutes: Int,
+        at date: Date = .now
+    ) -> IntervalRescheduleSnapshot {
+        let cardsToReschedule = cards.filter { card in
+            let progress = card.progress
+
+            return progress.retiredAt == nil
+                && progress.masteredAt == nil
+                && progress.totalReviews > 0
+                && !progress.isAwaitingRetry
+                && progress.completedIntervalCount == intervalIndex
+                && progress.lastReviewedAt != nil
+        }
+        let snapshot = IntervalRescheduleSnapshot(cards: cardsToReschedule)
+        let interval = TimeInterval(max(1, intervalInMinutes) * 60)
+
+        for card in cardsToReschedule {
+            guard let lastReviewedAt = card.progress.lastReviewedAt else {
+                continue
+            }
+
+            card.progress.nextReviewAt = lastReviewedAt.addingTimeInterval(interval)
+            card.deck.updatedAt = date
+        }
+
+        return snapshot
     }
     
 }

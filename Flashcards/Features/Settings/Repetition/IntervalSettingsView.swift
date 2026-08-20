@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct IntervalSettingsView: View {
     private typealias Rules = RepetitionSettings.Rules
@@ -18,8 +19,13 @@ struct IntervalSettingsView: View {
     
     // MARK: - Properties
     @Environment(AppSettingsStore.self) private var settings
+    @Environment(\.modelContext) private var modelContext
+
+    @Query private var cards: [Card]
 
     @State private var intervalEditorRoute: IntervalEditorRoute?
+    @State private var pendingErrorMessage: String?
+    @State private var errorMessage: String?
     
     
     // MARK: - Body
@@ -54,16 +60,75 @@ struct IntervalSettingsView: View {
         }
         .navigationTitle("Intervals")
         .navigationBarTitleDisplayMode(.inline)
-        .sheet(item: $intervalEditorRoute) { route in
+        .sheet(
+            item: $intervalEditorRoute,
+            onDismiss: presentPendingError
+        ) { route in
             IntervalEditorView(
                 index: route.index,
                 initialIntervalInMinutes: settings.repetition.intervalsInMinutes[route.index]
             ) { intervalInMinutes in
-                settings.repetition.intervalsInMinutes[route.index] = intervalInMinutes
+                updateInterval(
+                    at: route.index,
+                    to: intervalInMinutes
+                )
             }
             .presentationDetents([.height(Constants.modalScreenHeight)])
             .presentationDragIndicator(.visible)
         }
+        .alert(
+            "Couldn’t Update Interval",
+            isPresented: isErrorPresented
+        ) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(errorMessage ?? "Please try again.")
+        }
+    }
+
+
+    // MARK: - Actions
+    private func updateInterval(
+        at index: Int,
+        to intervalInMinutes: Int
+    ) {
+        let previousInterval = settings.repetition.intervalsInMinutes[index]
+
+        guard previousInterval != intervalInMinutes else { return }
+
+        let snapshot = ReviewScheduler().reschedule(
+            cards: cards,
+            forIntervalAt: index,
+            intervalInMinutes: intervalInMinutes
+        )
+
+        settings.repetition.intervalsInMinutes[index] = intervalInMinutes
+
+        do {
+            try modelContext.save()
+        } catch {
+            snapshot.restore()
+            settings.repetition.intervalsInMinutes[index] = previousInterval
+            pendingErrorMessage = error.localizedDescription
+        }
+    }
+
+    private func presentPendingError() {
+        guard let pendingErrorMessage else { return }
+
+        self.pendingErrorMessage = nil
+        errorMessage = pendingErrorMessage
+    }
+
+    private var isErrorPresented: Binding<Bool> {
+        Binding(
+            get: { errorMessage != nil },
+            set: { isPresented in
+                if !isPresented {
+                    errorMessage = nil
+                }
+            }
+        )
     }
 
 }
