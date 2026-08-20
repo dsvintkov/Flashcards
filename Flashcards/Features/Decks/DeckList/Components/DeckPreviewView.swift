@@ -33,38 +33,22 @@ struct DeckPreviewView: View {
     @Bindable var deck: Deck
 
     private func activeCardCount(at date: Date) -> Int {
-        deck.cards.filter { card in
-            let progress = card.progress
-
-            guard progress.retiredAt == nil else { return false }
-
-            return progress.totalReviews == 0 ||
-            (
-                (progress.masteredAt == nil || settings.repeatLearned) &&
-                (progress.nextReviewAt ?? .distantPast) <= date
-            )
-        }.count
+        PracticeSessionProvider().readyCards(
+            from: deck.cards,
+            repeatMastered: settings.repeatLearned,
+            at: date
+        ).count
     }
 
     private var statisticsUpdateDates: [Date] {
         let now = Date.now
-        let futureReviewDates = deck.cards.compactMap { card -> Date? in
-            let progress = card.progress
+        let futureDates = PracticeSessionProvider().futureAvailabilityDates(
+            from: deck.cards,
+            repeatMastered: settings.repeatLearned,
+            after: now
+        )
 
-            guard
-                progress.retiredAt == nil,
-                progress.totalReviews > 0,
-                progress.masteredAt == nil || settings.repeatLearned,
-                let nextReviewAt = progress.nextReviewAt,
-                nextReviewAt > now
-            else {
-                return nil
-            }
-
-            return nextReviewAt
-        }
-
-        return ([now] + futureReviewDates).sorted()
+        return [now] + futureDates
     }
     
     private var learningCardCount: Int {

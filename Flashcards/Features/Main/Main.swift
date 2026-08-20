@@ -35,42 +35,32 @@ struct Main: View {
     @State private var isDeckEditorPresented = false
     @State private var isNoDeckAlertPresented = false
 
-    private var activeCards: [Card] {
-        cards.filter { $0.progress.retiredAt == nil }
-    }
-
-    private var readyCardCount: Int {
-        let now = Date.now
-
-        return activeCards.count { card in
-            let progress = card.progress
-
-            return progress.totalReviews == 0 ||
-                (
-                    (progress.masteredAt == nil || settings.repeatLearned) &&
-                    (progress.nextReviewAt ?? .distantPast) <= now
-                )
-        }
+    private func readyCardCount(at date: Date) -> Int {
+        PracticeSessionProvider().readyCards(
+            from: cards,
+            repeatMastered: settings.repeatLearned,
+            at: date
+        ).count
     }
 
     private var learningCardCount: Int {
-        activeCards.count { $0.progress.status == .inProgress }
+        cards.count { $0.progress.status == .inProgress }
     }
 
     private var masteredCardCount: Int {
-        activeCards.count { $0.progress.status == .mastered }
+        cards.count { $0.progress.status == .mastered }
     }
 
-    private var sessionCardCount: Int {
+    private func sessionCardCount(at date: Date) -> Int {
         min(
-            readyCardCount,
+            readyCardCount(at: date),
             settings.practiceModes.cardsPerSession(for: selectedPracticeMode)
         )
     }
 
-    private var canStartSession: Bool {
+    private func canStartSession(at date: Date) -> Bool {
         settings.practiceModes.isEnabled(selectedPracticeMode) &&
-        sessionCardCount > 0
+        sessionCardCount(at: date) > 0
     }
 
     private var enabledPracticeModes: Set<PracticeMode> {
@@ -81,23 +71,29 @@ struct Main: View {
         )
     }
 
-    private var nextAvailabilityDate: Date? {
+    private var statisticsUpdateDates: [Date] {
         let now = Date.now
+        let futureDates = PracticeSessionProvider().futureAvailabilityDates(
+            from: cards,
+            repeatMastered: settings.repeatLearned,
+            after: now
+        )
 
-        return activeCards
-            .filter { card in
-                let progress = card.progress
-
-                return progress.totalReviews > 0 &&
-                    (progress.masteredAt == nil || settings.repeatLearned)
-            }
-            .compactMap(\.progress.nextReviewAt)
-            .filter { $0 > now }
-            .min()
+        return [now] + futureDates
     }
 
-    private var nextAvailabilityText: String? {
-        guard let nextAvailabilityDate else { return nil }
+    private func nextAvailabilityText(at date: Date) -> String? {
+        guard readyCardCount(at: date) == 0 else { return nil }
+
+        guard let nextAvailabilityDate = PracticeSessionProvider()
+            .nextAvailabilityDate(
+                among: cards,
+                repeatMastered: settings.repeatLearned,
+                after: date
+            )
+        else {
+            return nil
+        }
 
         if Calendar.current.isDateInToday(nextAvailabilityDate) {
             return "Next cards become available today at \(nextAvailabilityDate.formatted(date: .omitted, time: .shortened))"
@@ -110,16 +106,18 @@ struct Main: View {
     // MARK: - Body
     var body: some View {
         NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: Constants.sectionSpacing) {
-                    cardOverviewSection
-                    studySection
+            TimelineView(.explicit(statisticsUpdateDates)) { context in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: Constants.sectionSpacing) {
+                        cardOverviewSection(at: context.date)
+                        studySection(at: context.date)
+                    }
+                    .padding(.horizontal, Constants.horizontalPadding)
+                    .padding(.vertical, 12)
                 }
-                .padding(.horizontal, Constants.horizontalPadding)
-                .padding(.vertical, 12)
+                .scrollBounceBehavior(.basedOnSize)
             }
             .background(Color(.systemGroupedBackground))
-            .scrollBounceBehavior(.basedOnSize)
             .navigationTitle("Flashcards")
             .navigationDestination(item: $presentedPractice) { route in
                 PracticeSessionDestination(route: route)
@@ -162,7 +160,7 @@ struct Main: View {
 
 
     // MARK: - Content
-    private var cardOverviewSection: some View {
+    private func cardOverviewSection(at date: Date) -> some View {
         VStack(alignment: .leading, spacing: Constants.sectionTitleSpacing) {
             HStack {
                 Text("Your cards")
@@ -177,12 +175,12 @@ struct Main: View {
             }
 
             CardStudyOverviewView(
-                readyCount: readyCardCount,
+                readyCount: readyCardCount(at: date),
                 learningCount: learningCardCount,
                 masteredCount: masteredCardCount
             )
 
-            if let nextAvailabilityText {
+            if let nextAvailabilityText = nextAvailabilityText(at: date) {
                 Text(nextAvailabilityText)
                     .font(.caption)
                     .foregroundStyle(.secondary)
@@ -191,15 +189,15 @@ struct Main: View {
         }
     }
 
-    private var studySection: some View {
+    private func studySection(at date: Date) -> some View {
         VStack(alignment: .leading, spacing: Constants.sectionTitleSpacing) {
             Text("Practice")
                 .font(.headline)
 
             PracticeLaunchView(
                 mode: selectedPracticeMode,
-                cardCount: sessionCardCount,
-                canStart: canStartSession,
+                cardCount: sessionCardCount(at: date),
+                canStart: canStartSession(at: date),
                 onChangeMode: { isPracticePickerPresented = true },
                 onStart: { startSession(for: selectedPracticeMode) }
             )

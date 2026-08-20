@@ -70,6 +70,39 @@ struct PracticeSessionProvider {
         }
     }
 
+    func futureAvailabilityDates(
+        from cards: [Card],
+        repeatMastered: Bool,
+        after date: Date = .now
+    ) -> [Date] {
+        cards.compactMap { card in
+            guard
+                let nextReviewAt = scheduledAvailabilityDate(
+                    for: card,
+                    repeatMastered: repeatMastered
+                ),
+                nextReviewAt > date
+            else {
+                return nil
+            }
+
+            return nextReviewAt
+        }
+        .sorted()
+    }
+
+    func nextAvailabilityDate(
+        among cards: [Card],
+        repeatMastered: Bool,
+        after date: Date = .now
+    ) -> Date? {
+        futureAvailabilityDates(
+            from: cards,
+            repeatMastered: repeatMastered,
+            after: date
+        ).first
+    }
+
     func sessionCards(
         from cards: [Card],
         for mode: PracticeMode,
@@ -96,11 +129,35 @@ struct PracticeSessionProvider {
 
         guard progress.retiredAt == nil else { return false }
 
-        return progress.totalReviews == 0 ||
-            (
-                (progress.masteredAt == nil || repeatMastered) &&
-                (progress.nextReviewAt ?? .distantPast) <= date
-            )
+        if progress.masteredAt == nil, progress.totalReviews == 0 {
+            return true
+        }
+
+        guard let nextReviewAt = scheduledAvailabilityDate(
+            for: card,
+            repeatMastered: repeatMastered
+        ) else {
+            return false
+        }
+
+        return nextReviewAt <= date
+    }
+
+    private func scheduledAvailabilityDate(
+        for card: Card,
+        repeatMastered: Bool
+    ) -> Date? {
+        let progress = card.progress
+
+        guard progress.retiredAt == nil else { return nil }
+
+        if progress.masteredAt != nil {
+            guard repeatMastered else { return nil }
+        } else {
+            guard progress.totalReviews > 0 else { return nil }
+        }
+
+        return progress.nextReviewAt
     }
 
     private func fetchReadyCards(
@@ -108,21 +165,18 @@ struct PracticeSessionProvider {
         modelContext: ModelContext,
         at date: Date
     ) throws -> [Card] {
-        let distantPast = Date.distantPast
-
         let predicate = #Predicate<Card> { card in
-            card.progress.retiredAt == nil &&
-            (
-                card.progress.totalReviews == 0 ||
-                (
-                    (card.progress.masteredAt == nil || repeatMastered) &&
-                    (card.progress.nextReviewAt ?? distantPast) <= date
-                )
-            )
+            card.progress.retiredAt == nil
         }
 
-        return try modelContext.fetch(
+        let activeCards = try modelContext.fetch(
             FetchDescriptor<Card>(predicate: predicate)
+        )
+
+        return readyCards(
+            from: activeCards,
+            repeatMastered: repeatMastered,
+            at: date
         )
     }
     
