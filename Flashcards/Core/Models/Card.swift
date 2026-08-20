@@ -23,8 +23,23 @@ final class Card {
     @Relationship(deleteRule: .nullify, inverse: \Tag.cards)
     var tags: [Tag] = []
     
+    /// Optional at the storage level so stores created before study progress
+    /// existed can migrate without violating a mandatory relationship.
     @Relationship(deleteRule: .cascade, inverse: \CardProgress.card)
-    var progress: CardProgress
+    private var storedProgress: CardProgress?
+
+    /// Existing cards receive their progress lazily after a lightweight
+    /// migration. New cards still create it immediately in `init`.
+    var progress: CardProgress {
+        if let storedProgress {
+            return storedProgress
+        }
+
+        let progress = CardProgress()
+        storedProgress = progress
+        progress.card = self
+        return progress
+    }
     
     
     var color: CardColor? {
@@ -52,7 +67,7 @@ final class Card {
         self.tags = tags
         
         let progress = CardProgress()
-        self.progress = progress
+        self.storedProgress = progress
         progress.card = self
     }
     
