@@ -13,8 +13,7 @@ struct FlashcardView: View {
     // MARK: - Private Constants
     private enum Constants {
         static let cornerRadius: CGFloat = 16
-        static let borderWidth: CGFloat = 0.2
-        static let defaultColor = Color.gray.opacity(0.1)
+        static let borderWidth: CGFloat = 0.5
     }
 
 
@@ -23,7 +22,12 @@ struct FlashcardView: View {
     let initialSide: FlashcardSide
     let revealsAnswer: Bool
 
+    @Environment(\.colorScheme) private var colorScheme
     @State private var isFlipped: Bool
+
+    private var palette: CardPalette {
+        CardPalette(color: content.color, colorScheme: colorScheme)
+    }
     
     
     // MARK: - Initialization
@@ -67,20 +71,24 @@ struct FlashcardView: View {
                     text: content.back,
                     example: content.example,
                     highlightedText: content.front,
-                    isInitial: initialSide == .back
+                    isInitial: initialSide == .back,
+                    secondaryColor: palette.secondaryForeground,
+                    dividerColor: palette.divider,
+                    highlightColor: palette.highlight
                 )
                 .rotation3DEffect(.degrees(180), axis: (x: 0, y: 1, z: 0))
             }
         }
+        .foregroundStyle(palette.foreground)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background {
             RoundedRectangle(cornerRadius: Constants.cornerRadius)
-                .fill(content.color?.swiftUIColor ?? Constants.defaultColor)
+                .fill(palette.background)
         }
         .clipShape(RoundedRectangle(cornerRadius: Constants.cornerRadius))
         .overlay {
             RoundedRectangle(cornerRadius: Constants.cornerRadius)
-                .stroke(.black, lineWidth: Constants.borderWidth)
+                .stroke(palette.divider, lineWidth: Constants.borderWidth)
         }
         .rotation3DEffect(
             .degrees(isFlipped ? 180 : 0),

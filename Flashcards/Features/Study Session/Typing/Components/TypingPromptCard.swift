@@ -17,11 +17,12 @@ struct TypingPromptCard: View {
         static let horizontalPadding: CGFloat = 28
         static let imageHeight: CGFloat = 110
         static let dividerWidth: CGFloat = 180
-        static let cardColorOpacity: Double = 0.5
     }
 
 
     // MARK: - Properties
+    @Environment(\.colorScheme) private var colorScheme
+
     let sessionCard: PracticeSessionCard
 
     private var promptText: String {
@@ -42,8 +43,11 @@ struct TypingPromptCard: View {
         }
     }
 
-    private var backgroundTintColor: Color {
-        sessionCard.card.color?.swiftUIColor.opacity(Constants.cardColorOpacity) ?? Color(.secondarySystemBackground)
+    private var palette: CardPalette {
+        CardPalette(
+            color: sessionCard.card.color,
+            colorScheme: colorScheme
+        )
     }
 
 
@@ -63,30 +67,27 @@ struct TypingPromptCard: View {
             if let displayedExample {
                 Divider()
                     .frame(width: Constants.dividerWidth)
+                    .overlay(palette.divider)
                 
                 HighlightedText(
                     text: displayedExample,
                     highlightedText: sessionCard.card.front
                 )
                 .font(.callout.italic())
-                .foregroundStyle(.secondary)
+                .foregroundStyle(palette.secondaryForeground)
                 .multilineTextAlignment(.center)
             }
         }
+        .foregroundStyle(palette.foreground)
         .frame(maxWidth: .infinity, minHeight: Constants.minimumHeight)
         .padding(.horizontal, Constants.horizontalPadding)
         .background {
-            ZStack {
-                RoundedRectangle(cornerRadius: Constants.cornerRadius)
-                    .fill(Color(.systemBackground))
-
-                RoundedRectangle(cornerRadius: Constants.cornerRadius)
-                    .fill(backgroundTintColor)
-            }
+            RoundedRectangle(cornerRadius: Constants.cornerRadius)
+                .fill(palette.background)
         }
         .overlay {
             RoundedRectangle(cornerRadius: Constants.cornerRadius)
-                .strokeBorder(.primary.opacity(0.08), lineWidth: 1)
+                .strokeBorder(palette.divider, lineWidth: 1)
         }
         .shadow(color: .black.opacity(0.06), radius: 14, y: 6)
     }

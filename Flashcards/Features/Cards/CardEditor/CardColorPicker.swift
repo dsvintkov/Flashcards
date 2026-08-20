@@ -19,6 +19,8 @@ struct CardColorPicker: View {
     
     
     // MARK: - Properties
+    @Environment(\.colorScheme) private var colorScheme
+
     @Binding var selection: CardColor?
     
     
@@ -50,7 +52,12 @@ struct CardColorPicker: View {
 
                 if let color {
                     Circle()
-                        .fill(color.swiftUIColor)
+                        .fill(
+                            CardPalette(
+                                color: color,
+                                colorScheme: colorScheme
+                            ).background
+                        )
                         .frame(width: Constants.circleSize, height: Constants.circleSize)
                         .overlay {
                             Circle()
@@ -67,15 +74,17 @@ struct CardColorPicker: View {
     }
 
     private var noColorCircle: some View {
-        ZStack {
+        let palette = CardPalette(color: nil, colorScheme: colorScheme)
+
+        return ZStack {
             Circle()
-                .fill(.secondary.opacity(0.12))
+                .fill(palette.background)
 
             Circle()
-                .stroke(.secondary.opacity(0.5))
+                .stroke(palette.divider)
 
             Rectangle()
-                .fill(.secondary)
+                .fill(palette.foreground.opacity(0.7))
                 .frame(width: 2, height: 24)
                 .rotationEffect(.degrees(45))
         }

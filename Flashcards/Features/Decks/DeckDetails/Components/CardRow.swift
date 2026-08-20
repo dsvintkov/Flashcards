@@ -21,14 +21,18 @@ struct CardRow: View {
         static let shadowRadius: CGFloat = 6
         static let shadowYOffset: CGFloat = 2
         
-        static let defaultColor = Color.gray.opacity(0.1)
     }
     
     
     // MARK: - Properties
     @Environment(AppSettingsStore.self) private var settings
+    @Environment(\.colorScheme) private var colorScheme
 
     let card: Card
+
+    private var palette: CardPalette {
+        CardPalette(color: card.color, colorScheme: colorScheme)
+    }
     
     
     // MARK: - Body
@@ -47,11 +51,12 @@ struct CardRow: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
+        .foregroundStyle(palette.foreground)
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(Constants.padding)
         .background {
             RoundedRectangle(cornerRadius: Constants.cornerRadius)
-                .fill(card.color?.swiftUIColor ?? Constants.defaultColor)
+                .fill(palette.background)
                 .shadow(
                     color: Constants.shadowColor,
                     radius: Constants.shadowRadius,
@@ -61,7 +66,7 @@ struct CardRow: View {
         }
         .overlay {
             RoundedRectangle(cornerRadius: Constants.cornerRadius)
-                .stroke(Color.black, lineWidth: 0.1)
+                .stroke(palette.divider, lineWidth: 0.5)
         }
     }
 }

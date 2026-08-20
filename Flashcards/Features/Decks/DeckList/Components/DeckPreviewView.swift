@@ -105,7 +105,7 @@ struct DeckPreviewView: View {
         )
         .overlay {
             RoundedRectangle(cornerRadius: Constants.cornerRadius)
-                .stroke(Color.black, lineWidth: 0.2)
+                .stroke(.primary, lineWidth: 0.2)
         }
     }
 
