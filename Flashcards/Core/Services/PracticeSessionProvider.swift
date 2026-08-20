@@ -165,13 +165,7 @@ struct PracticeSessionProvider {
         modelContext: ModelContext,
         at date: Date
     ) throws -> [Card] {
-        let predicate = #Predicate<Card> { card in
-            card.progress.retiredAt == nil
-        }
-
-        let activeCards = try modelContext.fetch(
-            FetchDescriptor<Card>(predicate: predicate)
-        )
+        let activeCards = try modelContext.fetch(FetchDescriptor<Card>())
 
         return readyCards(
             from: activeCards,
