@@ -12,7 +12,7 @@ struct CategorySectionView: View {
 
     // MARK: - Private Constants
     private enum Constants {
-        static let deckPreviewWidth: CGFloat = 190
+        static let deckPreviewWidth: CGFloat = 210
         static let deckSpacing: CGFloat = 12
     }
 

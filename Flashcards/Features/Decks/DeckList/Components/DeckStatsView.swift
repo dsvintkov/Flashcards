@@ -48,7 +48,9 @@ struct DeckStatsView: View {
             
             Spacer()
         }
+        .lineLimit(1)
     }
+    
 }
 
 
