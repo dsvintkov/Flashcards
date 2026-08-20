@@ -256,10 +256,14 @@ struct DeckEditor: View {
     }
 
     private func handleDeckDeleted() {
-        if let onDeckDeleted {
-            onDeckDeleted()
-        } else {
-            dismiss()
+        let completion = onDeckDeleted
+        dismiss()
+
+        guard let completion else { return }
+
+        Task { @MainActor in
+            await Task.yield()
+            completion()
         }
     }
     
