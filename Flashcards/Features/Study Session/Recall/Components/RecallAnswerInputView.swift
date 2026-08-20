@@ -43,6 +43,14 @@ struct RecallAnswerInputView: View {
                 .disabled(answer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
         }
         .padding(24)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background {
+            Color.clear
+                .contentShape(Rectangle())
+                .onTapGesture {
+                    isAnswerFocused = false
+                }
+        }
         .task {
             isAnswerFocused = true
         }

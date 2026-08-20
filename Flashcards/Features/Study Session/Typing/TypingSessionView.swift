@@ -140,6 +140,11 @@ struct TypingSessionView: View {
             .scrollIndicators(.hidden)
             .scrollBounceBehavior(.basedOnSize)
             .scrollDismissesKeyboard(.interactively)
+            .simultaneousGesture(
+                TapGesture().onEnded {
+                    isAnswerFocused = false
+                }
+            )
             .scrollClipDisabled()
 
             if let outcome = session.outcome {
