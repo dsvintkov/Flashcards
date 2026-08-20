@@ -33,6 +33,7 @@ struct DeckEditor: View {
     
     @State private var isLoadingPhoto = false
     @State private var deckAction: DeckAction?
+    @State private var saveErrorMessage: String?
 
 
     // MARK: - Initialization
@@ -82,6 +83,17 @@ struct DeckEditor: View {
             action: $deckAction,
             onDeckDeleted: handleDeckDeleted
         )
+        .alert(
+            "Couldn’t Save Deck",
+            isPresented: Binding(
+                get: { saveErrorMessage != nil },
+                set: { if !$0 { saveErrorMessage = nil } }
+            )
+        ) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(saveErrorMessage ?? "Please try again.")
+        }
     }
 
 
@@ -195,6 +207,8 @@ struct DeckEditor: View {
         do {
             try modelContext.save()
         } catch {
+            modelContext.rollback()
+            saveErrorMessage = error.localizedDescription
             return
         }
 
