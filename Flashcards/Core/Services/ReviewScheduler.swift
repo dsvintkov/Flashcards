@@ -29,12 +29,13 @@ struct ReviewSchedulerConfiguration {
 
 
 
-// MARK: - Interval Rescheduling Snapshot
+// MARK: - Repetition Schedule Snapshot
 
 @MainActor
-struct IntervalRescheduleSnapshot {
+struct RepetitionScheduleSnapshot {
     private struct ProgressState {
         let progress: CardProgress
+        let completedIntervalCount: Int
         let nextReviewAt: Date?
     }
 
@@ -50,6 +51,7 @@ struct IntervalRescheduleSnapshot {
         progressStates = cards.map { card in
             ProgressState(
                 progress: card.progress,
+                completedIntervalCount: card.progress.completedIntervalCount,
                 nextReviewAt: card.progress.nextReviewAt
             )
         }
@@ -68,6 +70,7 @@ struct IntervalRescheduleSnapshot {
 
     func restore() {
         for state in progressStates {
+            state.progress.completedIntervalCount = state.completedIntervalCount
             state.progress.nextReviewAt = state.nextReviewAt
         }
 
@@ -124,7 +127,7 @@ struct ReviewScheduler {
         forIntervalAt intervalIndex: Int,
         intervalInMinutes: Int,
         at date: Date = .now
-    ) -> IntervalRescheduleSnapshot {
+    ) -> RepetitionScheduleSnapshot {
         let cardsToReschedule = cards.filter { card in
             let progress = card.progress
 
@@ -135,7 +138,7 @@ struct ReviewScheduler {
                 && progress.completedIntervalCount == intervalIndex
                 && progress.lastReviewedAt != nil
         }
-        let snapshot = IntervalRescheduleSnapshot(cards: cardsToReschedule)
+        let snapshot = RepetitionScheduleSnapshot(cards: cardsToReschedule)
         let interval = TimeInterval(max(1, intervalInMinutes) * 60)
 
         for card in cardsToReschedule {
@@ -144,6 +147,67 @@ struct ReviewScheduler {
             }
 
             card.progress.nextReviewAt = lastReviewedAt.addingTimeInterval(interval)
+            card.deck.updatedAt = date
+        }
+
+        return snapshot
+    }
+
+    func normalize(
+        cards: [Card],
+        forStageCount stageCount: Int,
+        intervalsInMinutes: [Int],
+        at date: Date = .now
+    ) -> RepetitionScheduleSnapshot {
+        guard !intervalsInMinutes.isEmpty else {
+            return RepetitionScheduleSnapshot(cards: [])
+        }
+
+        let normalizedStageCount = min(
+            max(1, stageCount),
+            intervalsInMinutes.count
+        )
+        let lastIntervalIndex = normalizedStageCount - 1
+        let cardsToNormalize = cards.filter { card in
+            let progress = card.progress
+
+            guard progress.retiredAt == nil else { return false }
+
+            if progress.masteredAt != nil {
+                return progress.completedIntervalCount != normalizedStageCount
+            }
+
+            return progress.totalReviews > 0
+                && (
+                    progress.completedIntervalCount < 0
+                        || progress.completedIntervalCount > lastIntervalIndex
+                )
+        }
+        let snapshot = RepetitionScheduleSnapshot(cards: cardsToNormalize)
+
+        for card in cardsToNormalize {
+            let progress = card.progress
+
+            if progress.masteredAt != nil {
+                progress.completedIntervalCount = normalizedStageCount
+            } else {
+                progress.completedIntervalCount = min(
+                    max(0, progress.completedIntervalCount),
+                    lastIntervalIndex
+                )
+
+                if
+                    !progress.isAwaitingRetry,
+                    let lastReviewedAt = progress.lastReviewedAt
+                {
+                    let interval = TimeInterval(
+                        intervalsInMinutes[progress.completedIntervalCount] * 60
+                    )
+
+                    progress.nextReviewAt = lastReviewedAt.addingTimeInterval(interval)
+                }
+            }
+
             card.deck.updatedAt = date
         }
 

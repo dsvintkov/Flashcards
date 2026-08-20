@@ -30,14 +30,12 @@ struct IntervalSettingsView: View {
     
     // MARK: - Body
     var body: some View {
-        @Bindable var settings = settings
-        
         Form {
             Section {
                 IntegerSettingStepper(
                     title: "Repetition Stages",
                     rules: Rules.stageCount,
-                    value: $settings.repetition.stageCount
+                    value: stageCountBinding
                 )
             } footer: {
                 Text("You can use between 5 and 7 stages")
@@ -77,7 +75,7 @@ struct IntervalSettingsView: View {
             .presentationDragIndicator(.visible)
         }
         .alert(
-            "Couldn’t Update Interval",
+            "Couldn’t Update Repetition Settings",
             isPresented: isErrorPresented
         ) {
             Button("OK", role: .cancel) {}
@@ -88,6 +86,29 @@ struct IntervalSettingsView: View {
 
 
     // MARK: - Actions
+    private func updateStageCount(to stageCount: Int) {
+        let previousStageCount = settings.repetition.stageCount
+        let newStageCount = Rules.stageCount.clamp(stageCount)
+
+        guard previousStageCount != newStageCount else { return }
+
+        let snapshot = ReviewScheduler().normalize(
+            cards: cards,
+            forStageCount: newStageCount,
+            intervalsInMinutes: settings.repetition.intervalsInMinutes
+        )
+
+        settings.repetition.stageCount = newStageCount
+
+        do {
+            try modelContext.save()
+        } catch {
+            snapshot.restore()
+            settings.repetition.stageCount = previousStageCount
+            errorMessage = error.localizedDescription
+        }
+    }
+
     private func updateInterval(
         at index: Int,
         to intervalInMinutes: Int
@@ -128,6 +149,13 @@ struct IntervalSettingsView: View {
                     errorMessage = nil
                 }
             }
+        )
+    }
+
+    private var stageCountBinding: Binding<Int> {
+        Binding(
+            get: { settings.repetition.stageCount },
+            set: updateStageCount(to:)
         )
     }
 
